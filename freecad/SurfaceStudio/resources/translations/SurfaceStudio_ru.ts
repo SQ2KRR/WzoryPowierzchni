@@ -26,12 +26,12 @@
     <message>
         <location filename="../../obiekt.py" line="281"/>
         <source>Hash of the solid geometry at generation time</source>
-        <translation type="unfinished"></translation>
+        <translation>Контрольная сумма геометрии тела в момент создания</translation>
     </message>
     <message>
         <location filename="../../obiekt.py" line="282"/>
         <source>The solid has changed since the last generation</source>
-        <translation type="unfinished"></translation>
+        <translation>Тело изменилось после последнего создания рельефа</translation>
     </message>
     <message>
         <location filename="../../obiekt.py" line="283"/>
@@ -41,17 +41,17 @@
     <message>
         <location filename="../../obiekt.py" line="284"/>
         <source>Recompute the relief automatically (in the background) after the solid changes</source>
-        <translation type="unfinished"></translation>
+        <translation>Автоматически пересчитывать рельеф (в фоне) после изменения тела</translation>
     </message>
     <message>
         <location filename="../../obiekt.py" line="285"/>
         <source>Show the relief instead of the source solid</source>
-        <translation type="unfinished"></translation>
+        <translation>Показывать рельеф вместо исходного тела</translation>
     </message>
     <message>
         <location filename="../../obiekt.py" line="287"/>
         <source>Surface description for drawings (JSON): requested and applied values</source>
-        <translation type="unfinished"></translation>
+        <translation>Описание поверхности для чертежей (JSON): запрошенные и применённые значения</translation>
     </message>
 </context>
 <context>
@@ -59,12 +59,12 @@
     <message>
         <location filename="../../diagnostyka.py" line="146"/>
         <source>Wzory Powierzchni — diagnostic report {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Wzory Powierzchni — диагностический отчёт {0}</translation>
     </message>
     <message>
         <location filename="../../diagnostyka.py" line="148"/>
         <source>memory: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>память: {0}</translation>
     </message>
     <message>
         <location filename="../../diagnostyka.py" line="154"/>
@@ -79,88 +79,88 @@
     <message>
         <location filename="../../drukowalnosc.py" line="27"/>
         <source>FDM — 0.4 mm nozzle, 0.2 mm layer</source>
-        <translation type="unfinished"></translation>
+        <translation>FDM — сопло 0,4 мм, слой 0,2 мм</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="28"/>
         <source>FDM — 0.4 mm nozzle, 0.12 mm layer</source>
-        <translation type="unfinished"></translation>
+        <translation>FDM — сопло 0,4 мм, слой 0,12 мм</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="29"/>
         <source>FDM — 0.25 mm nozzle, 0.1 mm layer</source>
-        <translation type="unfinished"></translation>
+        <translation>FDM — сопло 0,25 мм, слой 0,1 мм</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="30"/>
         <source>FDM — 0.6 mm nozzle, 0.3 mm layer</source>
-        <translation type="unfinished"></translation>
+        <translation>FDM — сопло 0,6 мм, слой 0,3 мм</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="31"/>
         <source>Resin (MSLA) — 0.05 mm pixel, 0.05 mm layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Смола (MSLA) — пиксель 0,05 мм, слой 0,05 мм</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="48"/>
         <source>The relief is lower than the layer height: it may disappear on horizontal surfaces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Рельеф ниже высоты слоя: на горизонтальных поверхностях он может исчезнуть.</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="55"/>
         <source>Pitch below {0:.2f} mm (≈{1:.1f}× nozzle/pixel): neighbouring teeth may merge.</source>
-        <translation type="unfinished"></translation>
+        <translation>Шаг меньше {0:.2f} мм (≈{1:.1f}× сопло/пиксель): соседние зубья могут слиться.</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="71"/>
         <source>The finest details of this pattern are about {0:.2f} mm — smaller than the nozzle/pixel ({1:.2f} mm). For this printer use a pitch of at least {2:.1f} mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Самые мелкие детали этого узора около {0:.2f} мм — меньше сопла/пикселя ({1:.2f} мм). Для этого принтера возьмите шаг не менее {2:.1f} мм.</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="99"/>
         <source>At half height the tooth is about {0:.2f} mm wide — less than the nozzle; consider a larger pitch or a smaller tooth angle.</source>
-        <translation type="unfinished"></translation>
+        <translation>На половине высоты ширина зуба около {0:.2f} мм — меньше сопла; рассмотрите больший шаг или меньший угол зуба.</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="109"/>
         <source>Only {0:.2f} mm of material remains under the grooves — less than two extrusion lines.</source>
-        <translation type="unfinished"></translation>
+        <translation>Под канавками остаётся только {0:.2f} мм материала — меньше двух линий экструзии.</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="118"/>
         <source>Undercut: print with the axis vertical — the undercut walls are then vertical and need no supports.</source>
-        <translation type="unfinished"></translation>
+        <translation>Поднутрение: печатайте с вертикальной осью — тогда стенки поднутрения вертикальны и поддержки не нужны.</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="120"/>
         <source>A {0:.0f}° undercut on a flat-lying plate creates an overhang; print the plate on its side or with supports.</source>
-        <translation type="unfinished"></translation>
+        <translation>Поднутрение {0:.0f}° на лежащей пластине даёт нависание; печатайте пластину на боку или с поддержками.</translation>
     </message>
     <message>
         <location filename="../../eksport.py" line="17"/>
         <source>Mesh limit exceeded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Превышен предел сетки.</translation>
     </message>
     <message>
         <location filename="../../geometria_cad.py" line="28"/>
         <source>The interpreter must have the same Python version as FreeCAD. Select the interpreter shipped with FreeCAD.</source>
-        <translation type="unfinished"></translation>
+        <translation>Версия Python у интерпретатора должна совпадать с FreeCAD. Выберите интерпретатор из комплекта FreeCAD.</translation>
     </message>
     <message>
         <location filename="../../geometria_cad.py" line="41"/>
         <source>Cannot load the FreeCAD libraries in the computation process. Select a compatible interpreter or use the explicit compatibility mode in the panel. {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось загрузить библиотеки FreeCAD в процессе расчёта. Выберите совместимый интерпретатор или включите в панели режим совместимости. {0}</translation>
     </message>
     <message>
         <location filename="../../geometria_cad.py" line="97"/>
         <source>The source must be a single valid closed solid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Исходное тело должно быть одним правильным замкнутым телом.</translation>
     </message>
     <message>
         <location filename="../../geometria_cad.py" line="113"/>
         <location filename="../../siatka.py" line="46"/>
         <source>Source mesh too large.</source>
-        <translation type="unfinished"></translation>
+        <translation>Исходная сетка слишком велика.</translation>
     </message>
     <message>
         <location filename="../../init_gui.py" line="15"/>
@@ -170,68 +170,68 @@
     <message>
         <location filename="../../maski.py" line="29"/>
         <source>Zones: at most {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Зоны: не более {0}.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="38"/>
         <source>Parameter {0}: 0–{1:g} mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Параметр {0}: 0–{1:g} мм.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="47"/>
         <source>Invalid zone description.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неправильное описание зоны.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="50"/>
         <source>Zone: ranges 0–100%, start lower than end.</source>
-        <translation type="unfinished"></translation>
+        <translation>Зона: диапазоны 0–100%, начало меньше конца.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="52"/>
         <source>Zone: fade 0–50%.</source>
-        <translation type="unfinished"></translation>
+        <translation>Зона: затухание 0–50%.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="54"/>
         <source>Zone: unknown pattern.</source>
-        <translation type="unfinished"></translation>
+        <translation>Зона: неизвестный узор.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="56"/>
         <source>Zone: height 0–10 mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Зона: высота 0–10 мм.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="63"/>
         <location filename="../../maski.py" line="66"/>
         <source>Invalid image mask or map.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неправильная маска или карта из изображения.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="71"/>
         <source>Invalid sketch mask.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неправильная маска из эскиза.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="74"/>
         <source>Invalid placement of the mask sketch.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неправильное положение эскиза маски.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="77"/>
         <source>The sketch mask has no closed contours.</source>
-        <translation type="unfinished"></translation>
+        <translation>В маске из эскиза нет замкнутых контуров.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="79"/>
         <source>The sketch mask has too many points.</source>
-        <translation type="unfinished"></translation>
+        <translation>В маске из эскиза слишком много точек.</translation>
     </message>
     <message>
         <location filename="../../maski.py" line="83"/>
         <source>Invalid contour in the sketch mask.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неправильный контур в маске из эскиза.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="31"/>
@@ -281,23 +281,23 @@
     <message>
         <location filename="../../moletowanie.py" line="56"/>
         <source>Tooth angle: 30–150°.</source>
-        <translation type="unfinished"></translation>
+        <translation>Угол зуба: 30–150°.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="58"/>
         <source>Tooth asymmetry: from −95% to 95%.</source>
-        <translation type="unfinished"></translation>
+        <translation>Асимметрия зуба: от −95% до 95%.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="62"/>
         <source>The tooth flank exceeds 85° from the normal: reduce the tooth angle or the asymmetry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Боковая сторона зуба отклоняется от нормали больше чем на 85°: уменьшите угол зуба или асимметрию.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="365"/>
         <location filename="../../silnik.py" line="120"/>
         <source>Knurl helix angle: 1–60°.</source>
-        <translation type="unfinished"></translation>
+        <translation>Угол наклона накатки: 1–60°.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="593"/>
@@ -312,32 +312,32 @@
     <message>
         <location filename="../../moletowanie.py" line="640"/>
         <source>An undercut needs a run-out at the edges (margin &gt; 0) so that the edge of the solid stays flat.</source>
-        <translation type="unfinished"></translation>
+        <translation>Поднутрению нужен выход у краёв (отступ &gt; 0), чтобы край тела остался плоским.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="675"/>
         <source>Ambiguous boundary of the knurled surface.</source>
-        <translation type="unfinished"></translation>
+        <translation>Граница накатанной поверхности неоднозначна.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="682"/>
         <source>The boundary of the knurled surface is not a closed loop.</source>
-        <translation type="unfinished"></translation>
+        <translation>Граница накатанной поверхности не является замкнутым контуром.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="719"/>
         <source>The plate under the knurl grooves is too thin.</source>
-        <translation type="unfinished"></translation>
+        <translation>Пластина под канавками накатки слишком тонкая.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="748"/>
         <source>Exact knurling: cylinder, sleeve or plate.</source>
-        <translation type="unfinished"></translation>
+        <translation>Точная накатка: цилиндр, втулка или пластина.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="750"/>
         <source>The knurl needs {0:,} triangles; the limit is {1:,}. Increase the pitch.</source>
-        <translation type="unfinished"></translation>
+        <translation>Накатке нужно {0:,} треугольников; предел {1:,}. Увеличьте шаг.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="751"/>
@@ -347,18 +347,18 @@
     <message>
         <location filename="../../obiekt.py" line="181"/>
         <source>The source face does not exist: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Исходная грань не существует: {0}</translation>
     </message>
     <message>
         <location filename="../../obiekt.py" line="198"/>
         <location filename="../../obiekt.py" line="207"/>
         <source>After the solid was changed, face {0} cannot be identified unambiguously ({1} similar). Select this face again and apply the pattern.</source>
-        <translation type="unfinished"></translation>
+        <translation>После изменения тела грань {0} нельзя определить однозначно (похожих: {1}). Выберите эту грань снова и нанесите узор.</translation>
     </message>
     <message>
         <location filename="../../obiekt.py" line="265"/>
         <source>After the change, face {0} and another one point to the same surface {1}. Select the faces again.</source>
-        <translation type="unfinished"></translation>
+        <translation>После изменения грань {0} и ещё одна указывают на одну поверхность {1}. Выберите грани снова.</translation>
     </message>
     <message>
         <location filename="../../obiekt.py" line="348"/>
@@ -368,12 +368,12 @@
     <message>
         <location filename="../../obiekt.py" line="353"/>
         <source>Cannot read the solid: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось прочитать тело: {0}</translation>
     </message>
     <message>
         <location filename="../../obiekt.py" line="355"/>
         <source>Solid changed — the relief needs an update</source>
-        <translation type="unfinished"></translation>
+        <translation>Тело изменилось — рельеф нужно обновить</translation>
     </message>
     <message>
         <location filename="../../obiekt.py" line="356"/>
@@ -411,573 +411,573 @@
         <location filename="../../podzial_np.py" line="152"/>
         <location filename="../../siatka.py" line="147"/>
         <source>The limit of {0:,} triangles was exceeded; reduce the area or increase the pitch.</source>
-        <translation type="unfinished"></translation>
+        <translation>Превышен предел {0:,} треугольников; уменьшите область или увеличьте шаг.</translation>
     </message>
     <message>
         <location filename="../../podzial_np.py" line="164"/>
         <location filename="../../siatka.py" line="160"/>
         <source>The required resolution was not reached.</source>
-        <translation type="unfinished"></translation>
+        <translation>Требуемая точность не достигнута.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="14"/>
         <source>Shape of the new standalone solid. A cylinder suits a knob or handle, a sleeve fits over a shaft or tube, a plate makes a textured panel. The solid is not linked to any model.</source>
-        <translation type="unfinished"></translation>
+        <translation>Форма нового отдельного тела. Цилиндр подходит для ручки или рукоятки, втулка надевается на вал или трубу, пластина даёт панель с текстурой. Тело не связано ни с какой моделью.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="15"/>
         <source>Diameter of the cylinder, sleeve, sphere and cone base, or width of the plate, in mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Диаметр цилиндра, втулки, сферы и основания конуса или ширина пластины, в мм.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="16"/>
         <source>Height of the cylinder, sleeve or cone, or length of the plate, in mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Высота цилиндра, втулки или конуса либо длина пластины, в мм.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="17"/>
         <source>Hole diameter of the sleeve. The wall (diameter − hole)/2 must stay thicker than an inward relief.</source>
-        <translation type="unfinished"></translation>
+        <translation>Диаметр отверстия втулки. Стенка (диаметр − отверстие)/2 должна быть толще углублённого рельефа.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="18"/>
         <source>Thickness of the plate under the relief, in mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Толщина пластины под рельефом, в мм.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="19"/>
         <source>Diameter of the top of the truncated cone. Equal to the base gives a cylinder, smaller gives a cone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Диаметр верха усечённого конуса. Равный основанию даёт цилиндр, меньший — конус.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="20"/>
         <source>When on, clicking in the 3D view selects a face of the solid. Ctrl+click adds or removes more faces. You can also click an existing relief — the face of the solid underneath is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Когда включено, щелчок в 3D-виде выбирает грань тела. Ctrl+щелчок добавляет или убирает грани. Можно щёлкнуть и по готовому рельефу — выберется грань тела под ним.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="21"/>
         <source>Deselects all selected faces. Does not change the model.</source>
-        <translation type="unfinished"></translation>
+        <translation>Снимает выбор со всех граней. Модель не меняет.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="22"/>
         <source>Sets the panel as it was when the pattern was last applied to the selected face. Change the settings and apply again to correct this face.</source>
-        <translation type="unfinished"></translation>
+        <translation>Настраивает панель так, как при последнем нанесении узора на выбранную грань. Измените настройки и нанесите снова, чтобы исправить эту грань.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="23"/>
         <source>Removes the relief from the selected faces; the other faces keep theirs. When none is left, the relief is deleted and the source solid is shown again. Ctrl+Z undoes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Удаляет рельеф с выбранных граней; на остальных он остаётся. Когда не остаётся ни одной, рельеф удаляется и снова виден исходный объект. Ctrl+Z отменяет.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="24"/>
         <source>Saves the relief of the selected solid to STL or 3MF — the file used by the slicer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохраняет рельеф выбранного тела в STL или 3MF — файл для слайсера.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="25"/>
         <source>Pattern groups. “Exact knurling” contains workshop knurls, the other categories are decorative and functional textures.</source>
-        <translation type="unfinished"></translation>
+        <translation>Группы узоров. «Точная накатка» содержит мастерские накатки, остальные категории — декоративные и функциональные текстуры.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="26"/>
         <source>Filters patterns by name, e.g. “brick”, “tread”, “leather”.</source>
-        <translation type="unfinished"></translation>
+        <translation>Отбирает узоры по названию, напр. «кирпич», «протектор», «кожа».</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="27"/>
         <source>Click a thumbnail to select a pattern. The preview at the top shows its height (light = higher).</source>
-        <translation type="unfinished"></translation>
+        <translation>Щёлкните миниатюру, чтобы выбрать узор. Предпросмотр сверху показывает его высоту (светлее — выше).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="28"/>
         <source>Height map of the pattern: light areas are higher, dark areas lower. This previews the function, not the final mesh.</source>
-        <translation type="unfinished"></translation>
+        <translation>Карта высот узора: светлые места выше, тёмные ниже. Это вид функции, а не итоговой сетки.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="29"/>
         <source>On: further faces join one relief of the solid, each with its own pattern. Off: a separate relief is created from the selected faces only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Включено: следующие грани входят в один рельеф тела, каждая со своим узором. Выключено: из выбранных граней создаётся отдельный рельеф.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="30"/>
         <source>Raised — the pattern stands out of the face (the solid grows). Inward — the pattern is cut into the face; requires the allowed depth.</source>
-        <translation type="unfinished"></translation>
+        <translation>Выпуклый — узор выступает из грани (тело растёт). Углублённый — узор врезан в грань; нужна разрешённая глубина.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="31"/>
         <source>Size of one repeat of the pattern in mm (e.g. distance between knurl teeth, length of a brick). A larger pitch gives a coarser, clearer pattern. For FDM printing with a 0.4 mm nozzle usually 1–3 mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Размер одного повторения узора в мм (напр. расстояние между зубьями накатки, длина кирпича). Больший шаг даёт более крупный и чёткий узор. Для FDM с соплом 0,4 мм обычно 1–3 мм.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="32"/>
         <source>Relief height in mm (for a knurl — tooth depth). Too small disappears in the print layers, too large causes overhangs. For FDM start with 0.3–0.6 mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Высота рельефа в мм (для накатки — глубина зуба). Слишком малая теряется в слоях, слишком большая даёт нависания. Для FDM начните с 0,3–0,6 мм.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="33"/>
         <source>Width of the band along the face edge where the relief fades to zero (for a knurl: a 45° chamfer when equal to the depth). The edge of the solid stays clean, with no step between faces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ширина полосы вдоль края грани, где рельеф затухает до нуля (для накатки: фаска 45°, если равна глубине). Край тела остаётся чистым, без ступени между гранями.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="34"/>
         <source>Longest mesh edge on the face. A smaller step gives sharper details but more triangles and longer computation. The program never uses more than pitch/8; the exact knurl does not need it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Самое длинное ребро сетки на грани. Меньший шаг даёт более резкие детали, но больше треугольников и дольше расчёт. Программа никогда не берёт больше шаг/8; точной накатке это не нужно.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="35"/>
         <source>The program does not know the wall thickness of the solid. Enter how many mm can be cut in safely; an inward relief deeper than this is rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Программа не знает толщины стенки тела. Укажите, на сколько мм можно безопасно врезаться; более глубокий рельеф отклоняется.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="36"/>
         <source>Smooth band of this width around holes in the face (mounting holes, screw seats). 0 — holes are treated like the outer edge.</source>
-        <translation type="unfinished"></translation>
+        <translation>Гладкая полоса этой ширины вокруг отверстий в грани (крепёжные отверстия, места под винты). 0 — отверстия обрабатываются как внешний край.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="37"/>
         <source>Width of the smooth transition along the mask edge, in mm (sketch masks).</source>
-        <translation type="unfinished"></translation>
+        <translation>Ширина плавного перехода вдоль края маски, в мм (маски из эскиза).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="38"/>
         <source>Rotates the pattern on the face by the given angle (e.g. diagonal stripes instead of straight ones).</source>
-        <translation type="unfinished"></translation>
+        <translation>Поворачивает узор на грани на заданный угол (напр. косые полосы вместо прямых).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="39"/>
         <source>Shifts the pattern peaks sideways in proportion to their height. Small values give leaning teeth, large values hooks with an undercut — possible only with 3D printing. For FDM, orient the part so that undercut walls are vertical.</source>
-        <translation type="unfinished"></translation>
+        <translation>Сдвигает вершины узора вбок пропорционально их высоте. Малые значения дают наклонные зубья, большие — крючки с поднутрением, возможные только при 3D-печати. Для FDM располагайте деталь так, чтобы стенки поднутрения были вертикальны.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="40"/>
         <source>Number controlling randomness (Voronoi, leathers, stones, grass). Change it to get a different layout of the same pattern; the same number always gives the same result.</source>
-        <translation type="unfinished"></translation>
+        <translation>Число, управляющее случайностью (Вороной, кожа, камни, трава). Измените его, чтобы получить другой рисунок того же узора; одно и то же число всегда даёт одинаковый результат.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="41"/>
         <source>Start of the relief band along the face (in % of its length). Outside the band the face stays smooth.</source>
-        <translation type="unfinished"></translation>
+        <translation>Начало полосы рельефа вдоль грани (в % её длины). Вне полосы грань остаётся гладкой.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="42"/>
         <source>End of the relief band along the face (in %).</source>
-        <translation type="unfinished"></translation>
+        <translation>Конец полосы рельефа вдоль грани (в %).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="43"/>
         <source>How gently the relief fades at the band limits (in % of the face length).</source>
-        <translation type="unfinished"></translation>
+        <translation>Насколько плавно рельеф затухает у границ полосы (в % длины грани).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="44"/>
         <source>Apex angle of the knurl tooth. 90° is the workshop standard; a smaller angle gives slimmer, taller teeth and a stronger grip, but they are more delicate to print.</source>
-        <translation type="unfinished"></translation>
+        <translation>Угол при вершине зуба накатки. 90° — мастерской стандарт; меньший угол даёт более тонкие и высокие зубья и сильнее хват, но печатать их труднее.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="45"/>
         <source>Angle of the grooves of diagonal and crossed knurls relative to the axis (30° as standard). A larger angle gives more horizontal grooves.</source>
-        <translation type="unfinished"></translation>
+        <translation>Угол канавок косой и сетчатой накатки к оси (по стандарту 30°). Больший угол даёт более горизонтальные канавки.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="46"/>
         <source>Shifts the tooth tip sideways: one flank steep, the other gentle. Gives a directional (ratchet) grip — it holds firmly one way and slips easily the other way.</source>
-        <translation type="unfinished"></translation>
+        <translation>Сдвигает вершину зуба вбок: одна сторона крутая, другая пологая. Даёт направленный (храповой) хват — в одну сторону держит крепко, в другую легко скользит.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="47"/>
         <source>Second pattern blended with the main one, e.g. brick + noise for an old wall. With a mask, the mask decides where each pattern is used.</source>
-        <translation type="unfinished"></translation>
+        <translation>Второй узор, смешанный с основным, напр. кирпич + шум для старой стены. С маской она определяет, где какой узор.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="48"/>
         <source>Share of the second pattern in the result (0% — only the first, 100% — only the second).</source>
-        <translation type="unfinished"></translation>
+        <translation>Доля второго узора в результате (0% — только первый, 100% — только второй).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="49"/>
         <source>Instead of a constant share — a smooth transition from the first to the second pattern along the face.</source>
-        <translation type="unfinished"></translation>
+        <translation>Вместо постоянной доли — плавный переход от первого ко второму узору вдоль грани.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="50"/>
         <source>Your own pattern as a mathematical formula in variables u, v (in pitches). Result 0–1, e.g. 0.5+0.5*sin(tau*u)*cos(tau*v).</source>
-        <translation type="unfinished"></translation>
+        <translation>Свой узор как математическая формула с переменными u, v (в шагах). Результат 0–1, напр. 0.5+0.5*sin(tau*u)*cos(tau*v).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="51"/>
         <source>Texture from an image: the brightness of a PNG/JPG/SVG becomes height. The tile is one pitch wide and keeps the image proportions. Choose the “Height map” pattern in the “Custom” category.</source>
-        <translation type="unfinished"></translation>
+        <translation>Текстура из изображения: яркость PNG/JPG/SVG становится высотой. Плитка шириной в один шаг сохраняет пропорции изображения. Выберите узор «Карта высот» в категории «Свои».</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="52"/>
         <source>Swaps light and dark: what was raised becomes recessed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Меняет светлое и тёмное: выпуклое становится углублённым.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="53"/>
         <source>Brightness curve of the image. Below 1 — light details stand out, above 1 — dark details stand out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Кривая яркости изображения. Меньше 1 — выделяются светлые детали, больше 1 — тёмные.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="54"/>
         <source>Blurs the image by the given number of pixels: removes noise and sharp steps that print badly.</source>
-        <translation type="unfinished"></translation>
+        <translation>Размывает изображение на заданное число пикселей: убирает шум и резкие ступени, которые плохо печатаются.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="55"/>
         <source>Builds knurls on flat and cylindrical faces with mesh edges on the tooth edges: an exact profile with far fewer triangles. Switch off only to compare with the sampled mesh.</source>
-        <translation type="unfinished"></translation>
+        <translation>Строит накатку на плоских и цилиндрических гранях с рёбрами сетки по кромкам зубьев: точный профиль при намного меньшем числе треугольников. Выключайте только для сравнения с дискретной сеткой.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="56"/>
         <source>Independent zones on one face, in % of the face extent (U around a cylinder or along the first plane axis, V along the axis). Each zone can have its own pattern and height; outside the zones the face stays smooth.</source>
-        <translation type="unfinished"></translation>
+        <translation>Независимые зоны на одной грани, в % её протяжённости (U вокруг цилиндра или вдоль первой оси плоскости, V вдоль оси). У каждой зоны может быть свой узор и высота; вне зон грань остаётся гладкой.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="57"/>
         <source>Mask from an image stretched over the face: white — pattern, black — smooth surface (or the second pattern). Grey gives a smooth transition.</source>
-        <translation type="unfinished"></translation>
+        <translation>Маска из изображения, растянутого по грани: белое — узор, чёрное — гладкая поверхность (или второй узор). Серое даёт плавный переход.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="58"/>
         <source>Mask from closed contours of the sketch selected in the tree, projected onto the face along the sketch normal: pattern inside the contours.</source>
-        <translation type="unfinished"></translation>
+        <translation>Маска из замкнутых контуров эскиза, выбранного в дереве, спроецированных на грань по нормали эскиза: узор внутри контуров.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="59"/>
         <source>Swaps the inside and outside of the mask.</source>
-        <translation type="unfinished"></translation>
+        <translation>Меняет местами внутреннюю и внешнюю области маски.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="60"/>
         <source>Printer for which the program warns about details that are too fine. Warnings do not change the geometry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Принтер, для которого программа предупреждает о слишком мелких деталях. Предупреждения не меняют геометрию.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="61"/>
         <source>After generation, checks that the mesh does not intersect itself. A result with intersections is not added to the model. Adds a few seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>После создания проверяет, что сетка не пересекает саму себя. Результат с пересечениями в модель не добавляется. Занимает несколько секунд.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="62"/>
         <source>After this time the computation is stopped and the model stays unchanged.</source>
-        <translation type="unfinished"></translation>
+        <translation>По истечении этого времени расчёт прерывается, а модель остаётся без изменений.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="63"/>
         <source>Also prepares a 3MF file (next to the STL) to be saved with the export button.</source>
-        <translation type="unfinished"></translation>
+        <translation>Готовит также файл 3MF (рядом с STL) для сохранения кнопкой экспорта.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="64"/>
         <source>Fallback computation mode when the normal one fails. May block FreeCAD briefly with large solids.</source>
-        <translation type="unfinished"></translation>
+        <translation>Запасной режим расчёта, если обычный не работает. На больших телах может ненадолго заблокировать FreeCAD.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="65"/>
         <source>Selects the Python from the FreeCAD folder (bin\python.exe) if it was not found automatically.</source>
-        <translation type="unfinished"></translation>
+        <translation>Выбирает Python из папки FreeCAD (bin\python.exe), если он не найден автоматически.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="66"/>
         <source>After applying the pattern hides the source solid so that it does not cover the relief. The solid is not deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>После нанесения узора скрывает исходное тело, чтобы оно не закрывало рельеф. Тело не удаляется.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="67"/>
         <source>Quick, simplified relief in the 3D view as a temporary object. The relief and the model stay unchanged; the preview disappears after “Apply” or when the panel is closed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Быстрый упрощённый рельеф в 3D-виде как временный объект. Рельеф и модель не меняются; предпросмотр исчезает после «Нанести» или при закрытии панели.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="68"/>
         <source>Applies the selected pattern with the current settings to the selected faces. The computation runs in the background — you can keep working in FreeCAD.</source>
-        <translation type="unfinished"></translation>
+        <translation>Наносит выбранный узор с текущими настройками на выбранные грани. Расчёт идёт в фоне — в FreeCAD можно работать дальше.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="69"/>
         <source>Stops the computation without changing the model.</source>
-        <translation type="unfinished"></translation>
+        <translation>Прерывает расчёт, не меняя модель.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="74"/>
         <source>Straight knurl (grooves along the axis): knobs, buttons, handles turned with the fingers.</source>
-        <translation type="unfinished"></translation>
+        <translation>Прямая накатка (канавки вдоль оси): ручки, кнопки, рукоятки, вращаемые пальцами.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="75"/>
         <source>Left-hand diagonal knurl: grip for pushing and turning; usually paired with the right-hand one on two parts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Косая левая накатка: хват для толкания и вращения; обычно в паре с правой на двух деталях.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="76"/>
         <source>Right-hand diagonal knurl: like the left-hand one, with grooves in the opposite direction.</source>
-        <translation type="unfinished"></translation>
+        <translation>Косая правая накатка: как левая, но канавки в обратную сторону.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="77"/>
         <source>Crossed knurl with raised points (small pyramids): the strongest grip, typical for knurled nuts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Сетчатая накатка с выпуклыми вершинами (маленькие пирамиды): самый сильный хват, типична для накатанных гаек.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="78"/>
         <source>Crossed knurl with recessed points: smoother to the touch, easier to clean.</source>
-        <translation type="unfinished"></translation>
+        <translation>Сетчатая накатка с углублёнными вершинами: приятнее на ощупь, легче чистить.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="79"/>
         <source>Square-grid knurl (grooves along and across the axis): square pyramids.</source>
-        <translation type="unfinished"></translation>
+        <translation>Накатка квадратной сеткой (канавки вдоль и поперёк оси): квадратные пирамиды.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="80"/>
         <source>Square-grid knurl with recessed points.</source>
-        <translation type="unfinished"></translation>
+        <translation>Накатка квадратной сеткой с углублёнными вершинами.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="81"/>
         <source>Asymmetric teeth: they hold one way and slip the other way. With lean — hooks.</source>
-        <translation type="unfinished"></translation>
+        <translation>Асимметричные зубья: в одну сторону держат, в другую скользят. С наклоном — крючки.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="82"/>
         <source>Asymmetric pyramids: directional grip on large surfaces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Асимметричные пирамиды: направленный хват на больших поверхностях.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="83"/>
         <source>Height from the brightness of a loaded PNG/JPG/SVG image.</source>
-        <translation type="unfinished"></translation>
+        <translation>Высота по яркости загруженного изображения PNG/JPG/SVG.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="84"/>
         <source>Height from your own mathematical formula.</source>
-        <translation type="unfinished"></translation>
+        <translation>Высота по своей математической формуле.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="85"/>
         <source>Interlocking rings: the ring height changes with the angle, giving the illusion of a weave.</source>
-        <translation type="unfinished"></translation>
+        <translation>Сцепленные кольца: высота кольца меняется с углом, создавая иллюзию переплетения.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="86"/>
         <source>Scales with a sharp edge in one direction: friction depends on the direction of movement.</source>
-        <translation type="unfinished"></translation>
+        <translation>Чешуя с острой кромкой в одну сторону: трение зависит от направления движения.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="87"/>
         <source>The pitch grows along the axis (1 → about 1.8 after 10 pitches) — impossible with a fixed knurling wheel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Шаг растёт вдоль оси (1 → около 1,8 через 10 шагов) — неподвижным роликом такую накатку не сделать.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="88"/>
         <source>Octagonal faceted cut: two rings of planes and a table — piecewise flat.</source>
-        <translation type="unfinished"></translation>
+        <translation>Восьмигранная огранка: два кольца плоскостей и площадка — кусочно-плоская.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="89"/>
         <source>Snake scales: rhombic, in rows offset by half a scale, with a groove between the scales.</source>
-        <translation type="unfinished"></translation>
+        <translation>Змеиная чешуя: ромбы рядами со сдвигом на полчешуйки, с канавкой между ними.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="90"/>
         <source>Large rectangular plates separated by deep grooves.</source>
-        <translation type="unfinished"></translation>
+        <translation>Крупные прямоугольные щитки, разделённые глубокими канавками.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="91"/>
         <source>Cowhide grain: fine irregular grain and gentle wrinkles.</source>
-        <translation type="unfinished"></translation>
+        <translation>Рисунок говяжьей кожи: мелкое неровное зерно и мягкие складки.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="92"/>
         <source>Ostrich leather: scattered quill bumps on a fine grain.</source>
-        <translation type="unfinished"></translation>
+        <translation>Страусиная кожа: редкие бугорки от перьев на мелком зерне.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="93"/>
         <source>Beaded lizard scales in a hexagonal arrangement, of different sizes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Бисерная чешуя ящерицы в шестиугольном порядке, разных размеров.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="94"/>
         <source>Blades of grass: slender, slightly bent, tapering upwards.</source>
-        <translation type="unfinished"></translation>
+        <translation>Травинки: тонкие, слегка изогнутые, сужаются кверху.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="95"/>
         <source>Leaf venation: a main vein and side veins branching off at an angle.</source>
-        <translation type="unfinished"></translation>
+        <translation>Жилкование листа: главная жилка и боковые под углом.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="96"/>
         <source>Mosaic of overlapping leaves with a main vein.</source>
-        <translation type="unfinished"></translation>
+        <translation>Мозаика перекрывающихся листьев с главной жилкой.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="97"/>
         <source>Porous stone: densely scattered pits of different sizes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Пористый камень: густо рассыпанные ямки разных размеров.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="98"/>
         <source>Stretcher (running) bond: each course offset by half a brick.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ложковая перевязка: каждый ряд сдвинут на полкирпича.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="99"/>
         <source>Flemish (Gothic) bond: stretchers and headers alternate within each course.</source>
-        <translation type="unfinished"></translation>
+        <translation>Фламандская (готическая) перевязка: ложки и тычки чередуются в каждом ряду.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="100"/>
         <source>English bond: stretcher courses alternate with header courses.</source>
-        <translation type="unfinished"></translation>
+        <translation>Английская перевязка: ложковые ряды чередуются с тычковыми.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="101"/>
         <source>English cross bond: like English bond, but every other stretcher course is offset by half a brick.</source>
-        <translation type="unfinished"></translation>
+        <translation>Крестовая перевязка: как английская, но каждый второй ложковый ряд сдвинут на полкирпича.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="102"/>
         <source>Stack bond (no overlap): vertical joints in one line.</source>
-        <translation type="unfinished"></translation>
+        <translation>Кладка без перевязки: вертикальные швы на одной линии.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="103"/>
         <source>Paving setts: rows of setts of random length, slightly domed faces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Брусчатка: ряды камней случайной длины со слегка выпуклыми гранями.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="104"/>
         <source>Paving slabs with chamfered edges and fine sandblasting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Тротуарная плитка с фасками и мелкой пескоструйной фактурой.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="105"/>
         <source>Rubble stone wall: flattened stones in mortar.</source>
-        <translation type="unfinished"></translation>
+        <translation>Стена из бутового камня: уплощённые камни в растворе.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="106"/>
         <source>Scraped (grain) plaster: dense, irregular grains.</source>
-        <translation type="unfinished"></translation>
+        <translation>Затёртая («шуба») штукатурка: густые неровные зёрна.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="107"/>
         <source>Boards with joints and wood grain; board ends at random positions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Доски со стыками и текстурой дерева; концы досок в случайных местах.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="108"/>
         <source>Beaver-tail roof tiles: rounded lower edges, each overlapping the one below.</source>
-        <translation type="unfinished"></translation>
+        <translation>Черепица «бобровый хвост»: закруглённый нижний край, каждая перекрывает нижнюю.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="109"/>
         <source>Directional “V” tread: diagonal grooves from the centre to the shoulders and a central groove.</source>
-        <translation type="unfinished"></translation>
+        <translation>Направленный протектор «V»: косые канавки от центра к плечам и центральная канавка.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="110"/>
         <source>Off-road tread: large staggered blocks with wide self-cleaning grooves.</source>
-        <translation type="unfinished"></translation>
+        <translation>Внедорожный протектор: крупные блоки вразбежку с широкими самоочищающимися канавками.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="111"/>
         <source>Winter tread: blocks with zigzag sipes (cuts).</source>
-        <translation type="unfinished"></translation>
+        <translation>Зимний протектор: блоки с зигзагообразными ламелями (прорезями).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="112"/>
         <source>Knobby tread (bicycle, off-road motorcycle): knobs in a checkerboard.</source>
-        <translation type="unfinished"></translation>
+        <translation>Блочный протектор (велосипед, внедорожный мотоцикл): шипы в шахматном порядке.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="113"/>
         <source>Tread plate (teardrop): raised lenses alternating at ±45°.</source>
-        <translation type="unfinished"></translation>
+        <translation>Рифлёный лист («чечевица»): выпуклые линзы попеременно под ±45°.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="114"/>
         <source>Denim: 3/1 twill weave (diagonal ribs) with uneven yarn.</source>
-        <translation type="unfinished"></translation>
+        <translation>Деним: саржевое переплетение 3/1 (косые рубчики) с неровной нитью.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="115"/>
         <source>Knit (purl/plain stitches): rows of V-shaped chains.</source>
-        <translation type="unfinished"></translation>
+        <translation>Трикотаж (лицевые и изнаночные петли): ряды цепочек в форме V.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="116"/>
         <source>Diamond quilting: padded cushions and stitching.</source>
-        <translation type="unfinished"></translation>
+        <translation>Стёжка ромбами: подушечки и строчка.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="117"/>
         <source>Corduroy: rounded ribs with a short pile.</source>
-        <translation type="unfinished"></translation>
+        <translation>Вельвет: закруглённые рубчики с коротким ворсом.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="118"/>
         <source>Basket weave: strands in threes, alternating along and across.</source>
-        <translation type="unfinished"></translation>
+        <translation>Корзинное плетение: пряди по три, попеременно вдоль и поперёк.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="119"/>
         <source>Linear (brushed) finish: fine, long scratches along u.</source>
-        <translation type="unfinished"></translation>
+        <translation>Линейная (шлифованная) отделка: тонкие длинные царапины вдоль u.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="120"/>
         <source>Perlage (pearl finish): overlapping circles with fine grooves, as in watchmaking.</source>
-        <translation type="unfinished"></translation>
+        <translation>Перляж: перекрывающиеся круги с тонкими канавками, как в часовом деле.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="121"/>
         <source>Ball-end mill marks: scallops between passes and fine feed marks.</source>
-        <translation type="unfinished"></translation>
+        <translation>Следы сферической фрезы: гребешки между проходами и мелкие следы подачи.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="122"/>
         <source>Sandblasting: dense, shallow pits.</source>
-        <translation type="unfinished"></translation>
+        <translation>Пескоструйная обработка: густые мелкие ямки.</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="23"/>
         <source>Cannot determine the surface direction.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось определить направление поверхности.</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="40"/>
         <source>Invalid point.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неправильная точка.</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="179"/>
         <source>Unsupported surface type: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Неподдерживаемый вид поверхности: {0}</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="181"/>
         <source>For an existing solid, set the allowed depth explicitly. The wall thickness is unknown.</source>
-        <translation type="unfinished"></translation>
+        <translation>Для готового тела явно укажите разрешённую глубину. Толщина стенки неизвестна.</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="215"/>
         <source>Invalid radius.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неправильный радиус.</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="228"/>
         <source>Conical face without a circumference.</source>
-        <translation type="unfinished"></translation>
+        <translation>Коническая грань без окружности.</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="272"/>
         <source>This surface needs the FreeCAD libraries in the computation process (compatibility mode does not support it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Этой поверхности нужны библиотеки FreeCAD в процессе расчёта (режим совместимости её не поддерживает).</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="360"/>
@@ -993,7 +993,7 @@
     <message>
         <location filename="../../siatka.py" line="457"/>
         <source>A face refers to a non-existent parameter set.</source>
-        <translation type="unfinished"></translation>
+        <translation>Грань ссылается на несуществующий набор параметров.</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="460"/>
@@ -1003,12 +1003,12 @@
     <message>
         <location filename="../../siatka.py" line="464"/>
         <source>No face selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Грань не выбрана.</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="478"/>
         <source>The selected face must have a boundary separating it from the other faces.</source>
-        <translation type="unfinished"></translation>
+        <translation>У выбранной грани должна быть граница, отделяющая её от других граней.</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="500"/>
@@ -1026,94 +1026,94 @@
     <message>
         <location filename="../../siatka.py" line="540"/>
         <source>The relief flipped a triangle; reduce the height or the lean.</source>
-        <translation type="unfinished"></translation>
+        <translation>Рельеф перевернул треугольник; уменьшите высоту или наклон.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="74"/>
         <source>Unknown shape or pattern.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неизвестная форма или узор.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="75"/>
         <source>Unknown relief direction.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неизвестное направление рельефа.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="78"/>
         <location filename="../../silnik.py" line="113"/>
         <location filename="../../silnik.py" line="117"/>
         <source>Parameter is not finite: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Параметр не является конечным числом: {0}</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="79"/>
         <source>Parameters out of the allowed range.</source>
-        <translation type="unfinished"></translation>
+        <translation>Параметры вне допустимого диапазона.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="80"/>
         <source>Negative hole diameter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Отрицательный диаметр отверстия.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="81"/>
         <source>The hole must be smaller than the cylinder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Отверстие должно быть меньше цилиндра.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="83"/>
         <source>The wall would be too thin after applying the relief.</source>
-        <translation type="unfinished"></translation>
+        <translation>После нанесения рельефа стенка была бы слишком тонкой.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="85"/>
         <source>Top diameter of the truncated cone: 0.8–300 mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Верхний диаметр усечённого конуса: 0,8–300 мм.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="86"/>
         <source>The relief is too deep for this radius.</source>
-        <translation type="unfinished"></translation>
+        <translation>Рельеф слишком глубокий для этого радиуса.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="88"/>
         <source>Unknown second pattern.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неизвестный второй узор.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="89"/>
         <source>Invalid blend or skew.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неправильное смешивание или наклон.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="90"/>
         <source>Invalid random seed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неправильное случайное зерно.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="99"/>
         <source>Choose an image for the pattern “Image over the whole face”.</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите изображение для узора «Изображение на всю грань».</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="106"/>
         <source>Invalid height map.</source>
-        <translation type="unfinished"></translation>
+        <translation>Неправильная карта высот.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="114"/>
         <source>Lean (undercut): from −60° to 60°.</source>
-        <translation type="unfinished"></translation>
+        <translation>Наклон (поднутрение): от −60° до 60°.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="46"/>
         <source>The mesh needs {0:,} triangles; the limit is {1:,}. Increase the pitch or reduce the dimensions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Сетке нужно {0:,} треугольников; предел {1:,}. Увеличьте шаг или уменьшите размеры.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="284"/>
         <source>Degenerate triangle.</source>
-        <translation type="unfinished"></translation>
+        <translation>Вырожденный треугольник.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="320"/>
@@ -1124,7 +1124,7 @@
     <message>
         <location filename="../../silnik.py" line="325"/>
         <source>The result has self-intersections ({0} triangle pairs), e.g. near {1} mm. Reduce the relief height or the lean.</source>
-        <translation type="unfinished"></translation>
+        <translation>Результат пересекает сам себя (пар треугольников: {0}), напр. около {1} мм. Уменьшите высоту рельефа или наклон.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="335"/>
@@ -1134,57 +1134,57 @@
     <message>
         <location filename="../../silnik.py" line="346"/>
         <source>Not enough memory for this mesh. Increase the pitch or the mesh step, or select fewer faces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не хватает памяти для этой сетки. Увеличьте шаг узора или сетки либо выберите меньше граней.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="59"/>
         <source>Select faces of a single solid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите грани одного тела.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="63"/>
         <source>Select a face of a solid (Ctrl — several faces). You can also click an existing relief.</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите грань тела (Ctrl — несколько граней). Можно щёлкнуть и по готовому рельефу.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="146"/>
         <source>No faces selected. Click a face of a solid or its relief in the 3D view (Ctrl — more faces).</source>
-        <translation type="unfinished"></translation>
+        <translation>Грани не выбраны. Щёлкните грань тела или его рельеф в 3D-виде (Ctrl — больше граней).</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="147"/>
         <source>Selected: {0} — {1}</source>
-        <translation type="unfinished"></translation>
+        <translation>Выбрано: {0} — {1}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="154"/>
         <source>Select exactly one face of an existing solid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите ровно одну грань готового тела.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="314"/>
         <source>Image file limit: 10 MB.</source>
-        <translation type="unfinished"></translation>
+        <translation>Предел размера файла изображения: 10 МБ.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="318"/>
         <source>Image dimensions too large.</source>
-        <translation type="unfinished"></translation>
+        <translation>Размеры изображения слишком велики.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="323"/>
         <source>Qt could not read the image. Try PNG.</source>
-        <translation type="unfinished"></translation>
+        <translation>Qt не удалось прочитать изображение. Попробуйте PNG.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="327"/>
         <source>The image is too narrow.</source>
-        <translation type="unfinished"></translation>
+        <translation>Изображение слишком узкое.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="344"/>
         <source>The sketch contains no closed contours.</source>
-        <translation type="unfinished"></translation>
+        <translation>В эскизе нет замкнутых контуров.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="439"/>
@@ -1239,22 +1239,22 @@
     <message>
         <location filename="../../surface_panel.py" line="466"/>
         <source>pitch {0} → {1} mm</source>
-        <translation type="unfinished"></translation>
+        <translation>шаг {0} → {1} мм</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="467"/>
         <source>mesh step {0} → {1} mm</source>
-        <translation type="unfinished"></translation>
+        <translation>шаг сетки {0} → {1} мм</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="469"/>
         <source>To stay within {0:,} triangles the settings were adapted: {1}. Your settings are kept; for the exact values texture a smaller area.</source>
-        <translation type="unfinished"></translation>
+        <translation>Чтобы уложиться в {0:,} треугольников, настройки изменены: {1}. Ваши настройки сохранены; для точных значений наносите узор на меньшую область.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="875"/>
         <source>Ready. The result will be a separate mesh object.</source>
-        <translation type="unfinished"></translation>
+        <translation>Готово к работе. Результатом будет отдельный объект-сетка.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="602"/>
@@ -1463,7 +1463,7 @@
         <location filename="../../surface_panel.py" line="821"/>
         <location filename="../../surface_panel.py" line="1113"/>
         <source>No mask — pattern on the whole face.</source>
-        <translation type="unfinished"></translation>
+        <translation>Без маски — узор на всей грани.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="825"/>
@@ -1489,22 +1489,22 @@
     <message>
         <location filename="../../surface_panel.py" line="1095"/>
         <source>Image mask: {0} (white — pattern, black — smooth or second pattern).</source>
-        <translation type="unfinished"></translation>
+        <translation>Маска из изображения: {0} (белое — узор, чёрное — гладко или второй узор).</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1101"/>
         <source>Select a sketch with a closed contour in the tree, then click “From sketch”.</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите в дереве эскиз с замкнутым контуром, затем нажмите «Из эскиза».</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1106"/>
         <source>Sketch mask error: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка маски из эскиза: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1108"/>
         <source>Sketch mask: {0} (contours: {1}). Pattern inside the contours, projected along the sketch normal.</source>
-        <translation type="unfinished"></translation>
+        <translation>Маска из эскиза: {0} (контуров: {1}). Узор внутри контуров, проекция по нормали эскиза.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="837"/>
@@ -1534,7 +1534,7 @@
     <message>
         <location filename="../../surface_panel.py" line="719"/>
         <source>Click faces in the 3D view (Ctrl — more faces). Also works on the relief.</source>
-        <translation type="unfinished"></translation>
+        <translation>Щёлкайте грани в 3D-виде (Ctrl — больше граней). Работает и на рельефе.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="721"/>
@@ -1554,7 +1554,7 @@
     <message>
         <location filename="../../surface_panel.py" line="735"/>
         <source>Show the pattern and parameters of the selected textured face to change them</source>
-        <translation type="unfinished"></translation>
+        <translation>Показать узор и параметры выбранной грани с текстурой, чтобы их изменить</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="737"/>
@@ -1566,7 +1566,7 @@
         <location filename="../../surface_panel.py" line="738"/>
         <location filename="../../surface_panel.py" line="2207"/>
         <source>Remove the relief from the selected faces (Ctrl+Z undoes)</source>
-        <translation type="unfinished"></translation>
+        <translation>Удалить рельеф с выбранных граней (Ctrl+Z отменяет)</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="740"/>
@@ -1578,17 +1578,17 @@
         <location filename="../../surface_panel.py" line="741"/>
         <location filename="../../surface_panel.py" line="2217"/>
         <source>Save the relief to a file for printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранить рельеф в файл для печати</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1156"/>
         <source>No open 3D view — open a document with a solid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Нет открытого 3D-вида — откройте документ с телом.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1183"/>
         <source>The selected solid no longer exists. Select the faces again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Выбранного тела больше нет. Выберите грани снова.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="910"/>
@@ -1598,7 +1598,7 @@
     <message>
         <location filename="../../surface_panel.py" line="911"/>
         <source>Saved setting presets: apply, save current, import or export the library</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранённые наборы настроек: применить, сохранить текущий, импортировать или экспортировать библиотеку</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="912"/>
@@ -1618,12 +1618,12 @@
     <message>
         <location filename="../../surface_panel.py" line="629"/>
         <source>2D preview of the pattern.</source>
-        <translation type="unfinished"></translation>
+        <translation>2D-вид узора.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="892"/>
         <source>Quick, simplified relief in the 3D view (temporary object, the relief is not changed)</source>
-        <translation type="unfinished"></translation>
+        <translation>Быстрый упрощённый рельеф в 3D-виде (временный объект, рельеф не меняется)</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="894"/>
@@ -1633,7 +1633,7 @@
     <message>
         <location filename="../../surface_panel.py" line="1209"/>
         <source>Preset library error: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка библиотеки наборов: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1214"/>
@@ -1674,27 +1674,27 @@
         <location filename="../../surface_panel.py" line="1708"/>
         <location filename="../../surface_panel.py" line="1838"/>
         <source>Error: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1235"/>
         <source>Preset “{0}” saved.</source>
-        <translation type="unfinished"></translation>
+        <translation>Набор «{0}» сохранён.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1244"/>
         <source>Preset error: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка набора: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1246"/>
         <source>Preset “{0}” applied.</source>
-        <translation type="unfinished"></translation>
+        <translation>Набор «{0}» применён.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1250"/>
         <source>Preset “{0}” deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Набор «{0}» удалён.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1253"/>
@@ -1710,12 +1710,12 @@
     <message>
         <location filename="../../surface_panel.py" line="1259"/>
         <source>Import error: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка импорта: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1261"/>
         <source>Presets imported: {0} new.</source>
-        <translation type="unfinished"></translation>
+        <translation>Импортировано новых наборов: {0}.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1264"/>
@@ -1725,22 +1725,22 @@
     <message>
         <location filename="../../surface_panel.py" line="1271"/>
         <source>Export error: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка экспорта: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1273"/>
         <source>Preset library exported: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека наборов экспортирована: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1320"/>
         <source>Pitch set to {0} mm for this pattern, so that its finest grooves are not narrower than the nozzle. You can change it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Для этого узора задан шаг {0} мм, чтобы самые тонкие канавки не были уже сопла. Его можно изменить.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1363"/>
         <source>No matching patterns.</source>
-        <translation type="unfinished"></translation>
+        <translation>Подходящих узоров нет.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1378"/>
@@ -1750,7 +1750,7 @@
     <message>
         <location filename="../../surface_panel.py" line="1381"/>
         <source>Interpreter: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Интерпретатор: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1416"/>
@@ -1760,87 +1760,87 @@
     <message>
         <location filename="../../surface_panel.py" line="1507"/>
         <source>Mask loaded from saved settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Маска загружена из сохранённых настроек.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1522"/>
         <source>Tooth parameters apply to patterns in the “Exact knurling” category.</source>
-        <translation type="unfinished"></translation>
+        <translation>Параметры зуба относятся к узорам категории «Точная накатка».</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1527"/>
         <source>Tooth parameter error: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка параметра зуба: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1529"/>
         <source>Sharp tooth depth {0:.3f} mm, used {1:.3f} mm. On flat and cylindrical faces the knurl is built exactly; on other faces it is sampled by the mesh (reduce “Maximum mesh step” for sharper edges).</source>
-        <translation type="unfinished"></translation>
+        <translation>Глубина острого зуба {0:.3f} мм, применена {1:.3f} мм. На плоских и цилиндрических гранях накатка строится точно; на остальных её передаёт сетка (для более резких кромок уменьшите «Максимальный шаг сетки»).</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1565"/>
         <source>2D preview of a {0} × {0} mm area (not the final geometry).</source>
-        <translation type="unfinished"></translation>
+        <translation>2D-вид участка {0} × {0} мм (это не итоговая геометрия).</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1568"/>
         <source>Preview unavailable: check the map, equation or tooth parameters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Предпросмотр недоступен: проверьте карту, уравнение или параметры зуба.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1589"/>
         <source>The selected face has no relief yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>На выбранной грани ещё нет рельефа.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1592"/>
         <source>Settings of face {0} loaded. Change them and apply the pattern again — the face will be replaced.</source>
-        <translation type="unfinished"></translation>
+        <translation>Загружены настройки грани {0}. Измените их и нанесите узор снова — грань будет заменена.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1606"/>
         <source>Editing the relief: change the settings and apply the pattern to replace the selected faces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Правка рельефа: измените настройки и нанесите узор, чтобы заменить выбранные грани.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1614"/>
         <source>A computation is running — start the update after it finishes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Идёт расчёт — запустите обновление после его окончания.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1617"/>
         <source>The relief has no source solid (deleted?) — it cannot be updated.</source>
-        <translation type="unfinished"></translation>
+        <translation>У рельефа нет исходного тела (удалено?) — обновить его нельзя.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1627"/>
         <source>The relief has no saved faces — apply the pattern again.</source>
-        <translation type="unfinished"></translation>
+        <translation>В рельефе нет сохранённых граней — нанесите узор снова.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1638"/>
         <source>No out-of-date reliefs. Select a relief in the tree to recompute it anyway.</source>
-        <translation type="unfinished"></translation>
+        <translation>Устаревших рельефов нет. Выберите рельеф в дереве, чтобы всё равно пересчитать его.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1649"/>
         <source>Select a relief in the tree to toggle it with the source solid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите рельеф в дереве, чтобы переключать его с исходным телом.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1653"/>
         <source>The source solid is shown — you can edit it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Показано исходное тело — его можно править.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1653"/>
         <source>The relief is shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>Показан рельеф.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1668"/>
         <source>The selected faces have no relief.</source>
-        <translation type="unfinished"></translation>
+        <translation>На выбранных гранях нет рельефа.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1674"/>
@@ -1850,7 +1850,7 @@
     <message>
         <location filename="../../surface_panel.py" line="1681"/>
         <source>Relief removed (Ctrl+Z undoes). The source solid is visible again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Рельеф удалён (Ctrl+Z отменяет). Исходное тело снова видно.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1700"/>
@@ -1860,17 +1860,17 @@
     <message>
         <location filename="../../surface_panel.py" line="1719"/>
         <source>Choose a pattern.</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите узор.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1772"/>
         <source>Computing in a separate process. You can keep working in FreeCAD.</source>
-        <translation type="unfinished"></translation>
+        <translation>Расчёт в отдельном процессе. В FreeCAD можно работать дальше.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1796"/>
         <source>Computing in a separate process: {0}. You can keep working.</source>
-        <translation type="unfinished"></translation>
+        <translation>Расчёт в отдельном процессе: {0}. Можно работать дальше.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1804"/>
@@ -1880,27 +1880,27 @@
     <message>
         <location filename="../../surface_panel.py" line="1813"/>
         <source>Python could not be started: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось запустить Python: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1827"/>
         <source>Time limit exceeded; the model was not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Время расчёта истекло; модель не изменена.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1828"/>
         <source>Cancelled. The model was not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Отменено. Модель не изменена.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1832"/>
         <source>{0} (details in a separate window)</source>
-        <translation type="unfinished"></translation>
+        <translation>{0} (подробности в отдельном окне)</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1835"/>
         <source>The target document was closed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Целевой документ закрыт.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1857"/>
@@ -1920,7 +1920,7 @@
     <message>
         <location filename="../../surface_panel.py" line="1887"/>
         <source>Preview: {0:,} triangles (simplified). “Apply pattern” creates the real relief; the preview will disappear.</source>
-        <translation type="unfinished"></translation>
+        <translation>Предпросмотр: {0:,} треугольников (упрощённо). «Нанести узор» создаст настоящий рельеф; предпросмотр исчезнет.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1906"/>
@@ -1945,42 +1945,42 @@
     <message>
         <location filename="../../surface_panel.py" line="1924"/>
         <source>The language will change after FreeCAD is restarted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Язык изменится после перезапуска FreeCAD.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1929"/>
         <source>Default settings restored.</source>
-        <translation type="unfinished"></translation>
+        <translation>Восстановлены настройки по умолчанию.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1937"/>
         <source>Diagnostic report error: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка диагностического отчёта: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1939"/>
         <source>Report saved locally (nothing is sent): {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Отчёт сохранён на этом компьютере (ничего не отправляется): {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1949"/>
         <source>The source solid was deleted during the computation — the result was discarded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Исходное тело удалено во время расчёта — результат отброшен.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1953"/>
         <source>The source solid cannot be read — the result was discarded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Исходное тело не удалось прочитать — результат отброшен.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1955"/>
         <source>The solid changed during the computation — the result was discarded, the relief is unchanged.</source>
-        <translation type="unfinished"></translation>
+        <translation>Тело изменилось во время расчёта — результат отброшен, рельеф прежний.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1991"/>
         <source>Relief — {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Рельеф — {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1993"/>
@@ -1990,27 +1990,27 @@
     <message>
         <location filename="../../surface_panel.py" line="2033"/>
         <source>Done: {0:,} triangles. The source was not changed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Готово: {0:,} треугольников. Исходное тело не изменено.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2035"/>
         <source>Faces with relief: {0}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Граней с рельефом: {0}.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2037"/>
         <source>Teeth around the circumference: {0}, pitch {1} mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Зубьев по окружности: {0}, шаг {1} мм.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2039"/>
         <source>Self-intersection check: none found.</source>
-        <translation type="unfinished"></translation>
+        <translation>Проверка самопересечений: не найдены.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2043"/>
         <source>Note: on this face the pattern changes scale up to ×{0:.2f} (cone, sphere, torus or uneven surface) — check the preview on the model.</source>
-        <translation type="unfinished"></translation>
+        <translation>Внимание: на этой грани масштаб узора меняется до ×{0:.2f} (конус, сфера, тор или неровная поверхность) — проверьте вид на модели.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2051"/>
@@ -2021,18 +2021,18 @@
         <location filename="../../surface_panel.py" line="2060"/>
         <location filename="../../surface_panel.py" line="2109"/>
         <source>Saved {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранено: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2062"/>
         <location filename="../../surface_panel.py" line="2111"/>
         <source>Save error: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка сохранения: {0}</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2099"/>
         <source>Pick a textured face or select a relief in the tree to export it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Чтобы экспортировать, укажите грань с текстурой или выберите рельеф в дереве.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2101"/>
@@ -2047,7 +2047,7 @@
     <message>
         <location filename="../../surface_panel.py" line="2182"/>
         <source>Generate a solid, knurl or relief of the selected face for 3D printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Создать тело, накатку или рельеф выбранной грани для 3D-печати</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2202"/>
@@ -2057,7 +2057,7 @@
     <message>
         <location filename="../../surface_panel.py" line="2203"/>
         <source>Open the panel: click faces of the solid, choose a pattern, apply. Further faces join the relief.</source>
-        <translation type="unfinished"></translation>
+        <translation>Открыть панель: щёлкните грани тела, выберите узор, нанесите. Следующие грани войдут в тот же рельеф.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2205"/>
@@ -2067,12 +2067,12 @@
     <message>
         <location filename="../../surface_panel.py" line="2206"/>
         <source>Load the pattern and parameters of the selected textured face to change them</source>
-        <translation type="unfinished"></translation>
+        <translation>Загрузить узор и параметры выбранной грани с текстурой, чтобы их изменить</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2209"/>
         <source>Recompute the relief after the solid changed — patterns and face parameters are kept</source>
-        <translation type="unfinished"></translation>
+        <translation>Пересчитать рельеф после изменения тела — узоры и параметры граней сохраняются</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2211"/>
@@ -2082,7 +2082,7 @@
     <message>
         <location filename="../../surface_panel.py" line="2212"/>
         <source>Show the source solid for further editing, or the relief again (Ctrl+Z undoes)</source>
-        <translation type="unfinished"></translation>
+        <translation>Показать исходное тело для правки или снова рельеф (Ctrl+Z отменяет)</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2214"/>
@@ -2092,22 +2092,22 @@
     <message>
         <location filename="../../surface_panel.py" line="2215"/>
         <source>New standalone solid with a pattern: cylinder/knob, sleeve, plate, cone, sphere</source>
-        <translation type="unfinished"></translation>
+        <translation>Новое отдельное тело с узором: цилиндр/ручка, втулка, пластина, конус, сфера</translation>
     </message>
     <message>
         <location filename="../../walidacja.py" line="16"/>
         <source>The source or resulting mesh is not closed and consistently oriented. Operation stopped; the source was kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>Исходная или итоговая сетка не замкнута либо её грани ориентированы несогласованно. Операция остановлена; исходное тело сохранено.</translation>
     </message>
     <message>
         <location filename="../../walidacja.py" line="43"/>
         <source>Degenerate mesh triangle.</source>
-        <translation type="unfinished"></translation>
+        <translation>Вырожденный треугольник сетки.</translation>
     </message>
     <message>
         <location filename="../../walidacja.py" line="52"/>
         <source>The mesh does not have a positive volume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Объём сетки не положительный.</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="15"/>
@@ -2432,82 +2432,82 @@
     <message>
         <location filename="../../wzory.py" line="89"/>
         <source>Equation: limit of 300 characters.</source>
-        <translation type="unfinished"></translation>
+        <translation>Уравнение: не более 300 символов.</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="92"/>
         <source>The equation is too complex.</source>
-        <translation type="unfinished"></translation>
+        <translation>Уравнение слишком сложное.</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="94"/>
         <source>Element not allowed in the equation; write powers as products.</source>
-        <translation type="unfinished"></translation>
+        <translation>Недопустимый элемент в уравнении; степени записывайте как произведения.</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="95"/>
         <source>Unknown name in the equation: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Неизвестное имя в уравнении: {0}</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="96"/>
         <source>Function not allowed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Недопустимая функция.</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="97"/>
         <source>Constant not allowed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Недопустимая константа.</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="176"/>
         <source>The equation returns an infinite value.</source>
-        <translation type="unfinished"></translation>
+        <translation>Уравнение даёт бесконечное значение.</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="178"/>
         <source>Unknown pattern: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Неизвестный узор: {0}</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="332"/>
         <source>Zone: start &lt; end, range 0–100%, fade &gt; 0 and up to 50%.</source>
-        <translation type="unfinished"></translation>
+        <translation>Зона: начало &lt; конец, диапазон 0–100%, затухание &gt; 0 и до 50%.</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="374"/>
         <source>Maya-inspired glyph reliefs</source>
-        <translation type="unfinished"></translation>
+        <translation>Рельефы по мотивам глифов майя</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="375"/>
         <source>Maya-inspired mask</source>
-        <translation type="unfinished"></translation>
+        <translation>Маска по мотивам майя</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="376"/>
         <source>Maya-inspired temple</source>
-        <translation type="unfinished"></translation>
+        <translation>Храм по мотивам майя</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="377"/>
         <source>Maya-inspired scroll</source>
-        <translation type="unfinished"></translation>
+        <translation>Завиток по мотивам майя</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="378"/>
         <source>Maya-inspired serpent</source>
-        <translation type="unfinished"></translation>
+        <translation>Змей по мотивам майя</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="379"/>
         <source>Maya-inspired stela</source>
-        <translation type="unfinished"></translation>
+        <translation>Стела по мотивам майя</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="380"/>
         <source>Maya-inspired sun</source>
-        <translation type="unfinished"></translation>
+        <translation>Солнце по мотивам майя</translation>
     </message>
     <message>
         <location filename="../../wzory_dodatkowe.py" line="400"/>
@@ -2707,32 +2707,32 @@
     <message>
         <location filename="../../zadanie.py" line="189"/>
         <source>The worker process did not create a file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Рабочий процесс не создал файл.</translation>
     </message>
     <message>
         <location filename="../../zestawy.py" line="30"/>
         <source>The preset file is too large.</source>
-        <translation type="unfinished"></translation>
+        <translation>Файл наборов слишком велик.</translation>
     </message>
     <message>
         <location filename="../../zestawy.py" line="34"/>
         <source>The preset library is damaged. Saving a new preset keeps a copy of the damaged file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Библиотека наборов повреждена. При сохранении нового набора останется копия повреждённого файла.</translation>
     </message>
     <message>
         <location filename="../../zestawy.py" line="36"/>
         <source>This is not a Wzory Powierzchni preset file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Это не файл наборов Wzory Powierzchni.</translation>
     </message>
     <message>
         <location filename="../../zestawy.py" line="38"/>
         <source>The preset file comes from a newer version of Wzory Powierzchni.</source>
-        <translation type="unfinished"></translation>
+        <translation>Файл наборов создан более новой версией Wzory Powierzchni.</translation>
     </message>
     <message>
         <location filename="../../zestawy.py" line="74"/>
         <source>Enter a preset name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Введите имя набора.</translation>
     </message>
 </context>
 </TS>

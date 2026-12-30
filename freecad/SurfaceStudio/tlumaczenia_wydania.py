@@ -2,6 +2,9 @@
 """Uzupełnienia nazw atlasu i głównych poleceń, działające bez kompilatora Qt.
 Brak wpisu oznacza użycie katalogu Qt, a nie udawanie tłumaczenia.
 """
+import json
+from pathlib import Path
+
 KODY = ('de','fr','it','es','pt','cs','sk','uk','ru','nl','zh-CN','ja','ko')
 WIERSZE = '''
 Polish folk ornaments|Polnische Volksornamente|Ornements populaires polonais|Ornamenti popolari polacchi|Ornamentos populares polacos|Ornamentos populares polacos|Polské lidové ornamenty|Poľské ľudové ornamenty|Польські народні орнаменти|Польские народные орнаменты|Poolse volksornamenten|波兰民间纹饰|ポーランドの民俗文様|폴란드 민속 문양
@@ -125,6 +128,9 @@ def _zbuduj():
     return dane
 
 DANE = _zbuduj()
+# Rosyjski jest jednym z trzech pełnych języków projektu, więc ma też opisy wzorów i struktur.
+for _en, _ru in json.loads((Path(__file__).parent / 'resources' / 'translations' / 'uzupelnienia_ru.json').read_text(encoding='utf-8')).items():
+    DANE.setdefault(_en, {}).setdefault('ru', _ru)
 
 
 def uzupelnij(kod, tekst):

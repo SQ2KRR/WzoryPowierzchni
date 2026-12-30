@@ -57,6 +57,17 @@ class TestPliki(unittest.TestCase):
             finally:
                 jezyki.TLUMACZENIA = dawny
 
+    def test_rosyjski_kompletny(self):
+        """Rosyjski jest jednym z trzech pełnych języków: napisy Qt oraz opisy wzorów i struktur."""
+        brak = [z for z, t in wiadomosci(TL / 'SurfaceStudio_ru.ts') if not t]
+        self.assertFalse(brak, brak[:5])
+        from freecad.SurfaceStudio import opisy, tlumaczenia_wydania as tw
+        gotowe = {z for z, t in wiadomosci(TL / 'SurfaceStudio_ru.ts')} | {en for en, w in tw.DANE.items() if w.get('ru')}
+        teksty = {en for grupa in (opisy.OPISY, opisy.POLA, opisy.KONSTRUKCJE, opisy.STRUKTURY_STALE, opisy.TEKSTY_P12)
+                  for _, en in grupa.values()} | set(opisy.NAPISY_STRUKTUR)
+        brak = sorted(t for t in teksty - gotowe if any(z.isalpha() for z in t))
+        self.assertFalse(brak, brak[:5])
+
     def test_polski_kompletny(self):
         brak = [s for s, t in wiadomosci(TL / 'SurfaceStudio_pl.ts') if t is None]
         self.assertEqual(brak, [], 'polski musi być kompletny')

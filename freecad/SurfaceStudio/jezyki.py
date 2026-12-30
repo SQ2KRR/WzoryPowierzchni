@@ -8,6 +8,8 @@ Wzory Powierzchni. Brak tłumaczenia → tekst angielski (źródłowy). Nowy ję
 resources/translations/SurfaceStudio_<kod>.ts (instrukcja w dokumentacja/TLUMACZENIA.md)
 — bez zmian w kodzie generatora.
 """
+import os
+import re
 from pathlib import Path
 
 from .komunikaty import KONTEKST
@@ -40,6 +42,9 @@ def dostepne_jezyki():
 
 
 def wybrany_jezyk():
+    # Zmienna ta sama co w pozostałych dodatkach: próby okien w każdym języku bez zmiany ustawień użytkownika.
+    if os.environ.get('SQ2KRR_JEZYK'):
+        return os.environ['SQ2KRR_JEZYK']
     try:
         from PySide import QtCore
         return str(QtCore.QSettings('SurfaceStudio', 'Panel').value('jezyk', '') or '')
@@ -118,6 +123,14 @@ def tr(tekst):
             except ImportError:
                 pass
     return wynik
+
+
+def blad_struktury(e):
+    """Silnik struktur mówi tylko po polsku; w innym języku dopisujemy, co się stało, i zostawiamy szczegół."""
+    tekst = str(e)
+    if kod_jezyka().split('-')[0] == 'pl' or not re.search('[ąćęłńóśźż]|^(Brak|Za|Nie|Limit|Pusta) ', tekst):
+        return tekst
+    return tr('The structure cannot be made with these settings. Engine message (Polish only): {0}').format(tekst)
 
 
 def tekst_bledu(e):

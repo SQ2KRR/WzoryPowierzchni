@@ -11,9 +11,10 @@ from .odczyt_struktur import wstaw_do_dokumentu
 
 
 if __package__:
-    from ..jezyki import tr as _t
+    from ..jezyki import tr as _t, blad_struktury as _blad
 else:
     def _t(s): return QtCore.QCoreApplication.translate('SurfaceStudio',s)
+    _blad = str
 
 
 class EtykietaStanu(QtWidgets.QLabel):
@@ -161,7 +162,7 @@ class PanelStruktur(QtWidgets.QDialog):
             self.dane=self.aktualne_zadanie()
             self.proces=ProcesStruktur(self.interpreter,Path(__file__).with_name('uruchom_struktury.py'),self.dane)
             self.pasek.setValue(0); self.info.setText(_t('Generating geometry…')); self.odblokuj(); self.timer.start()
-        except Exception as e: self.info.setText(str(e))
+        except Exception as e: self.info.setText(_blad(e))
 
     def odswiez(self):
         try:
@@ -189,8 +190,8 @@ class PanelStruktur(QtWidgets.QDialog):
                 if 'kompensacja_luzu' in r:
                     o=r['kompensacja_luzu']; tekst+=' '+_t('Actual flat clearance: {0:.3f} mm; attempts: {1}.').format(o['luz_rozwiniecia_mm'],len(o['proby']))
                 self.info.setText(tekst)
-            else: self.zakoncz(_t('Calculation stopped.') if stan!='blad' else str(r)); return
-        except Exception as e: self.zakoncz(str(e)); return
+            else: self.zakoncz(_t('Calculation stopped.') if stan!='blad' else _blad(r)); return
+        except Exception as e: self.zakoncz(_blad(e)); return
         self.timer.stop(); self.odblokuj()
 
     def zakoncz(self,tekst):
@@ -210,11 +211,11 @@ class PanelStruktur(QtWidgets.QDialog):
             if doc is None: raise ValueError(_t('No active document.'))
             cz,_=self.gotowy.odbierz(); wstaw_do_dokumentu(doc,cz,self.dane_gotowe,self.fabryka_siatki)
             self.info.setText(_t('Result inserted into document.'))
-        except Exception as e: self.info.setText(str(e))
+        except Exception as e: self.info.setText(_blad(e))
 
     def zapisz_wynik(self):
         try: self.wymagaj_aktualnego()
-        except ValueError as e: self.info.setText(str(e)); return
+        except ValueError as e: self.info.setText(_blad(e)); return
         n,_=QtWidgets.QFileDialog.getSaveFileName(self,_t('Export 3MF'),'SurfaceStudio.3mf','3MF (*.3mf)')
         if not n: return
         cel=Path(n)
@@ -223,7 +224,7 @@ class PanelStruktur(QtWidgets.QDialog):
             with tempfile.TemporaryDirectory(dir=cel.parent) as tmp:
                 p=Path(tmp)/'model.3mf'; shutil.copyfile(self.gotowy.wynik,p); os.replace(p,cel)
             self.info.setText(_t('3MF exported.'))
-        except Exception as e: self.info.setText(str(e))
+        except Exception as e: self.info.setText(_blad(e))
 
     def done(self,r):
         if hasattr(self,'konfiguracja_silnika'): self.konfiguracja_silnika.anuluj()
