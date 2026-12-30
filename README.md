@@ -1,101 +1,62 @@
-<p align="center">
-  <img src="docs/media/banner.png" alt="Surface Studio — FreeCAD workbench" width="100%">
-</p>
-<p align="center"><a href="README.pl.md"><strong>Polski</strong></a> · <strong>English</strong> · <a href="LICENSE">MIT License</a></p>
+<!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/WzoryPowierzchni.json. -->
+<p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Wzory Powierzchni"></p>
 
-# Surface Studio for FreeCAD
+# Wzory Powierzchni 1.0.0
 
-**Turn ordinary CAD faces into real, functional and decorative 3D surfaces.**
+**Polski** · [English](README.en.md) · [Русский](README.ru.md)
 
-Surface Studio began with a practical question: how can we knurl a part for 3D printing without building hundreds of separate CAD features? It grew into an independent FreeCAD workbench for procedural surface structures, precise knurling and printable reliefs. Instead of applying a visual material, it generates actual geometry that can be exported to a slicer.
+**Moletowanie, faktury i reliefy 3D na ścianach modeli.**
 
-| 100 patterns | Parametric workflow | STL / 3MF | Open source |
-| :---: | :---: | :---: | :---: |
-| Technical, organic and decorative | Keep editing the source solid | Real mesh geometry | MIT · offline · no registration |
+Wskazujesz ściany i wzór, a dodatek tworzy relief gotowy do druku. Bryła źródłowa zostaje bez zmian. Działa bez internetu. Dawniej Surface Studio.
 
-## See it in action
+| Wersja | Stan | Wymagania | Licencja |
+|:---:|:---:|:---:|:---:|
+| 1.0.0 | do prób | FreeCAD 1.0+ | [MIT](LICENSE) |
 
-![Surface Studio 1.0.0 — organic texture on a real enclosure in FreeCAD](docs/media/organic.png)
+### [⬇ Pobierz wersję 1.0.0](https://github.com/SQ2KRR/WzoryPowierzchni/archive/refs/heads/main.zip)
 
-*Actual Surface Studio 1.0.0 session in FreeCAD 26.3 on Windows. The enclosure is a real hobby project, not a mock-up.*
+<table>
+<tr>
+<td width="33%" align="center"><img src="docs/media/organic.png" alt="Faktura organiczna na obudowie"><br><sub>Faktura organiczna na obudowie</sub></td>
+<td width="33%" align="center"><img src="docs/media/diamond.png" alt="Wzór diamentowy"><br><sub>Wzór diamentowy</sub></td>
+<td width="33%" align="center"><img src="dokumentacja/obrazy/katalog_wzorow.png" alt="Katalog wzorów"><br><sub>Katalog wzorów</sub></td>
+</tr>
+</table>
 
-| Diamond quilting | Perlage-inspired metal finish |
-| :---: | :---: |
-| ![Diamond quilting on a model](docs/media/diamond.png) | ![Perlage pattern on a model](docs/media/perlage.png) |
+## Możliwości
 
-## More than knurling
+- 100 wzorów technicznych, organicznych i ozdobnych
+- Dokładne moletowanie z regulowaną podziałką i zarysem
+- Wiele ścian i stref, maski z obrazu lub szkicu, wygaszanie krawędzi
+- Własne wzory z PNG, JPG, SVG lub wzoru matematycznego
+- Obliczenia w osobnym procesie, z możliwością anulowania
 
-- **Functional surfaces:** knobs, handles, grips, directional treads and technical patterns.
-- **Decorative surfaces:** leather, fabric, paving, organic and mathematical structures, metal-inspired finishes.
-- **Precise knurling:** RAA/RBL/RBR/RGE/RGV/RKE/RKV-inspired profiles on supported planar and cylindrical faces, with configurable pitch and profile. No claim of DIN 82 compliance.
-- **Flexible placement:** multiple faces, multiple zones, image/sketch masks, edge fade, convex or recessed reliefs and blended patterns.
-- **Custom designs:** PNG/JPG/SVG height maps, mathematical expressions and reusable presets.
-- **Standalone textured solids:** knobs, sleeves, plates, cones and spheres.
+## Instalacja
 
-<details>
-<summary><strong>Explore the pattern library</strong></summary>
+1. Pobierz i rozpakuj ZIP.
+2. W FreeCAD uruchom makro `Zainstaluj_SurfaceStudio.FCMacro` i wskaż pobrany ZIP.
+3. Uruchom FreeCAD ponownie. Na liście środowisk dodatek ma jeszcze starą nazwę **Surface Studio**.
 
-![Catalogue of procedural patterns](dokumentacja/obrazy/katalog_wzorow.png)
+## Zanim użyjesz
 
-[Full pattern catalogue](dokumentacja/KATALOG_WZOROW.md)
-</details>
+- Wynikiem jest siatka, a nie bryła. Do druku eksportuj sam relief.
+- Relief może mieć najwyżej 400 tysięcy trójkątów. Program może zgrubić siatkę i o tym informuje.
+- Używane w FreeCAD 26.3 pod Windows. Linuksa i macOS nie sprawdzono w działającym programie.
 
-## Designed for real engineering workflows
+## Dokumentacja
 
-1. Open a parametric solid and choose **Surface Studio** from the workbench selector.
-2. Select one or more faces in the 3D view, choose a pattern and enter pitch, height and other parameters.
-3. Preview the pattern and apply it. Heavy calculations run in a separate process with progress and cancellation.
-4. Continue editing the original solid using **Solid ↔ relief**. Update the linked relief after changing the model; ambiguous face matches require manual selection.
-5. Export the **relief**, rather than both the relief and source body, to STL or 3MF.
+- [Instrukcja](dokumentacja/INSTRUKCJA.md)
+- [Instrukcja po angielsku](dokumentacja/MANUAL_EN.md)
+- [Katalog wzorów](dokumentacja/KATALOG_WZOROW.md)
+- [Wersja testowa 1.2.0-rc.1](https://github.com/SQ2KRR/WzoryPowierzchni/releases/tag/v1.2.0-rc.1)
+- [Historia zmian](CHANGELOG.md)
+- [Szczegółowy opis](dokumentacja/OPIS_SZCZEGOLOWY.md)
+- [Zgłoś błąd](https://github.com/SQ2KRR/WzoryPowierzchni/issues)
 
-![Geometry processing in a separate process, actual FreeCAD session](docs/media/processing.png)
+## Licencja
 
-The original solid is preserved. The textured result is a mesh, not a new Part Design BREP feature. It is intended primarily for 3D printing. The exact knurling mode is limited to supported planar/cylindrical faces and compatible settings; curved and freeform surfaces have additional limitations.
+Kod i dokumentacja projektu: [MIT](LICENSE). Biblioteki i materiały innych autorów zachowują własne licencje.
 
-## Installation
+---
 
-**Current release: 1.0.0.** Developed and used with FreeCAD 26.3 on Windows. The package declares FreeCAD 1.0 or newer; other versions and platforms need further testing.
-
-1. Download the [source ZIP](https://github.com/SQ2KRR/SurfaceStudio/archive/refs/heads/main.zip) (or the installable ZIP from [Releases](https://github.com/SQ2KRR/SurfaceStudio/releases), when available). The installer macro accepts both archive layouts.
-2. In FreeCAD, enable **View → Panels → Python console**. On Windows run:
-
-   ```python
-   import os; os.startfile(os.path.join(App.getUserAppDataDir(), "Mod"))
-   ```
-
-   On other systems, `print(App.getUserAppDataDir())` shows the user data directory; open its `Mod` subfolder.
-3. Close FreeCAD. Move any older Surface Studio installation outside `Mod`, then extract the add-on folder into `Mod` and name it `SurfaceStudio` (the folder must contain `package.xml`).
-4. Restart FreeCAD and select **Surface Studio**.
-
-No additional packages should be required for a normal FreeCAD installation. The standard installer macro is also included. Official Addon Manager indexing is planned, not currently claimed.
-
-## Documentation and support
-
-| Resource | Link |
-| --- | --- |
-| User manual | [English](dokumentacja/MANUAL_EN.md) · [Polski](dokumentacja/INSTRUKCJA.md) |
-| Pattern library | [Catalogue](dokumentacja/KATALOG_WZOROW.md) |
-| Limitations | [Known limitations](dokumentacja/OGRANICZENIA_I_ZADANIA.md) |
-| Translations | [Coverage and contribution guide](dokumentacja/TLUMACZENIA.md) |
-| Development | [Developer guide](dokumentacja/DEVELOPERS.md) · [Contributing](CONTRIBUTING.md) |
-| Testing | [Test procedure](dokumentacja/PROBY_W_FREECAD.md) · [Measurements](dokumentacja/TESTY_I_POMIARY.md) |
-| Report a problem | [Issues](../../issues) |
-
-## Release quality and limitations
-
-Version 1.0.0 is the first public milestone. Practical use of the panel and texture generation is demonstrated in the screenshots above. The supplied development report records 169 automated tests; an independent Linux run passed 131, skipped 38 (Qt tooling unavailable), and found no failures. These are not a certification of all FreeCAD integrations or physical prints. Windows/FreeCAD 26.3 has been used by the author; Linux, macOS and older FreeCAD versions remain unverified in the real application. CI is configured, not yet reported as passing.
-
-- English and Polish are complete in the project translation report; German and 13 additional languages are partial, with English fallback. Translation quality outside Polish has not been independently reviewed.
-- Planar, cylindrical, conical, spherical and toroidal faces are implemented. B-spline and revolved surfaces are experimental.
-- The current limit is 400,000 triangles per relief. The add-on may increase the pattern pitch or coarsen the mesh to stay within this limit and reports the change. Verify actual dimensions for technical use.
-- Mesh checks and printability warnings are helpful, not guarantees. Inspect the result in your slicer before printing. Heavy computation is offloaded; importing and displaying large meshes can still temporarily occupy the GUI.
-
-## Free to use, modify and share
-
-Surface Studio is an independent open-source project, licensed under [MIT](LICENSE). Use it privately or commercially, modify it, redistribute it and build on it. Keep the required copyright and licence notices. Third-party dependencies retain their own licences: [notices](THIRD_PARTY_NOTICES.md).
-
-**Your models remain yours.** Surface Studio imposes no additional restrictions on generated geometry; rights in your own input models still apply. The software is provided without warranty. No activation, subscription, telemetry or mandatory Internet access.
-
-Developed as a practical Polish hobby-engineering project. Maintained by **SQ2KRR and contributors**. Surface Studio is not affiliated with or endorsed by FreeCAD or Microsoft.
-
-[Contributions and reports welcome](CONTRIBUTING.md) · [MIT License](LICENSE)
+<p align="center"><a href="https://github.com/SQ2KRR">Wszystkie projekty</a> · <a href="https://github.com/SQ2KRR/SQ2KRR/blob/main/KONSTYTUCJA.md">Zasady projektów</a></p>

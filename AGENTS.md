@@ -1,3 +1,7 @@
+# Zasady wspólne
+
+Obowiązuje [Konstytucja projektów SQ2KRR](https://github.com/SQ2KRR/SQ2KRR/blob/main/KONSTYTUCJA.md): nazwy, wersje, języki, wygląd strony i licencje. Plików `README` nie zmieniaj ręcznie; tworzy je skrypt opisany w konstytucji.
+
 # Zasady rozwoju
 
 Zachowuj działające funkcje. Polskie nazwy i komentarze poza API. Silnik bez zależności od FreeCAD, obliczenia nie blokują GUI. Nie zmieniaj modelu źródłowego. Zawsze uruchamiaj testy, odróżniaj je od testu FreeCAD i wydruku. Aktualizuj README, STAN_PROJEKTU i CHANGELOG. Nie publikuj bez zgody.

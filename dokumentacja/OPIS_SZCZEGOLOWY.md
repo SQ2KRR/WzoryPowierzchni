@@ -1,7 +1,9 @@
+> Szczegółowy opis przeniesiony ze strony głównej 30.12.2026. Aktualną wersję i pobieranie podaje [strona projektu](../README.md).
+
 <p align="center">
-  <img src="docs/media/banner_pl.png" alt="Surface Studio — FreeCAD workbench" width="100%">
+  <img src="../docs/media/banner_pl.png" alt="Surface Studio — FreeCAD workbench" width="100%">
 </p>
-<p align="center"><strong>Polski</strong> · <a href="README.md"><strong>English</strong></a> · <a href="LICENSE">Licencja MIT</a></p>
+<p align="center"><strong>Polski</strong> · <a href="OPIS_SZCZEGOLOWY.en.md"><strong>English</strong></a> · <a href="../LICENSE">Licencja MIT</a></p>
 
 # Surface Studio dla FreeCAD
 
@@ -15,13 +17,13 @@ Projekt zaczął się od praktycznej potrzeby: jak wykonać moletowanie elementu
 
 ## Zobacz program w działaniu
 
-![Surface Studio 1.0.0 — faktura organiczna na obudowie w FreeCAD](docs/media/organic.png)
+![Surface Studio 1.0.0 — faktura organiczna na obudowie w FreeCAD](../docs/media/organic.png)
 
 *Rzeczywista sesja Surface Studio 1.0.0 w FreeCAD 26.3 pod Windows. Obudowa pochodzi z projektu hobbystycznego, nie jest makietą demonstracyjną.*
 
 | Pikowanie w romby | Struktura inspirowana szlifem perłowym |
 | :---: | :---: |
-| ![Pikowanie na modelu](docs/media/diamond.png) | ![Szlif perłowy na modelu](docs/media/perlage.png) |
+| ![Pikowanie na modelu](../docs/media/diamond.png) | ![Szlif perłowy na modelu](../docs/media/perlage.png) |
 
 ## Znacznie więcej niż moletowanie
 
@@ -35,9 +37,9 @@ Projekt zaczął się od praktycznej potrzeby: jak wykonać moletowanie elementu
 <details>
 <summary><strong>Zobacz bibliotekę wzorów</strong></summary>
 
-![Katalog wzorów proceduralnych](dokumentacja/obrazy/katalog_wzorow.png)
+![Katalog wzorów proceduralnych](../dokumentacja/obrazy/katalog_wzorow.png)
 
-[Pełny katalog wzorów](dokumentacja/KATALOG_WZOROW.md)
+[Pełny katalog wzorów](../dokumentacja/KATALOG_WZOROW.md)
 </details>
 
 ## Projektowanie bez utraty modelu źródłowego
@@ -48,17 +50,17 @@ Projekt zaczął się od praktycznej potrzeby: jak wykonać moletowanie elementu
 4. Kontynuuj projektowanie przez **Bryła ↔ relief**. Po zmianie geometrii zaktualizuj powiązany relief; niejednoznaczne dopasowanie ścian wymaga ponownego wskazania.
 5. Wyeksportuj **relief**, a nie jednocześnie relief i bryłę źródłową, do STL lub 3MF.
 
-![Obliczenia w osobnym procesie — rzeczywista sesja FreeCAD](docs/media/processing.png)
+![Obliczenia w osobnym procesie — rzeczywista sesja FreeCAD](../docs/media/processing.png)
 
 Bryła źródłowa pozostaje zachowana. Wynik teksturowania jest siatką, nie kolejną bryłową operacją Part Design. Dodatek jest przeznaczony przede wszystkim do druku 3D. Dokładne moletowanie dotyczy obsługiwanych ścian płaskich i walcowych oraz zgodnych ustawień; powierzchnie krzywoliniowe mają dodatkowe ograniczenia.
 
 ## Instalacja
 
-[Pobierz ZIP z kodem dodatku](https://github.com/SQ2KRR/SurfaceStudio/archive/refs/heads/main.zip). Makro instalacyjne obsługuje także archiwum pobrane bezpośrednio z GitHuba.
+[Pobierz ZIP z kodem dodatku](https://github.com/SQ2KRR/WzoryPowierzchni/archive/refs/heads/main.zip). Makro instalacyjne obsługuje także archiwum pobrane bezpośrednio z GitHuba.
 
 **Aktualne wydanie: 1.0.0.** Opracowane i używane w FreeCAD 26.3 pod Windows. Pakiet deklaruje minimalną wersję FreeCAD 1.0; pozostałe wersje i systemy wymagają dalszych prób.
 
-1. Pobierz `SurfaceStudio_1.0.0.zip` z zakładki [Releases](../../releases).
+1. Pobierz `SurfaceStudio_1.0.0.zip` z zakładki [Releases](https://github.com/SQ2KRR/WzoryPowierzchni/releases).
 2. W FreeCAD włącz **Widok → Panele → Konsola Pythona**. W Windows wykonaj:
 
    ```python
@@ -75,13 +77,13 @@ Standardowa instalacja FreeCAD nie powinna wymagać dodatkowych pakietów. Dost�
 
 | Materiał | Odnośnik |
 | --- | --- |
-| Instrukcja użytkownika | [Polski](dokumentacja/INSTRUKCJA.md) · [English](dokumentacja/MANUAL_EN.md) |
-| Biblioteka wzorów | [Katalog](dokumentacja/KATALOG_WZOROW.md) |
-| Ograniczenia | [Znane ograniczenia](dokumentacja/OGRANICZENIA_I_ZADANIA.md) |
-| Tłumaczenia | [Stan i instrukcja](dokumentacja/TLUMACZENIA.md) |
-| Rozwój | [Dokumentacja techniczna](dokumentacja/TECHNICZNA.md) · [Współpraca](CONTRIBUTING.md) |
-| Testy | [Procedury prób](dokumentacja/PROBY_W_FREECAD.md) · [Pomiary](dokumentacja/TESTY_I_POMIARY.md) |
-| Zgłaszanie błędów | [Issues](../../issues) |
+| Instrukcja użytkownika | [Polski](../dokumentacja/INSTRUKCJA.md) · [English](../dokumentacja/MANUAL_EN.md) |
+| Biblioteka wzorów | [Katalog](../dokumentacja/KATALOG_WZOROW.md) |
+| Ograniczenia | [Znane ograniczenia](../dokumentacja/OGRANICZENIA_I_ZADANIA.md) |
+| Tłumaczenia | [Stan i instrukcja](../dokumentacja/TLUMACZENIA.md) |
+| Rozwój | [Dokumentacja techniczna](../dokumentacja/TECHNICZNA.md) · [Współpraca](../CONTRIBUTING.md) |
+| Testy | [Procedury prób](../dokumentacja/PROBY_W_FREECAD.md) · [Pomiary](../dokumentacja/TESTY_I_POMIARY.md) |
+| Zgłaszanie błędów | [Issues](https://github.com/SQ2KRR/WzoryPowierzchni/issues) |
 
 ## Stan wydania i ograniczenia
 
@@ -94,10 +96,10 @@ Wersja 1.0.0 to pierwsze wydanie przeznaczone dla społeczności. Zrzuty pokazuj
 
 ## Wolne oprogramowanie — bez sztucznych ograniczeń
 
-Surface Studio jest niezależnym projektem otwartoźródłowym na licencji [MIT](LICENSE). Możesz go używać prywatnie i komercyjnie, modyfikować, rozpowszechniać i rozwijać z zachowaniem wymaganych informacji o autorstwie i licencji. Zależności zachowują własne licencje: [informacje](THIRD_PARTY_NOTICES.md).
+Surface Studio jest niezależnym projektem otwartoźródłowym na licencji [MIT](../LICENSE). Możesz go używać prywatnie i komercyjnie, modyfikować, rozpowszechniać i rozwijać z zachowaniem wymaganych informacji o autorstwie i licencji. Zależności zachowują własne licencje: [informacje](../THIRD_PARTY_NOTICES.md).
 
 **Twoje modele pozostają Twoje.** Surface Studio nie nakłada dodatkowych ograniczeń na wygenerowaną geometrię; obowiązują prawa do wykorzystanych modeli wejściowych. Program jest dostarczany bez gwarancji. Bez aktywacji, abonamentu, telemetrii i obowiązkowego połączenia z Internetem.
 
 Projekt powstał w Polsce z praktycznej potrzeby inżynierskiej. Opiekun: **SQ2KRR i współtwórcy**. Surface Studio nie jest oficjalnym produktem FreeCAD ani Microsoft i nie jest przez te podmioty sponsorowany.
 
-[Zapraszamy do współpracy](CONTRIBUTING.md) · [Licencja MIT](LICENSE)
+[Zapraszamy do współpracy](../CONTRIBUTING.md) · [Licencja MIT](../LICENSE)
