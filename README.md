@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/WzoryPowierzchni.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Wzory Powierzchni"></p>
 
-# Wzory Powierzchni 1.3
+# Wzory Powierzchni 1.4
 
 **Polski** · [English](README.en.md) · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Wskazujesz ściany i wzór, a dodatek tworzy relief gotowy do druku. Bryła źr�
 
 | Wersja | Stan | Wymagania | Licencja |
 |:---:|:---:|:---:|:---:|
-| 1.3 | do prób | FreeCAD 1.0+ | [MIT](LICENSE) |
+| 1.4 | do prób | FreeCAD 1.0+ | [MIT](LICENSE) |
 
-### [⬇ Pobierz wersję 1.3](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-1.3.zip)
+### [⬇ Pobierz wersję 1.4](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-1.4.zip)
 
 <table>
 <tr>
@@ -32,6 +32,10 @@ Wskazujesz ściany i wzór, a dodatek tworzy relief gotowy do druku. Bryła źr�
 - Obliczenia w osobnym procesie, z możliwością anulowania
 
 ## Instalacja
+
+**Z menedżera dodatków FreeCAD.** Usuń z katalogu `Mod` kopię zainstalowaną ręcznie. W ustawieniach menedżera, w tabeli **Custom repositories**, dodaj adres `https://github.com/SQ2KRR/WzoryPowierzchni` i gałąź `main`. Potem znajdź dodatek na liście i zainstaluj go.
+
+**Ręcznie z paczki:**
 
 1. Usuń z katalogu `Mod` poprzedni folder `SurfaceStudio`. Katalog danych pokaże `App.getUserAppDataDir()` w konsoli Pythona FreeCAD.
 2. Rozpakuj paczkę do `Mod`. Folder nadal nazywa się `SurfaceStudio`, żeby otwierały się wcześniejsze projekty.

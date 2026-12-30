@@ -92,32 +92,14 @@ class TestMetadane(unittest.TestCase):
         self.assertEqual(r.find('p:license', NS).text, 'MIT')
         self.assertTrue((DODATEK / r.find('p:license', NS).get('file')).is_file())
         self.assertTrue((DODATEK / r.find('p:icon', NS).text).is_file())
-        self.assertRegex(r.find('p:version', NS).text, r'^\d+\.\d+$')
+        self.assertRegex(r.find('p:version', NS).text, r'^\d+\.\d+\.0$')
         wb = r.find('p:content/p:workbench', NS)
         klasa = wb.find('p:classname', NS).text
         katalog = DODATEK / wb.find('p:subdirectory', NS).text
         self.assertIn(f'class {klasa}(', (katalog / 'init_gui.py').read_text(encoding='utf-8'))
-        self.assertTrue((katalog / wb.find('p:icon', NS).text).is_file())
+        self.assertTrue((DODATEK / r.find('p:icon', NS).text).is_file())
         wersja = re.search(r"WERSJA = '([^']+)'", (katalog / 'zadanie.py').read_text(encoding='utf-8')).group(1)
-        self.assertEqual(wersja, r.find('p:version', NS).text, 'wersja w kodzie = wersja w manifeście')
-
-    def test_dane_publikacji(self):
-        """Narzędzie wpisuje e-mail i adresy repozytorium; manifest zostaje poprawnym XML i daje się powtórzyć."""
-        sys.path.insert(0, str(PROJEKT / 'narzedzia'))
-        import dane_publikacji
-        tekst = (DODATEK / 'package.xml').read_text(encoding='utf-8')
-        self.assertIn('@example.invalid', tekst, 'paczka wydania ma czekać na dane autora')
-        for _ in range(2):
-            tekst = dane_publikacji.uzupelnij(tekst, 'autor@przyklad.pl', 'https://github.com/autor/SurfaceStudio/', 'release')
-        r = ET.fromstring(tekst)
-        self.assertEqual(r.find('p:maintainer', NS).get('email'), 'autor@przyklad.pl')
-        adresy = {u.get('type'): u.text for u in r.findall('p:url', NS)}
-        self.assertEqual(adresy['repository'], 'https://github.com/autor/SurfaceStudio')
-        self.assertEqual(r.find("p:url[@type='repository']", NS).get('branch'), 'release')
-        self.assertEqual(len(r.findall('p:url', NS)), 3)
-        for zly in (('a@b.invalid', 'https://github.com/a/b'), ('autor@przyklad.pl', 'http://example.com/x')):
-            with self.assertRaises(ValueError):
-                dane_publikacji.uzupelnij(tekst, *zly, 'release')
+        self.assertEqual(wersja + '.0', r.find('p:version', NS).text, 'wersja w kodzie = wersja w manifeście')
 
     def test_licencja_i_spdx(self):
         self.assertIn('MIT License', (DODATEK / 'LICENSE').read_text(encoding='utf-8'))

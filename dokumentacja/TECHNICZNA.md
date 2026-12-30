@@ -35,7 +35,7 @@ SurfaceStudio/   ← katalog główny repozytorium = dodatek (menedżer dodatkó
   Zainstaluj_SurfaceStudio.FCMacro  instalacja z ZIP (paczka wydania lub „Download ZIP” z GitHuba; kopia poprzedniej wersji)
   Proby_SurfaceStudio.FCMacro       uruchamia freecad/SurfaceStudio/narzedzia/proby_freecad.py w FreeCAD
   tests/                            unittest; bez FreeCAD (atrapy)
-  narzedzia/                        uruchom_testy.py, tlumaczenia.py, probkowanie_wzorow.py, dane_publikacji.py
+  narzedzia/                        uruchom_testy.py, tlumaczenia.py, probkowanie_wzorow.py
   dokumentacja/                     instrukcje, ta dokumentacja, wyniki, obrazy, skrypty obrazów
   .github/workflows/testy.yml       CI: Linux/Windows/macOS × Python 3.11/3.13
 ```

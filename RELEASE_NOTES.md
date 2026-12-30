@@ -1,4 +1,4 @@
-# Wzory Powierzchni 1.3
+# Wzory Powierzchni 1.4
 
 - Dodatek nazywa się teraz **Wzory Powierzchni** (dawniej Surface Studio).
 - Repozytorium zawiera kod wydania testowego 1.2.0-rc.1: 182 wzory i tryby w 22 rodzinach oraz nowy panel.

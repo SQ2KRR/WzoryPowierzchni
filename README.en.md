@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/WzoryPowierzchni.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Wzory Powierzchni"></p>
 
-# Wzory Powierzchni 1.3
+# Wzory Powierzchni 1.4
 
 [Polski](README.md) · **English** · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Select faces and a pattern, and the add-on creates a printable relief. The sourc
 
 | Version | Status | Requires | Licence |
 |:---:|:---:|:---:|:---:|
-| 1.3 | for testing | FreeCAD 1.0+ | [MIT](LICENSE) |
+| 1.4 | for testing | FreeCAD 1.0+ | [MIT](LICENSE) |
 
-### [⬇ Download version 1.3](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-1.3.zip)
+### [⬇ Download version 1.4](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-1.4.zip)
 
 <table>
 <tr>
@@ -32,6 +32,10 @@ Select faces and a pattern, and the add-on creates a printable relief. The sourc
 - Calculations run in a separate process and can be cancelled
 
 ## Installation
+
+**From the FreeCAD Addon Manager.** Remove any copy you installed by hand from the `Mod` folder. In the manager settings, under **Custom repositories**, add `https://github.com/SQ2KRR/WzoryPowierzchni` with the branch `main`. Then find the add-on in the list and install it.
+
+**By hand from the package:**
 
 1. Remove the previous `SurfaceStudio` folder from `Mod`. Run `App.getUserAppDataDir()` in the FreeCAD Python console to find the data folder.
 2. Extract the package into `Mod`. The folder is still called `SurfaceStudio` so that earlier projects open.

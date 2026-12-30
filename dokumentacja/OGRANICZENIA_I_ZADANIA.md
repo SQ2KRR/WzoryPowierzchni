@@ -11,7 +11,7 @@ Autor zdecydował 5 grudnia 2026 r. o wydaniu 1.0.0. Podstawa: próby 0.9.0 i 0.
 | Tłumaczenia | polski kompletny, angielski źródłowy, niemiecki 89%, 13 języków 45% (główny interfejs) — poza polskim niezweryfikowane przez rodzimych użytkowników; brakujące napisy po angielsku |
 | Ściany B-spline i obrotowe | eksperymentalne |
 | Przykłady FCStd | brak (wymagają FreeCAD); są STL/3MF z procesu roboczego i parametry JSON |
-| Publikacja | dane do uzupełnienia przez autora (e-mail, repozytorium) — `narzedzia/dane_publikacji.py`, instrukcja w `WYDANIE.md` |
+| Publikacja | zgłoszenie do oficjalnego spisu dodatków FreeCAD |
 
 ## Ograniczenia znane
 

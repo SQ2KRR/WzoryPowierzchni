@@ -8,7 +8,7 @@ Autor po próbach 0.9.0–0.9.2 w FreeCAD 26.3 (Windows 11): „jestem zadowolon
 |---|---|---|
 | Układ repozytorium pod menedżer dodatków (`package.xml` w korzeniu) | zrobione; paczka `SurfaceStudio_1.0.0.zip` = ten sam katalog jako `SurfaceStudio/` | `test_instalacja` (manifest, ikony, `classname`, wersja kodu = manifest) |
 | Makro instalacyjne: paczka wydania i „Download ZIP” z GitHuba | zrobione | `test_instalacja` (instalacja, aktualizacja z kopią, ZIP z GitHuba, archiwum obce, niedozwolona ścieżka) |
-| Dane publikacyjne | narzędzie `narzedzia/dane_publikacji.py`; e-mail i adres repozytorium wpisuje autor | `test_instalacja.test_dane_publikacji` |
+| Dane publikacyjne | `package.xml` tworzy wspólny skrypt standardu w repozytorium SQ2KRR | `test_instalacja.test_package_xml` |
 | Instrukcja publikacji i treść zgłoszenia | `dokumentacja/WYDANIE.md` — **nic nie wysłano** | — |
 | Dokumentacja 1.0 | README EN/PL, instrukcje, ograniczenia ze stanem sprawdzenia, opis wydania | przegląd |
 

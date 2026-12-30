@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.4 — 30.12.2026
+
+- Dodatek można zainstalować i aktualizować z menedżera dodatków FreeCAD. Adres repozytorium podajesz raz w ustawieniach menedżera.
+
 ## 1.3 — 2026-12-30
 
 - Dodatek nazywa się teraz **Wzory Powierzchni** (dawniej Surface Studio).
