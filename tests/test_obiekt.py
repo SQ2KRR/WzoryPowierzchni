@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Relief parametryczny (obiekt.py) na atrapach geometrii, bez FreeCAD.
 
 Sprawdza logikę: odnajdywanie ścian po edycji bryły (zmiana wysokości,
@@ -17,6 +17,8 @@ from pathlib import Path
 PROJEKT = Path(__file__).resolve().parents[1]
 if 'FreeCAD' not in sys.modules:
     sys.modules['FreeCAD'] = types.ModuleType('FreeCAD')
+    # Dodatek zgłasza brak filtra wyboru w konsoli, a poza FreeCAD biblioteki pivy nie ma.
+    sys.modules['FreeCAD'].Console = types.SimpleNamespace(PrintWarning=lambda tekst: None)
 sys.path.insert(0, str(PROJEKT))
 from freecad.SurfaceStudio import obiekt  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Katalog wzorów do dokumentacji: KATALOG_WZOROW.md (nazwy EN i PL) oraz arkusz miniatur PNG.
 
 Dane pochodzą wprost z kodu (wzory.KATALOG, pomoc.OPISY_WZOROW) i z pliku tłumaczenia
@@ -40,7 +40,7 @@ def minimalna_podzialka(kod):
 
 def markdown(pl):
     liczba = sum(len(w) for w in wzory.KATALOG.values())
-    tekst = ['# Pattern catalogue / Katalog wzorów — Surface Studio 1.0', '',
+    tekst = ['# Pattern catalogue / Katalog wzorów — Wzory Powierzchni 1.0', '',
              f'{liczba} patterns in {len(wzory.KATALOG)} categories. The **ID** is stored in documents and presets and never '
              'changes with the interface language. Names are translated; descriptions come from the panel tooltips. '
              '**Min. pitch** is given for patterns with fine detail: below it the grooves are narrower than the nozzle '

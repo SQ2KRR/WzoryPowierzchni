@@ -1,4 +1,4 @@
-# Próby Surface Studio 1.0 w prawdziwym FreeCAD
+# Próby Wzory Powierzchni 1.0 w prawdziwym FreeCAD
 
 Testy automatyczne (169 metod w 1.0.0) działają bez FreeCAD — na atrapach. Próby poniżej sprawdzają to, czego atrapy nie mogą: dokument, przeliczanie, zapis FCStd, cofanie, toponaming, rysowanie, Part/BREP na danym systemie. **Wydanie 1.0.0 opiera się na próbach i ocenie autora w FreeCAD 26.3 (Windows 11) — tabela na końcu; pozostałe próby czekają.** Wyniki proszę zapisywać w tabeli na końcu (OK / błąd + opis), dołączając `SurfaceStudio-proby.json`, `SurfaceStudio-bledy.log`, `SurfaceStudio-pomiary.jsonl` i raport z **Opcje → Raport diagnostyczny…**.
 

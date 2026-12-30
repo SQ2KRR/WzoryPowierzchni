@@ -1,4 +1,4 @@
-# Publikacja Surface Studio 1.0.0 — instrukcja dla autora (nic nie zostało opublikowane ani zgłoszone)
+# Publikacja Wzory Powierzchni 1.0.0 — instrukcja dla autora (nic nie zostało opublikowane ani zgłoszone)
 
 Wydanie 1.0.0 jest gotowe do publikacji. Zgodnie z poleceniem autora projekt **nie** został opublikowany, a zgłoszenie do indeksu dodatków **nie** zostało wysłane — kroki poniżej wykonuje autor, kiedy zdecyduje.
 
@@ -8,7 +8,7 @@ Wydanie 1.0.0 jest gotowe do publikacji. Zgodnie z poleceniem autora projekt **n
 
 - **Licencja MIT**: `LICENSE`, `<license file="LICENSE">MIT</license>` w `package.xml`, nagłówek `SPDX-License-Identifier: MIT` w każdym pliku źródłowym (test `test_instalacja`). Komponenty zewnętrzne: `THIRD_PARTY_NOTICES.md` — żaden nie jest dołączony.
 - **Modele użytkownika**: bez żadnych ograniczeń (README, THIRD_PARTY_NOTICES).
-- **Nazwa** „Surface Studio”, pakiet `SurfaceStudio`, przestrzeń nazw `freecad.SurfaceStudio`. Kolizji nazwy z innymi dodatkami ani znakami towarowymi nie sprawdzano — warto przejrzeć listę w menedżerze dodatków przed zgłoszeniem.
+- **Nazwa** „Wzory Powierzchni”, pakiet `SurfaceStudio`, przestrzeń nazw `freecad.SurfaceStudio`. Kolizji nazwy z innymi dodatkami ani znakami towarowymi nie sprawdzano — warto przejrzeć listę w menedżerze dodatków przed zgłoszeniem.
 - **Układ repozytorium**: katalog główny = dodatek (`package.xml` w korzeniu), jak wymaga menedżer dodatków. Paczka `SurfaceStudio_1.0.0.zip` zawiera dokładnie ten katalog jako `SurfaceStudio/`.
 
 ## Krok po kroku
@@ -23,7 +23,7 @@ Wydanie 1.0.0 jest gotowe do publikacji. Zgodnie z poleceniem autora projekt **n
    ```
    git init -b main
    git add .
-   git commit -m "Surface Studio 1.0.0"
+   git commit -m "Wzory Powierzchni 1.0.0"
    git remote add origin https://github.com/UZYTKOWNIK/SurfaceStudio.git
    git push -u origin main
    git branch release && git push origin release
@@ -31,7 +31,7 @@ Wydanie 1.0.0 jest gotowe do publikacji. Zgodnie z poleceniem autora projekt **n
    ```
    `main` — rozwój, `release` — gałąź śledzona przez indeks (nowe wydanie = scalenie do `release` + tag).
 4. **GitHub Actions**: pierwszy push uruchomi `.github/workflows/testy.yml` (Linux, Windows, macOS × Python 3.11 i 3.13). Gdy coś nie przejdzie na Windows/macOS — to pierwsza wiedza o tych systemach; zgłoś mi log.
-5. **Wydanie na GitHubie**: *Releases → Draft a new release*, tag `v1.0.0`, tytuł „Surface Studio 1.0.0”, opis z `RELEASE_NOTES.md`, załącznik `SurfaceStudio_1.0.0.zip` i `SHA256SUMS`.
+5. **Wydanie na GitHubie**: *Releases → Draft a new release*, tag `v1.0.0`, tytuł „Wzory Powierzchni 1.0.0”, opis z `RELEASE_NOTES.md`, załącznik `SurfaceStudio_1.0.0.zip` i `SHA256SUMS`.
 6. **Sprawdzenie instalacji przez menedżer dodatków przed zgłoszeniem**: *Przybory → Menedżer dodatków → ⚙ → Repozytoria niestandardowe*, dodaj adres repozytorium z gałęzią `release`, zainstaluj, uruchom ponownie FreeCAD, makro `Proby_SurfaceStudio.FCMacro`.
 7. **Ogłoszenie dla testujących** (zalecane przez indeks — „ślady testów przez użytkowników”): wątek na forum FreeCAD, dział *Addons*, z linkiem do repozytorium.
 8. **Zgłoszenie do indeksu** — po decyzji autora i najlepiej po około 30 dniach istnienia publicznego repozytorium (wymóg „repozytorium i kod co najmniej 30 dni”): issue „Addon - Addition” w `FreeCAD/Addons`, treść niżej.
@@ -59,7 +59,7 @@ Wydanie 1.0.0 jest gotowe do publikacji. Zgodnie z poleceniem autora projekt **n
 ## Treść zgłoszenia do indeksu (NIE WYSŁANO)
 
 ```
-Addon name: Surface Studio
+Addon name: Wzory Powierzchni
 Repository: https://github.com/<OWNER>/SurfaceStudio  (branch: release)
 Licence: MIT
 Maintainer: Stefan (SQ2KRR) <e-mail>
@@ -69,7 +69,7 @@ Type: workbench (namespaced freecad/SurfaceStudio layout)
 Dependencies: none (numpy is used when available; pure-Python fallbacks exist)
 
 Description:
-Surface Studio applies knurling, reliefs and surface textures to selected faces of
+Wzory Powierzchni applies knurling, reliefs and surface textures to selected faces of
 existing solids for 3D printing. The result is a closed mesh (the source solid is
 not modified) that stays linked to the solid: after editing the solid in Part Design
 the relief can be updated with all per-face patterns kept; ambiguous faces are

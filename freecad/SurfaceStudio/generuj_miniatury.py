@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Odtworzenie wszystkich miniatur PNG bez bibliotek zewnętrznych."""
 import struct,zlib
 from pathlib import Path

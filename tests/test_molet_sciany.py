@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Molet dokładny na ścianach istniejącej bryły (molet_sciany.py), bez FreeCAD.
 
 Sprawdza: dokładność profilu (żaden trójkąt nie przecina krawędzi zęba — wysokość w środku

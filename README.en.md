@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/WzoryPowierzchni.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Wzory Powierzchni"></p>
 
-# Wzory Powierzchni 1.0.0
+# Wzory Powierzchni 1.3
 
 [Polski](README.md) · **English** · [Русский](README.ru.md)
 
@@ -11,21 +11,21 @@ Select faces and a pattern, and the add-on creates a printable relief. The sourc
 
 | Version | Status | Requires | Licence |
 |:---:|:---:|:---:|:---:|
-| 1.0.0 | for testing | FreeCAD 1.0+ | [MIT](LICENSE) |
+| 1.3 | for testing | FreeCAD 1.0+ | [MIT](LICENSE) |
 
-### [⬇ Download version 1.0.0](https://github.com/SQ2KRR/WzoryPowierzchni/archive/refs/heads/main.zip)
+### [⬇ Download version 1.3](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-1.3.zip)
 
 <table>
 <tr>
-<td width="33%" align="center"><img src="docs/media/organic.png" alt="Organic texture on an enclosure"><br><sub>Organic texture on an enclosure</sub></td>
-<td width="33%" align="center"><img src="docs/media/diamond.png" alt="Diamond pattern"><br><sub>Diamond pattern</sub></td>
-<td width="33%" align="center"><img src="dokumentacja/obrazy/katalog_wzorow.png" alt="Pattern catalogue"><br><sub>Pattern catalogue</sub></td>
+<td width="33%" align="center"><img src="docs/media/organic.png" alt="Organic texture on an enclosure, version 1.0"><br><sub>Organic texture on an enclosure, version 1.0</sub></td>
+<td width="33%" align="center"><img src="docs/media/diamond.png" alt="Diamond pattern, version 1.0"><br><sub>Diamond pattern, version 1.0</sub></td>
+<td width="33%" align="center"><img src="dokumentacja/obrazy/katalog_wzorow.png" alt="Pattern catalogue, version 1.0"><br><sub>Pattern catalogue, version 1.0</sub></td>
 </tr>
 </table>
 
 ## Features
 
-- 100 technical, organic and decorative patterns
+- 182 patterns and modes in 22 families: technical, organic and decorative
 - Precise knurling with adjustable pitch and profile
 - Multiple faces and zones, image or sketch masks, edge fading
 - Custom patterns from PNG, JPG, SVG or a mathematical formula
@@ -33,22 +33,28 @@ Select faces and a pattern, and the add-on creates a printable relief. The sourc
 
 ## Installation
 
-1. Download and extract the ZIP.
-2. Run the `Zainstaluj_SurfaceStudio.FCMacro` macro in FreeCAD and select the downloaded ZIP.
-3. Restart FreeCAD. The workbench list still shows the old name, **Surface Studio**.
+1. Remove the previous `SurfaceStudio` folder from `Mod`. Run `App.getUserAppDataDir()` in the FreeCAD Python console to find the data folder.
+2. Extract the package into `Mod`. The folder is still called `SurfaceStudio` so that earlier projects open.
+3. Restart FreeCAD and select the **Wzory Powierzchni** workbench.
+
+## First steps
+
+1. Open a model and select one or more faces.
+2. Choose a pattern, for example the **RGE** knurl, and set its pitch and height.
+3. Press **Preview on model**, then **Apply pattern to selected faces**.
+4. Export only the relief as STL or 3MF and check it in your slicer.
 
 ## Before you use it
 
 - The result is a mesh, not a solid. Export only the relief for printing.
 - A relief is limited to 400,000 triangles. The add-on may coarsen the mesh and tells you when it does.
-- Used in FreeCAD 26.3 on Windows. Linux and macOS have not been tested in the running program.
+- After a major change to the solid you may have to select the face again. In FreeCAD 26.3 on Linux, 9 of 10 trials passed; the failed one concerned exactly this.
 
 ## Documentation
 
 - [User guide (Polish)](dokumentacja/INSTRUKCJA.md)
 - [User guide](dokumentacja/MANUAL_EN.md)
 - [Pattern catalogue (Polish)](dokumentacja/KATALOG_WZOROW.md)
-- [Test version 1.2.0-rc.1](https://github.com/SQ2KRR/WzoryPowierzchni/releases/tag/v1.2.0-rc.1)
 - [Changelog (Polish)](CHANGELOG.md)
 - [Detailed description (Polish)](dokumentacja/OPIS_SZCZEGOLOWY.md)
 - [Report a problem](https://github.com/SQ2KRR/WzoryPowierzchni/issues)

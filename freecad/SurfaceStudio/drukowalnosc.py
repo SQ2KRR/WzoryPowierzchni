@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Ostrzeżenia technologiczne druku 3D — informują, nie zmieniają geometrii.
 
 Progi to proponowane wartości startowe do prób, nie normy. Właściwe
 wartości trzeba potwierdzić wydrukiem próbek dla danej drukarki i materiału.
 """
-try:
+if __package__:
     from . import moletowanie, wzory
     from .komunikaty import Komunikat, QT_TRANSLATE_NOOP
-except ImportError:
+else:
     import moletowanie
     import wzory
     from komunikaty import Komunikat, QT_TRANSLATE_NOOP

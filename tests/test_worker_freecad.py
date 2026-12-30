@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Proces roboczy ze ścianą BREP przy atrapie FreeCAD, która — jak prawdziwy
 FreeCAD 26.3 — usuwa nazwy z przestrzeni __main__ podczas importu.
 

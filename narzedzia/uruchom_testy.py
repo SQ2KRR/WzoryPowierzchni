@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Uruchamia wszystkie testy i zapisuje wynik (testy.log) — lokalnie i w GitHub Actions.
 
     python narzedzia/uruchom_testy.py [--szybkie]
@@ -25,7 +25,7 @@ def main():
         zestaw = unittest.TestSuite(t for t in _wszystkie(zestaw) if 'panel_qt' not in t.id() and 'Worker' not in t.id())
     log = PROJEKT / 'testy.log'
     with open(log, 'w', encoding='utf-8') as f:
-        f.write(f'Surface Studio — testy {time.strftime("%Y-%m-%d %H:%M")} | {platform.platform()} | Python {sys.version.split()[0]}\n\n')
+        f.write(f'Wzory Powierzchni — testy {time.strftime("%Y-%m-%d %H:%M")} | {platform.platform()} | Python {sys.version.split()[0]}\n\n')
         wynik = unittest.TextTestRunner(stream=f, verbosity=2).run(zestaw)
     print(log.read_text(encoding='utf-8').splitlines()[-3:])
     sys.exit(0 if wynik.wasSuccessful() else 1)

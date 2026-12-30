@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Raport postępu procesu obliczeniowego dla panelu FreeCAD.
 
 Każdy raport to jeden wiersz JSON na stdout, np. {"etap": "relief", "postep": 0.4}.

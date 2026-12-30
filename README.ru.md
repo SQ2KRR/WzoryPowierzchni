@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/WzoryPowierzchni.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Wzory Powierzchni"></p>
 
-# Wzory Powierzchni 1.0.0
+# Wzory Powierzchni 1.3
 
 [Polski](README.md) · [English](README.en.md) · **Русский**
 
@@ -11,21 +11,21 @@
 
 | Версия | Состояние | Требования | Лицензия |
 |:---:|:---:|:---:|:---:|
-| 1.0.0 | для испытаний | FreeCAD 1.0+ | [MIT](LICENSE) |
+| 1.3 | для испытаний | FreeCAD 1.0+ | [MIT](LICENSE) |
 
-### [⬇ Скачать версию 1.0.0](https://github.com/SQ2KRR/WzoryPowierzchni/archive/refs/heads/main.zip)
+### [⬇ Скачать версию 1.3](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-1.3.zip)
 
 <table>
 <tr>
-<td width="33%" align="center"><img src="docs/media/organic.png" alt="Органическая текстура на корпусе"><br><sub>Органическая текстура на корпусе</sub></td>
-<td width="33%" align="center"><img src="docs/media/diamond.png" alt="Ромбический узор"><br><sub>Ромбический узор</sub></td>
-<td width="33%" align="center"><img src="dokumentacja/obrazy/katalog_wzorow.png" alt="Каталог узоров"><br><sub>Каталог узоров</sub></td>
+<td width="33%" align="center"><img src="docs/media/organic.png" alt="Органическая текстура на корпусе, версия 1.0"><br><sub>Органическая текстура на корпусе, версия 1.0</sub></td>
+<td width="33%" align="center"><img src="docs/media/diamond.png" alt="Ромбический узор, версия 1.0"><br><sub>Ромбический узор, версия 1.0</sub></td>
+<td width="33%" align="center"><img src="dokumentacja/obrazy/katalog_wzorow.png" alt="Каталог узоров, версия 1.0"><br><sub>Каталог узоров, версия 1.0</sub></td>
 </tr>
 </table>
 
 ## Возможности
 
-- 100 технических, органических и декоративных узоров
+- 182 узора и режима в 22 семействах: технические, органические и декоративные
 - Точная накатка с регулируемым шагом и профилем
 - Несколько граней и зон, маски из изображения или эскиза, затухание у кромок
 - Собственные узоры из PNG, JPG, SVG или математической формулы
@@ -33,22 +33,28 @@
 
 ## Установка
 
-1. Скачайте и распакуйте ZIP.
-2. Запустите в FreeCAD макрос `Zainstaluj_SurfaceStudio.FCMacro` и укажите скачанный ZIP.
-3. Перезапустите FreeCAD. В списке верстаков пока осталось старое имя **Surface Studio**.
+1. Удалите из каталога `Mod` прежнюю папку `SurfaceStudio`. Каталог данных покажет `App.getUserAppDataDir()` в консоли Python FreeCAD.
+2. Распакуйте архив в `Mod`. Папка по-прежнему называется `SurfaceStudio`, чтобы открывались прежние проекты.
+3. Перезапустите FreeCAD и выберите верстак **Wzory Powierzchni**.
+
+## Первые шаги
+
+1. Откройте модель и выделите одну или несколько граней.
+2. Выберите узор, например накатку **RGE**, и задайте шаг и высоту.
+3. Посмотрите узор на модели, затем примените его к выбранным граням.
+4. Экспортируйте только рельеф в STL или 3MF и проверьте его в слайсере.
 
 ## Перед использованием
 
 - Результат — сетка, а не твёрдое тело. Для печати экспортируйте только рельеф.
 - Рельеф ограничен 400 тысячами треугольников. Программа может огрубить сетку и сообщает об этом.
-- Используется в FreeCAD 26.3 под Windows. Linux и macOS в работающей программе не проверялись.
+- После сильного изменения тела программа может попросить снова указать грань. В FreeCAD 26.3 под Linux пройдены 9 из 10 проверок, неудачная касалась именно этого.
 
 ## Документация
 
 - [Инструкция (на польском)](dokumentacja/INSTRUKCJA.md)
 - [Инструкция (на английском)](dokumentacja/MANUAL_EN.md)
 - [Каталог узоров (на польском)](dokumentacja/KATALOG_WZOROW.md)
-- [Тестовая версия 1.2.0-rc.1](https://github.com/SQ2KRR/WzoryPowierzchni/releases/tag/v1.2.0-rc.1)
 - [История изменений (на польском)](CHANGELOG.md)
 - [Подробное описание (на польском)](dokumentacja/OPIS_SZCZEGOLOWY.md)
 - [Сообщить об ошибке](https://github.com/SQ2KRR/WzoryPowierzchni/issues)

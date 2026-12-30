@@ -1,4 +1,4 @@
-# Surface Studio 1.0 — dokumentacja techniczna
+# Wzory Powierzchni 1.0 — dokumentacja techniczna
 
 Dla osoby, która przejmuje rozwój bez dostępu do wcześniejszych rozmów. Zasady pracy: `AGENTS.md`. Skrót po angielsku: `DEVELOPERS.md`.
 
@@ -138,7 +138,7 @@ Warunek: `obslugiwany(p, rodzaj)` — wzór moletu, ściana Plane/Cylinder, bez 
 
 ## Diagnostyka (`diagnostyka.py`, `narzedzia/`)
 
-Raport: wersje (Surface Studio, FreeCAD, Python, Qt/PySide, numpy), system, procesor, rdzenie, pamięć, ostatnie pomiary (`SurfaceStudio-pomiary.jsonl`: czasy etapów, maks. przerwa pętli zdarzeń GUI), ostatnie błędy, wynik benchmarku i prób, jeśli istnieją. `benchmark.py` działa bez FreeCAD; `proby_freecad.py` wymaga FreeCAD (makro `Proby_SurfaceStudio.FCMacro`).
+Raport: wersje (Wzory Powierzchni, FreeCAD, Python, Qt/PySide, numpy), system, procesor, rdzenie, pamięć, ostatnie pomiary (`SurfaceStudio-pomiary.jsonl`: czasy etapów, maks. przerwa pętli zdarzeń GUI), ostatnie błędy, wynik benchmarku i prób, jeśli istnieją. `benchmark.py` działa bez FreeCAD; `proby_freecad.py` wymaga FreeCAD (makro `Proby_SurfaceStudio.FCMacro`).
 
 ## Walidacja geometrii
 

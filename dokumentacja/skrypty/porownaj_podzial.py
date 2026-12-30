@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Pomiar podziału siatki i reliefu na ścianie walcowej (bez FreeCAD).
 
 Użycie: python porownaj_podzial.py <katalog modułu SurfaceStudio>   (np. z rozpakowanej starszej wersji)

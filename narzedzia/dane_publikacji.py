@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Wpisuje do package.xml dane, których projekt nie może zgadnąć: e-mail opiekuna i adres repozytorium.
 
 Indeks dodatków FreeCAD wymaga obu; do czasu utworzenia repozytorium package.xml ma w ich

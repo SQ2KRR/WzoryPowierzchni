@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Strefy, maski (obraz, szkic) i gładki pas wokół otworów (maski.py, siatka.py), bez FreeCAD."""
 import sys
 import unittest

@@ -1,4 +1,4 @@
-# Surface Studio 1.0 — developer overview (English)
+# Wzory Powierzchni 1.0 — developer overview (English)
 
 Full technical documentation is in Polish: [TECHNICZNA.md](TECHNICZNA.md). Identifiers and comments in the code are Polish (project rule, see `AGENTS.md`); user-facing strings are English and translated with Qt.
 

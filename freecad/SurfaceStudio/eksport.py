@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Minimalny 3MF Core: jeden obiekt siatkowy, jednostki mm, bez dodatków producenta."""
 import struct
 import zipfile
 import os
 from pathlib import Path
-try:
+if __package__:
     from .komunikaty import Blad, QT_TRANSLATE_NOOP
-except ImportError:
+else:
     from komunikaty import Blad, QT_TRANSLATE_NOOP
 
 def stl_do_3mf(stl,cel):

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Zestawy ustawień użytkownika: zapis, import i eksport biblioteki.
 
 Plik biblioteki to JSON {"format": "SurfaceStudio-zestawy", "wersja": 1,
@@ -11,9 +11,9 @@ import json
 import os
 from pathlib import Path
 
-try:
+if __package__:
     from .komunikaty import Blad, QT_TRANSLATE_NOOP
-except ImportError:
+else:
     from komunikaty import Blad, QT_TRANSLATE_NOOP
 
 FORMAT = 'SurfaceStudio-zestawy'
@@ -33,9 +33,9 @@ def wczytaj(sciezka):
     except (UnicodeDecodeError, json.JSONDecodeError) as e:
         raise UszkodzonaBiblioteka(QT_TRANSLATE_NOOP('SurfaceStudio', 'The preset library is damaged. Saving a new preset keeps a copy of the damaged file.')) from e
     if not isinstance(dane, dict) or dane.get('format') != FORMAT or not isinstance(dane.get('zestawy'), dict):
-        raise Blad(QT_TRANSLATE_NOOP('SurfaceStudio', 'This is not a Surface Studio preset file.'))
+        raise Blad(QT_TRANSLATE_NOOP('SurfaceStudio', 'This is not a Wzory Powierzchni preset file.'))
     if int(dane.get('wersja', 0)) > WERSJA:
-        raise Blad(QT_TRANSLATE_NOOP('SurfaceStudio', 'The preset file comes from a newer version of Surface Studio.'))
+        raise Blad(QT_TRANSLATE_NOOP('SurfaceStudio', 'The preset file comes from a newer version of Wzory Powierzchni.'))
     # Tylko zestawy o rozsądnej nazwie i parametrach będących słownikiem; reszta jest pomijana.
     return {n: p for n, p in dane['zestawy'].items()
             if isinstance(n, str) and 0 < len(n) <= 200 and isinstance(p, dict) and isinstance(p.get('wzor'), str)}

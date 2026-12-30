@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
-"""Benchmark Surface Studio na komputerze użytkownika — wyniki zapisywane lokalnie.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
+"""Benchmark Wzory Powierzchni na komputerze użytkownika — wyniki zapisywane lokalnie.
 
 Uruchomienie (Windows, Python dostarczony z FreeCAD):
     "C:\\Program Files\\FreeCAD 26.3\\bin\\python.exe" benchmark.py [plik_wyniku.json]

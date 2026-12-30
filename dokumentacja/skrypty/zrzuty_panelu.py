@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
-"""Zrzuty panelu Surface Studio w kilku językach — do dokumentacji.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
+"""Zrzuty panelu Wzory Powierzchni w kilku językach — do dokumentacji.
 
 Panel jest prawdziwym widżetem Qt dodatku, ale działa poza FreeCAD: na atrapach FreeCAD
 z testów (tests/test_panel_qt.py) i w Qt offscreen. Dlatego podpisy obrazów muszą mówić

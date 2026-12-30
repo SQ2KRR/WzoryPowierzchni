@@ -1,20 +1,20 @@
-# Contributing to Surface Studio
+# Contributing to Wzory Powierzchni
 
 *Po polsku: zgłoszenia i poprawki można pisać po polsku lub po angielsku.*
 
-Surface Studio is an independent community project (not affiliated with the FreeCAD project). Contributions are accepted under the MIT licence of the project.
+Wzory Powierzchni is an independent community project (not affiliated with the FreeCAD project). Contributions are accepted under the MIT licence of the project.
 
 ## Reporting a bug
 
 Please include:
 
-1. Surface Studio version (panel title) and FreeCAD version (*Help → About FreeCAD → Copy to clipboard*).
+1. Wzory Powierzchni version (panel title) and FreeCAD version (*Help → About FreeCAD → Copy to clipboard*).
 2. Operating system.
 3. Steps to reproduce, what you expected and what happened.
 4. The diagnostic report: panel → **Options → Diagnostic report…**. The report is saved locally (path shown in the panel status); home-folder paths and your user name are replaced, but **please read it before attaching** — it contains recent error messages, which may include object or file names.
 5. If possible, a small FCStd file that shows the problem.
 
-Surface Studio never sends anything by itself; there is no telemetry.
+Wzory Powierzchni never sends anything by itself; there is no telemetry.
 
 Report bugs in the repository's *Issues* (address in `package.xml`, `bugtracker`). Until the public repository exists, send reports directly to the maintainer.
 

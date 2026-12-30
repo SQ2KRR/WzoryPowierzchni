@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Molet dokładny na płaskiej i walcowej ścianie istniejącej bryły.
 
 Siatka próbkująca (krok ≤ podziałka/8) zaokrągla krawędzie zębów i daje setki tysięcy
@@ -19,9 +19,9 @@ więc w pasie wybiegu profil jest dokładny tylko w przybliżeniu.
 import math as m
 from collections import defaultdict
 
-try:
+if __package__:
     from . import moletowanie as mol
-except ImportError:
+else:
     import moletowanie as mol
 
 EPS_SCALANIA = 2e-6   # mm; jak moletowanie.Indeks

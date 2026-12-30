@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Instalacja i metadane: makro instalatora (z atrapami FreeCAD/Qt), package.xml, licencje, SPDX."""
 import re
 import sys
@@ -92,7 +92,7 @@ class TestMetadane(unittest.TestCase):
         self.assertEqual(r.find('p:license', NS).text, 'MIT')
         self.assertTrue((DODATEK / r.find('p:license', NS).get('file')).is_file())
         self.assertTrue((DODATEK / r.find('p:icon', NS).text).is_file())
-        self.assertRegex(r.find('p:version', NS).text, r'^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$')
+        self.assertRegex(r.find('p:version', NS).text, r'^\d+\.\d+$')
         wb = r.find('p:content/p:workbench', NS)
         klasa = wb.find('p:classname', NS).text
         katalog = DODATEK / wb.find('p:subdirectory', NS).text
@@ -130,7 +130,7 @@ class TestMetadane(unittest.TestCase):
             tekst = f.read_text(encoding='utf-8')
             with self.subTest(plik=f.name):
                 self.assertIsNone(re.search(r'\b(urllib|requests|http\.client|socket)\b', tekst))
-                if f.name not in ('geometria_cad.py',):   # geometria_cad działa tylko w procesie roboczym
+                if f.name not in ('geometria_cad.py', 'silnik.py', 'podglad.py'):   # działają też jako osobne procesy
                     self.assertNotIn('sys.path.append', tekst)
                     self.assertNotIn('sys.path.insert', tekst)
 

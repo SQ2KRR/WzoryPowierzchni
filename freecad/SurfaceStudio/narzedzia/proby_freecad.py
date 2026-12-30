@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
-"""Automatyczne próby Surface Studio w prawdziwym FreeCAD (bez klikania).
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
+"""Automatyczne próby Wzory Powierzchni w prawdziwym FreeCAD (bez klikania).
 
 Uruchomienie: w FreeCAD menu Makro → Makra… → Proby_SurfaceStudio.FCMacro, albo w konsoli
 Pythona FreeCAD:
@@ -121,7 +121,7 @@ def proba_zapis_odczyt(k):
     App.closeDocument(doc.Name)
     doc = App.openDocument(plik)
     r = doc.getObject(stan[3])
-    sprawdz(r is not None and obiekt.jest_parametryczny(r), 'po otwarciu relief nie ma proxy Surface Studio')
+    sprawdz(r is not None and obiekt.jest_parametryczny(r), 'po otwarciu relief nie ma proxy Wzory Powierzchni')
     sprawdz((r.ScianyJSON, r.PodpisZrodla, r.Mesh.CountFacets, r.Label) == (stan[0], stan[1], stan[2], stan[4]), 'właściwości po otwarciu różne')
     sprawdz(r.AutoAktualizacja and r.Zrodlo is not None, 'utracono AutoAktualizacja lub łącze do bryły')
     r.Proxy.execute(r)
@@ -183,6 +183,8 @@ def proba_niejednoznacznosc(k):
     wpisy = json.loads(relief.ScianyJSON)
     nazwa = next(iter(wpisy))
     wpisy[nazwa]['podpis']['typ'] = 'Cylinder'   # żadna ściana bryły tego nie spełnia
+    # Dokładny podpis lokalny rozpoznałby ścianę mimo zmienionego typu, a tu sprawdzamy odmowę.
+    wpisy[nazwa]['podpis'].pop('cechy_lokalne_v1', None)
     relief.ScianyJSON = json.dumps(wpisy)
     siatka_przed = relief.Mesh.CountFacets
     try:
@@ -239,11 +241,11 @@ def uruchom(wybrane=None):
                 for nazwa in [n for n in App.listDocuments() if n.startswith('SSProba')]:
                     App.closeDocument(nazwa)
             wyniki['proby'][proba.__name__] = wynik
-            App.Console.PrintMessage(f"Surface Studio próba {proba.__name__}: {'OK' if wynik['ok'] else 'BŁĄD — ' + wynik['blad']}\n")
+            App.Console.PrintMessage(f"Wzory Powierzchni próba {proba.__name__}: {'OK' if wynik['ok'] else 'BŁĄD — ' + wynik['blad']}\n")
     ok = sum(w['ok'] for w in wyniki['proby'].values())
     wyniki['podsumowanie'] = dict(zaliczone=ok, wszystkie=len(wyniki['proby']))
     cel = Path(App.getUserAppDataDir()) / 'SurfaceStudio-proby.json'
     cel.write_text(json.dumps(wyniki, ensure_ascii=False, indent=1), encoding='utf-8')
-    App.Console.PrintMessage(f'Surface Studio: próby zaliczone {ok}/{len(wyniki["proby"])}. Wynik: {cel}\n')
+    App.Console.PrintMessage(f'Wzory Powierzchni: próby zaliczone {ok}/{len(wyniki["proby"])}. Wynik: {cel}\n')
     return wyniki
 

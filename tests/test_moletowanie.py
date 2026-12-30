@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Moletowanie dokładne: topologia, dokładność profilu, liczba zębów, podcięcia."""
 import sys
 import math

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Raport diagnostyczny zapisywany lokalnie — nic nie jest wysyłane.
 
 Zawiera: wersje FreeCAD, Pythona, Qt; procesor, liczbę rdzeni, pamięć; ostatnie pomiary
@@ -143,7 +143,7 @@ def zapisz_raport(katalog=None):
     raport = zbierz(k)
     znacznik = time.strftime('%Y%m%d-%H%M%S')
     (k / f'SurfaceStudio-diagnostyka-{znacznik}.json').write_text(json.dumps(raport, ensure_ascii=False, indent=1), encoding='utf-8')
-    linie = [translate('SurfaceStudio', 'Surface Studio — diagnostic report {0}').format(raport['czas']), '']
+    linie = [translate('SurfaceStudio', 'Wzory Powierzchni — diagnostic report {0}').format(raport['czas']), '']
     linie += [f'{a}: {b}' for a, b in raport['wersje'].items()]
     linie += [translate('SurfaceStudio', 'memory: {0}').format(raport['pamiec']), '']
     if 'podsumowanie' in raport:

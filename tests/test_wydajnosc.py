@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Podział siatki numpy i czysty Python, obliczenia równoległe, diagnostyka, benchmark (bez FreeCAD)."""
 import os
 import sys

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Biblioteka faktur użytkowych: skóry, mur, bieżniki, tkaniny, metal.
 
 Każda funkcja: (u, v, p, okres) -> wysokość 0..1, gdzie u, v to współrzędne
@@ -9,10 +9,10 @@ struktury mają okres będący dzielnikiem jedności.
 """
 import math as m
 
-try:
+if __package__:
     from . import wzory as w
     from .komunikaty import QT_TRANSLATE_NOOP
-except ImportError:
+else:
     import wzory as w
     from komunikaty import QT_TRANSLATE_NOOP
 

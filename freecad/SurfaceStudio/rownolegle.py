@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Ocena wysokości wzoru w kilku procesach (tylko w procesie roboczym, nigdy w GUI FreeCAD).
 
 Pomiar (benchmark, 2 rdzenie): 200 tys. punktów Voronoi 4,08 s → 2,07 s w 2 procesach.
@@ -10,9 +10,9 @@ Każdy błąd puli (brak pamięci, zablokowane procesy potomne) → obliczenie w
 """
 import os
 
-try:
+if __package__:
     from . import maski
-except ImportError:
+else:
     import maski
 
 PROG = 40000   # punktów; poniżej liczymy w jednym procesie

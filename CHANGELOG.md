@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 1.3 — 2026-12-30
+
+- Dodatek nazywa się teraz **Wzory Powierzchni** (dawniej Surface Studio).
+- Repozytorium zawiera kod wydania testowego 1.2.0-rc.1: 182 wzory i tryby w 22 rodzinach oraz nowy panel.
+- Numer wersji ma postać X.Y.
+- Folder `SurfaceStudio`, właściwości reliefów i ustawienia użytkownika zostają bez zmian, więc wcześniejsze projekty się otwierają.
+
 ## 1.0.0 — 2026-12-05 (pierwsze publiczne wydanie)
 
 Wydanie zatwierdzone przez autora po próbach 0.9.0–0.9.2 w FreeCAD 26.3 (Windows 11). Funkcje jak w 0.9.2; zmiany dotyczą przygotowania do publikacji:

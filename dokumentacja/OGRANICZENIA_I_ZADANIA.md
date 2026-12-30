@@ -1,4 +1,4 @@
-# Surface Studio 1.0 — stan sprawdzenia, znane ograniczenia i dalsze zadania
+# Wzory Powierzchni 1.0 — stan sprawdzenia, znane ograniczenia i dalsze zadania
 
 ## Wydanie 1.0.0 — decyzja i stan sprawdzenia
 

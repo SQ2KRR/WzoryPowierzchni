@@ -1,6 +1,6 @@
-# Surface Studio 1.0 — user manual
+# Wzory Powierzchni 1.0 — user manual
 
-Surface Studio is an independent community add-on for FreeCAD (not a product of the FreeCAD team). MIT licence, no warranty; you may use the models you create without any restriction. Every document operation can be undone with Ctrl+Z. The source solid is never modified — the relief is a separate mesh object.
+Wzory Powierzchni is an independent community add-on for FreeCAD (not a product of the FreeCAD team). MIT licence, no warranty; you may use the models you create without any restriction. Every document operation can be undone with Ctrl+Z. The source solid is never modified — the relief is a separate mesh object.
 
 Contents: [Features](#features) · [Installation](#installation-update-uninstall) · [Quick start](#quick-start) · [Texturing faces](#texturing-faces) · [Pattern areas](#pattern-areas-zones-masks-holes) · [Further editing](#editing-the-solid-and-updating-the-relief) · [Solid generator](#textured-solid-generator) · [Pattern catalogue](#pattern-catalogue) · [Custom textures](#custom-textures-image-equation-presets) · [Printing](#3d-printing-tips) · [Export](#export) · [Language and options](#language-and-options) · [Limitations](#limitations) · [Troubleshooting](#troubleshooting) · [Reporting bugs](#reporting-bugs) · [Translations](#new-translations) · [Developers](#for-developers)
 
@@ -19,12 +19,12 @@ Contents: [Features](#features) · [Installation](#installation-update-uninstall
 
 FreeCAD 1.0 or newer is required (used with FreeCAD 26.3 on Windows 11). The add-on installs no Python packages and never connects to the Internet.
 
-Once Surface Studio is listed in FreeCAD's add-on index, the simplest way is *Tools → Addon manager* (which also updates and uninstalls). Without it:
+Once Wzory Powierzchni is listed in FreeCAD's add-on index, the simplest way is *Tools → Addon manager* (which also updates and uninstalls). Without it:
 
 1. Close FreeCAD. Unzip `SurfaceStudio_1.0.0.zip`.
 2. In FreeCAD's Python console (View → Panels → Python console) type `import os; os.startfile(App.getUserAppDataDir())` (Windows; on Linux/macOS open the folder printed by `App.getUserAppDataDir()`). Enter `Mod` (create it if missing).
 3. Move any older `SurfaceStudio` folder out of `Mod`, then copy the new `SurfaceStudio` folder there (the same content the Addon Manager installs).
-4. Start FreeCAD and select the **Surface Studio** workbench.
+4. Start FreeCAD and select the **Wzory Powierzchni** workbench.
 
 Installing with a macro: Macro → Macros… → select `Zainstaluj_SurfaceStudio.FCMacro` → Execute, choose the ZIP file (the release ZIP or GitHub's *Download ZIP*). The macro keeps a copy of the previous version in `SurfaceStudio-kopie` and asks you to restart FreeCAD.
 
@@ -155,7 +155,7 @@ The relief is saved in the FCStd file together with its settings. A copy of the 
 
 ## Reporting bugs
 
-Include: Surface Studio and FreeCAD versions, the steps, the report from **Options → Diagnostic report…** (a local file — review it before sending) and, if possible, a small FCStd file. Details: [CONTRIBUTING.md](../CONTRIBUTING.md). The add-on never sends anything by itself.
+Include: Wzory Powierzchni and FreeCAD versions, the steps, the report from **Options → Diagnostic report…** (a local file — review it before sending) and, if possible, a small FCStd file. Details: [CONTRIBUTING.md](../CONTRIBUTING.md). The add-on never sends anything by itself.
 
 ## New translations
 

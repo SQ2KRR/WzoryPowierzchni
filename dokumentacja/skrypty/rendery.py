@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Rendery przykładów (matplotlib, tylko do dokumentacji). Użycie: python rendery.py <katalog przykładów> [plik.png]"""
 import sys
 from pathlib import Path

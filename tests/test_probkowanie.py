@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Gęstość siatki zależna od szczegółu wzoru (wzory.PROBKI) i wzory przy ujemnych współrzędnych, bez FreeCAD.
 
 Regresja zgłoszona w FreeCAD 26.3 (0.9.0): „szlif perłowy” na płaskiej ścianie wychodził jako

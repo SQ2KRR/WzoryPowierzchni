@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Komunikaty silnika niezależne od języka (proces roboczy nie ma Qt).
 
 Tekst źródłowy jest angielski i oznaczony QT_TRANSLATE_NOOP — lupdate wyciąga go do plików

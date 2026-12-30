@@ -1,6 +1,6 @@
-# Surface Studio 1.0 — instrukcja użytkownika
+# Wzory Powierzchni 1.0 — instrukcja użytkownika
 
-Surface Studio to niezależny dodatek społecznościowy do FreeCAD (nie jest produktem zespołu FreeCAD). Licencja MIT, bez gwarancji; modele, które utworzysz, możesz wykorzystywać bez ograniczeń. Wszystkie operacje na dokumencie można cofnąć (Ctrl+Z). Bryła źródłowa nie jest zmieniana — relief jest osobnym obiektem siatkowym.
+Wzory Powierzchni to niezależny dodatek społecznościowy do FreeCAD (nie jest produktem zespołu FreeCAD). Licencja MIT, bez gwarancji; modele, które utworzysz, możesz wykorzystywać bez ograniczeń. Wszystkie operacje na dokumencie można cofnąć (Ctrl+Z). Bryła źródłowa nie jest zmieniana — relief jest osobnym obiektem siatkowym.
 
 Spis: [Możliwości](#możliwości) · [Instalacja](#instalacja-aktualizacja-odinstalowanie) · [Szybki start](#szybki-start) · [Teksturowanie ścian](#teksturowanie-ścian) · [Obszary wzoru](#obszary-wzoru-strefy-maski-otwory) · [Dalsza edycja](#dalsza-edycja-bryły-i-aktualizacja-reliefu) · [Generator brył](#generator-brył) · [Katalog wzorów](#katalog-wzorów) · [Własne struktury](#własne-struktury-rysunek-równanie-zestawy) · [Druk](#wskazówki-do-druku-3d) · [Eksport](#eksport) · [Język i opcje](#język-i-opcje) · [Ograniczenia](#ograniczenia) · [Problemy](#gdy-coś-nie-działa) · [Zgłaszanie błędów](#zgłaszanie-błędów) · [Tłumaczenia](#nowe-tłumaczenia) · [Dla programistów](#dla-programistów)
 
@@ -19,12 +19,12 @@ Spis: [Możliwości](#możliwości) · [Instalacja](#instalacja-aktualizacja-odi
 
 Wymagany FreeCAD 1.0 lub nowszy (używany na FreeCAD 26.3, Windows 11). Dodatek nie instaluje żadnych pakietów Pythona i nie łączy się z Internetem.
 
-Gdy Surface Studio znajdzie się w indeksie dodatków FreeCAD, najprościej zainstalować go przez *Przybory → Menedżer dodatków* (tam też aktualizacja i odinstalowanie). Bez menedżera:
+Gdy Wzory Powierzchni znajdzie się w indeksie dodatków FreeCAD, najprościej zainstalować go przez *Przybory → Menedżer dodatków* (tam też aktualizacja i odinstalowanie). Bez menedżera:
 
 1. Zamknij FreeCAD. Rozpakuj `SurfaceStudio_1.0.0.zip`.
 2. W konsoli Pythona FreeCAD (Widok → Panele → Konsola Pythona) wpisz `import os; os.startfile(App.getUserAppDataDir())` — otworzy się katalog użytkownika. Wejdź do `Mod` (utwórz, jeśli nie istnieje).
 3. Starszy folder `SurfaceStudio` przenieś poza `Mod`, potem skopiuj tam nowy folder `SurfaceStudio` (ta sama zawartość, którą instaluje menedżer dodatków).
-4. Uruchom FreeCAD i wybierz środowisko pracy **Surface Studio**.
+4. Uruchom FreeCAD i wybierz środowisko pracy **Wzory Powierzchni**.
 
 Instalacja makrem: Makro → Makra… → wskaż `Zainstaluj_SurfaceStudio.FCMacro` → Wykonaj, wybierz plik ZIP (paczkę wydania albo „Download ZIP” z GitHuba). Makro zostawia kopię poprzedniej wersji w `SurfaceStudio-kopie` i prosi o ponowne uruchomienie FreeCAD.
 
@@ -155,7 +155,7 @@ Relief zapisuje się w pliku FCStd razem z ustawieniami. Kopia reliefu (Kopiuj/W
 
 ## Zgłaszanie błędów
 
-Do zgłoszenia dołącz: wersję Surface Studio i FreeCAD, opis kroków, raport z **Opcje → Raport diagnostyczny…** (plik lokalny — przejrzyj go przed wysłaniem), w miarę możliwości mały plik FCStd. Szczegóły: [CONTRIBUTING.md](../CONTRIBUTING.md). Dodatek niczego nie wysyła samodzielnie.
+Do zgłoszenia dołącz: wersję Wzory Powierzchni i FreeCAD, opis kroków, raport z **Opcje → Raport diagnostyczny…** (plik lokalny — przejrzyj go przed wysłaniem), w miarę możliwości mały plik FCStd. Szczegóły: [CONTRIBUTING.md](../CONTRIBUTING.md). Dodatek niczego nie wysyła samodzielnie.
 
 ## Nowe tłumaczenia
 

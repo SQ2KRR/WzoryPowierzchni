@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Kontrola samoprzecięć, dno płytki, podcięcia siatek proceduralnych, ostrzeżenia, protokół workera."""
 import sys
 import json

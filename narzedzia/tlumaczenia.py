@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Pliki tłumaczeń: wyciągnięcie napisów (lupdate), kontrola i kompilacja (lrelease).
 
     python narzedzia/tlumaczenia.py aktualizuj   # lupdate: szablon SurfaceStudio.ts i wszystkie SurfaceStudio_<kod>.ts

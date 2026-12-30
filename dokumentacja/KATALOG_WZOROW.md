@@ -1,4 +1,4 @@
-# Pattern catalogue / Katalog wzorów — Surface Studio 1.0
+# Pattern catalogue / Katalog wzorów — Wzory Powierzchni 1.0
 
 100 patterns in 12 categories. The **ID** is stored in documents and presets and never changes with the interface language. Names are translated; descriptions come from the panel tooltips. **Min. pitch** is given for patterns with fine detail: below it the grooves are narrower than the nozzle (0.4 mm FDM) or pixel (0.05 mm resin), and on large faces the mesh needs a larger pitch still.
 

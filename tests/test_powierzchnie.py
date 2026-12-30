@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Relief na ścianach stożkowych, kulistych, toroidalnych i dowolnych (UV), bez FreeCAD.
 
 Siatki są budowane analitycznie w teście (tak jak tessellate FreeCAD: ściany osobno,

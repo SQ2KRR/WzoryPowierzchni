@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Przykłady 0.8.0: prawdziwy proces roboczy (silnik.py jak z panelu) + niezależna kontrola trimesh.
 
 Bryły samodzielne (generator brył) oraz reliefy ścian nowych rodzajów powierzchni

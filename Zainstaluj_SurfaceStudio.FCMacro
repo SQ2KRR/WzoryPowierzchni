@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
-# Instalator lokalny Surface Studio (alternatywa dla menedżera dodatków): wybiera ZIP, sprawdza
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
+# Instalator lokalny Wzory Powierzchni (alternatywa dla menedżera dodatków): wybiera ZIP, sprawdza
 # ścieżki w archiwum, przenosi poprzednią wersję do SurfaceStudio-kopie i instaluje nową.
 # Działa przed instalacją dodatku, więc ma własne, krótkie teksty w kilku językach (rezerwa: angielski).
 import FreeCAD as App
@@ -10,18 +10,18 @@ import datetime, os, shutil, tempfile, zipfile
 from pathlib import Path
 
 TEKSTY = {
-    'en': ('Choose the Surface Studio archive', 'Invalid add-on package.', 'Forbidden path in the ZIP archive.', 'Incomplete package: ',
-           'Installed in:', 'Restart FreeCAD.', 'Copy of the previous version: ', 'Surface Studio — installation error'),
-    'pl': ('Wybierz archiwum Surface Studio', 'Nieprawidłowy pakiet dodatku.', 'Niedozwolona ścieżka w archiwum ZIP.', 'Niekompletny pakiet: ',
-           'Zainstalowano w:', 'Uruchom ponownie FreeCAD.', 'Kopia poprzedniej wersji: ', 'Surface Studio — błąd instalacji'),
+    'en': ('Choose the Wzory Powierzchni archive', 'Invalid add-on package.', 'Forbidden path in the ZIP archive.', 'Incomplete package: ',
+           'Installed in:', 'Restart FreeCAD.', 'Copy of the previous version: ', 'Wzory Powierzchni — installation error'),
+    'pl': ('Wybierz archiwum Wzory Powierzchni', 'Nieprawidłowy pakiet dodatku.', 'Niedozwolona ścieżka w archiwum ZIP.', 'Niekompletny pakiet: ',
+           'Zainstalowano w:', 'Uruchom ponownie FreeCAD.', 'Kopia poprzedniej wersji: ', 'Wzory Powierzchni — błąd instalacji'),
     'de': ('Surface-Studio-Archiv auswählen', 'Ungültiges Add-on-Paket.', 'Unzulässiger Pfad im ZIP-Archiv.', 'Unvollständiges Paket: ',
-           'Installiert in:', 'Starten Sie FreeCAD neu.', 'Kopie der vorherigen Version: ', 'Surface Studio — Installationsfehler'),
-    'fr': ('Choisir l’archive Surface Studio', 'Paquet d’extension invalide.', 'Chemin interdit dans l’archive ZIP.', 'Paquet incomplet : ',
-           'Installé dans :', 'Redémarrez FreeCAD.', 'Copie de la version précédente : ', 'Surface Studio — erreur d’installation'),
-    'es': ('Elegir el archivo de Surface Studio', 'Paquete de complemento no válido.', 'Ruta no permitida en el archivo ZIP.', 'Paquete incompleto: ',
-           'Instalado en:', 'Reinicie FreeCAD.', 'Copia de la versión anterior: ', 'Surface Studio — error de instalación'),
-    'it': ('Scegli l’archivio di Surface Studio', 'Pacchetto non valido.', 'Percorso non consentito nell’archivio ZIP.', 'Pacchetto incompleto: ',
-           'Installato in:', 'Riavvia FreeCAD.', 'Copia della versione precedente: ', 'Surface Studio — errore di installazione'),
+           'Installiert in:', 'Starten Sie FreeCAD neu.', 'Kopie der vorherigen Version: ', 'Wzory Powierzchni — Installationsfehler'),
+    'fr': ('Choisir l’archive Wzory Powierzchni', 'Paquet d’extension invalide.', 'Chemin interdit dans l’archive ZIP.', 'Paquet incomplet : ',
+           'Installé dans :', 'Redémarrez FreeCAD.', 'Copie de la version précédente : ', 'Wzory Powierzchni — erreur d’installation'),
+    'es': ('Elegir el archivo de Wzory Powierzchni', 'Paquete de complemento no válido.', 'Ruta no permitida en el archivo ZIP.', 'Paquete incompleto: ',
+           'Instalado en:', 'Reinicie FreeCAD.', 'Copia de la versión anterior: ', 'Wzory Powierzchni — error de instalación'),
+    'it': ('Scegli l’archivio di Wzory Powierzchni', 'Pacchetto non valido.', 'Percorso non consentito nell’archivio ZIP.', 'Pacchetto incompleto: ',
+           'Installato in:', 'Riavvia FreeCAD.', 'Copia della versione precedente: ', 'Wzory Powierzchni — errore di installazione'),
 }
 WYMAGANE = ('package.xml', 'LICENSE', 'freecad/SurfaceStudio/init_gui.py', 'freecad/SurfaceStudio/surface_panel.py',
             'freecad/SurfaceStudio/silnik.py', 'freecad/SurfaceStudio/siatka.py', 'freecad/SurfaceStudio/obiekt.py',
@@ -91,7 +91,7 @@ def zainstaluj(t):
             if kopia:
                 os.replace(kopia, cel)
             raise
-    QtWidgets.QMessageBox.information(None, 'Surface Studio', f'{t[4]}\n{cel}\n\n{t[5]}' + (f'\n{t[6]}{kopia}' if kopia else ''))
+    QtWidgets.QMessageBox.information(None, 'Wzory Powierzchni', f'{t[4]}\n{cel}\n\n{t[5]}' + (f'\n{t[6]}{kopia}' if kopia else ''))
 
 
 _t = teksty()

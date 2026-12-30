@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Tłumaczenia: kompletność polskiego, zgodność pól {0}, pliki QM, działanie translate, niezależność danych od języka."""
 import os
 import re

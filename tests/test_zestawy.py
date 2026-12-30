@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Biblioteka zestawów ustawień (zestawy.py): zapis, odczyt, import, eksport, błędne pliki."""
 import sys
 import json

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Tekst po polsku dla komunikatów silnika (szablony angielskie) — z pliku SurfaceStudio_pl.ts.
 
 Testy silnika działają bez Qt, a asercje na polskich tekstach sprawdzają przy okazji, że

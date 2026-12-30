@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Domykanie brył: płaskie dno płytki o dowolnie gęstym brzegu.
 
 Wachlarz z jednego punktu daje setki długich trójkątów przez całą płytkę.

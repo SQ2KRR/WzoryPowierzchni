@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Panel Qt poza FreeCAD: PySide6 w trybie offscreen i atrapy modułów FreeCAD.
 
 Sprawdza przepływ pracy na ścianach (wskazywanie kliknięciem, dołączanie ścian,

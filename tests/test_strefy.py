@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Regresje stref reliefu. Nie wymagają bibliotek FreeCAD."""
 import unittest, math
 from test_rozszerzenia import param, bryla, walec

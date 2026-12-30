@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# SPDX-FileNotice: Part of the Surface Studio addon.
+# SPDX-FileNotice: Part of the Wzory Powierzchni addon.
 """Ile kroków siatki na podziałkę potrzebuje każdy wzór — dane do wzory.PROBKI.
 
 Wysokość jest liczona tylko w wierzchołkach siatki. Szczegół drobniejszy niż krok siatki

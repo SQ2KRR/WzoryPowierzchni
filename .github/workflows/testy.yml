@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Testy automatyczne Surface Studio (bez FreeCAD: silnik, panel Qt z atrapami, tłumaczenia, instalator).
+# Testy automatyczne Wzory Powierzchni (bez FreeCAD: silnik, panel Qt z atrapami, tłumaczenia, instalator).
 # Próby w prawdziwym FreeCAD uruchamia się osobno: Proby_SurfaceStudio.FCMacro (dokumentacja/PROBY_W_FREECAD.md).
 name: testy
 on:
