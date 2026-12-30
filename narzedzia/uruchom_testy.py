@@ -28,6 +28,9 @@ def main():
         f.write(f'Wzory Powierzchni — testy {time.strftime("%Y-%m-%d %H:%M")} | {platform.platform()} | Python {sys.version.split()[0]}\n\n')
         wynik = unittest.TextTestRunner(stream=f, verbosity=2).run(zestaw)
     print(log.read_text(encoding='utf-8').splitlines()[-3:])
+    # Na GitHubie nie widać pliku testy.log, dlatego błędy trafiają też na ekran (ASCII, bo konsola Windows gubi polskie znaki).
+    for test, slad in wynik.errors + wynik.failures:
+        print(ascii(test.id()), *(ascii(wiersz) for wiersz in slad.splitlines()[-12:]), sep='\n')
     sys.exit(0 if wynik.wasSuccessful() else 1)
 
 
