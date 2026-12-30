@@ -10,7 +10,6 @@ import xml.etree.ElementTree as ET
 import re
 import numpy as np
 import trimesh
-from scipy.spatial import cKDTree
 from shapely.geometry import LineString, box
 from shapely.ops import unary_union, triangulate
 from przeploty import Obwod

@@ -45,9 +45,9 @@ class PanelStruktur(QtWidgets.QDialog):
         self.kat=QtWidgets.QDoubleSpinBox(); self.kat.setRange(-180,180); self.kat.setSuffix('°')
         self.ust=QtWidgets.QFormLayout(); self.ust.addRow(_t('Pattern rotation'),self.kat); f.addLayout(self.ust)
         self.faza=[]
-        for os in ('U','V'):
+        for kierunek in ('U','V'):
             e=QtWidgets.QDoubleSpinBox(); e.setDecimals(3); e.setRange(-1000,1000); e.setSuffix(' mm')
-            self.ust.addRow(_t('Pattern phase')+' '+os,e); self.faza.append(e)
+            self.ust.addRow(_t('Pattern phase')+' '+kierunek,e); self.faza.append(e)
         self.limit=QtWidgets.QSpinBox(); self.limit.setRange(1,400000); self.limit.setValue(400000)
         self.ust.addRow(_t('Triangle limit'),self.limit)
         self.maks_skala=QtWidgets.QDoubleSpinBox(); self.maks_skala.setRange(1.,2.); self.maks_skala.setSingleStep(.125); self.maks_skala.setDecimals(3); self.maks_skala.setValue(1.)

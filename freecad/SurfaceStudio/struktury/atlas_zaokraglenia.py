@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """P08f: okresowa warstwa na walcu zakończonym łukiem tworzącej (mm)."""
 from dataclasses import dataclass, replace
-from math import pi, sqrt, sin, cos, isfinite, ceil, floor
+from math import pi, sqrt, cos, isfinite, ceil, floor
 import numpy as np
 from shapely import set_precision
 from shapely.geometry import box

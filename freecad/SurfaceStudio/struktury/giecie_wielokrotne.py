@@ -3,7 +3,6 @@
 from dataclasses import dataclass
 from math import sin, cos, pi, isfinite, ceil, acos
 import numpy as np
-import trimesh
 
 @dataclass(frozen=True)
 class Zgiecie:

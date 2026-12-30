@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from math import cos, sin, pi, sqrt, isfinite, floor, ceil
 import numpy as np
-from shapely.geometry import Polygon, box
+from shapely.geometry import Polygon
 from shapely import set_precision
 from shapely.affinity import translate, rotate
 from atlas_brylowy import odwzoruj, poligony, SIATKA_MM

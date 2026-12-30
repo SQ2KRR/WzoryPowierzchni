@@ -27,7 +27,8 @@ def odczytaj(plik, limit=400000):
         if info.file_size>100_000_000: raise ValueError('Za duży model 3MF.')
         xml=z.read(info)
     if b'<!' in xml: raise ValueError('Niedozwolona deklaracja XML.')
-    root=ET.fromstring(xml)
+    # Deklaracje i encje XML odrzuca warunek powyżej, a rozmiar jest ograniczony.
+    root=ET.fromstring(xml)  # nosec B314
     if root.tag!=tag('model') or root.get('unit')!='millimeter': raise ValueError('Nieobsługiwany model.')
     zas=root.find(tag('resources')); bud=root.find(tag('build'))
     if zas is None or bud is None: raise ValueError('Brak zasobów lub budowy.')

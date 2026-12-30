@@ -149,7 +149,8 @@ def zainstaluj_atrapy(katalog_uzytkownika):
     app.getDocument = lambda n: dok
     app.ActiveDocument = dok
     app.newDocument = lambda n: dok
-    app.Console = types.SimpleNamespace(PrintMessage=app.komunikaty.append, PrintError=app.komunikaty.append)
+    app.Console = types.SimpleNamespace(PrintMessage=app.komunikaty.append, PrintError=app.komunikaty.append,
+                                        PrintWarning=app.komunikaty.append)
     gui = types.ModuleType('FreeCADGui')
     gui.getMainWindow = lambda: None
     gui.zaznaczone = []
@@ -245,7 +246,7 @@ class TestPanelQt(unittest.TestCase):
         postep = self.generuj_i_czekaj()
         self.assertIn('Gotowe', p.status.text(), p.status.text())
         relief = self.relief()
-        self.assertFalse(self.zrodlo.ViewObject.Visibility, 'bryła ukryta — widać tylko relief')
+        self.assertTrue(self.zrodlo.ViewObject.Visibility, 'bryła zostaje pod reliefem, żeby wskazać kolejną ścianę')
         liczba = len(self.dok.Objects)
         # Kolejna ściana: kliknięcie trafia w relief (bryła ukryta), punkt na ścianie x=10.
         self.widok.klik(relief, (10.2, 5, 2))
@@ -550,18 +551,17 @@ class TestPanelQt(unittest.TestCase):
             finally:
                 jezyki.ustaw_tlumacza(self.tlumacz)
 
-    def test_przycisk_glowny_pierwszy_wiekszy_zielony(self):
-        """Zgłoszenie z FreeCAD 26.3: „Nałóż wzór” ma być pierwszy, większy i wyróżniony na zielono."""
+    def test_przycisk_glowny_pierwszy_wiekszy_wyrozniony(self):
+        """Zgłoszenie z FreeCAD 26.3: „Nałóż wzór” ma być pierwszy, większy i wyróżniony; od 1.2 kolorem miedzi."""
         wiersz = next(u for u in self.panel.findChildren(QtWidgets.QHBoxLayout)
                       if any(u.itemAt(i).widget() is self.panel.start for i in range(u.count())))
         self.assertIs(wiersz.itemAt(0).widget(), self.panel.start)
         self.assertEqual(self.panel.start.objectName(), 'SurfaceStudioGlowny')
-        self.assertIn('#2e7d32', self.panel.start.styleSheet())
         self.assertGreater(self.panel.start.minimumHeight(), self.panel.podglad3d.sizeHint().height())
         obraz = self.panel.start.grab().toImage()
         kolor = obraz.pixelColor(obraz.width() // 2, 3)   # tło nad tekstem
-        self.assertGreater(kolor.green(), kolor.red() + 40)
-        self.assertGreater(kolor.green(), kolor.blue() + 40)
+        self.assertGreater(kolor.red(), kolor.green() + 40)
+        self.assertGreater(kolor.red(), kolor.blue() + 40)
 
     def test_podpis_podgladu_2d_z_rozmiarem(self):
         """Podgląd 2D mówi, jak duże pole pokazuje — drobne wzory są powiększone."""
