@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 1.8 — 31.12.2026
+
+- Po angielsku i rosyjsku obok polskiej nazwy jest dopisek, co dodatek robi: **Wzory Powierzchni (Surface Patterns)**. Widać go na liście środowisk, w menu i na stronie projektu. Po polsku nazwa jest bez zmian.
+- Wzory są takie same jak w 1.7.
+
 ## 1.7 — 31.12.2026
 
 - „Zwarty układ” przeniesiono do menu opcji. Wzory są takie same jak w 1.6.

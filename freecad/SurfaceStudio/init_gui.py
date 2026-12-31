@@ -11,7 +11,7 @@ jezyki.zainstaluj()   # katalog plików QM + ewentualny ręczny wybór języka (
 
 
 class SurfaceStudioWorkbench(Gui.Workbench):
-    MenuText = 'Wzory Powierzchni'
+    MenuText = jezyk_wspolny.nazwa_z_dopiskiem('Wzory Powierzchni')
     ToolTip = jezyki.translate('SurfaceStudio', QT_TRANSLATE_NOOP('SurfaceStudio', 'Knurling and face textures for 3D printing'))
     Icon = os.path.join(os.path.dirname(__file__), 'ikona.svg')
     PASEK = 'Wzory Powierzchni'   # nazwa własna paska — identyfikator, nie tłumaczymy
@@ -26,8 +26,8 @@ class SurfaceStudioWorkbench(Gui.Workbench):
             Gui.addCommand(nazwa, polecenie)
         from .struktury.polecenie_struktur import PolecenieStruktur
         Gui.addCommand('SurfaceStudio_Structures', PolecenieStruktur())
-        self.appendMenu('Wzory Powierzchni', list(surface_panel.POLECENIA) + ['SurfaceStudio_Structures'])
-        jezyk_wspolny.dodaj_menu_jezyka(self, 'Wzory Powierzchni')
+        self.appendMenu(self.MenuText, list(surface_panel.POLECENIA) + ['SurfaceStudio_Structures'])
+        jezyk_wspolny.dodaj_menu_jezyka(self, self.MenuText)
 
     def Activated(self):
         from . import surface_panel

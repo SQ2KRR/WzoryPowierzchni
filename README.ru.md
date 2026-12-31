@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/WzoryPowierzchni.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Wzory Powierzchni"></p>
 
-# Wzory Powierzchni 1.7
+# Wzory Powierzchni (Узоры поверхности) 1.8
 
 [Polski](README.md) · [English](README.en.md) · **Русский**
 
@@ -11,9 +11,9 @@
 
 | Версия | Состояние | Требования | Лицензия |
 |:---:|:---:|:---:|:---:|
-| 1.7 | для испытаний | FreeCAD 1.0+ | [MIT](LICENSE) |
+| 1.8 | для испытаний | FreeCAD 1.0+ | [MIT](LICENSE) |
 
-### [⬇ Скачать версию 1.7](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-1.7.zip)
+### [⬇ Скачать версию 1.8](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-1.8.zip)
 
 <table>
 <tr>
@@ -39,7 +39,7 @@
 
 1. Удалите из каталога `Mod` прежнюю папку `SurfaceStudio`. Каталог данных покажет `App.getUserAppDataDir()` в консоли Python FreeCAD.
 2. Распакуйте архив в `Mod`. Папка по-прежнему называется `SurfaceStudio`, чтобы открывались прежние проекты.
-3. Перезапустите FreeCAD и выберите верстак **Wzory Powierzchni**.
+3. Перезапустите FreeCAD и выберите верстак **Wzory Powierzchni (Узоры поверхности)**.
 
 ## Первые шаги
 

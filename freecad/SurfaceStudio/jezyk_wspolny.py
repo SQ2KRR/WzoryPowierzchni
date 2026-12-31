@@ -18,6 +18,8 @@ WSPOLNE = "User parameter:BaseApp/Preferences/Mod/SQ2KRR"
 KLUCZ = "JezykInterfejsu"
 JEZYKI = {"pl": "Polski", "en": "English", "ru": "Русский"}
 NAZWY_FREECAD = {"polish": "pl", "russian": "ru"}
+# Nazwa dodatku jest polska w każdym języku, więc obcy użytkownik potrzebuje dopisku, co on robi.
+DOPISKI = {"en": "Surface Patterns", "ru": "Узоры поверхности"}
 
 
 def _ustawienia(sciezka):
@@ -78,6 +80,12 @@ def katalog(kod):
 def T(tekst):
     """Tekst w języku sesji. Bez tłumaczenia wraca oryginał po polsku."""
     return katalog(jezyk()).get(tekst, tekst) if isinstance(tekst, str) else tekst
+
+
+def nazwa_z_dopiskiem(nazwa):
+    """„Gwintownik” po polsku, „Gwintownik (Threads)” po angielsku. Do listy środowisk i menu, nie do identyfikatorów."""
+    dopisek = DOPISKI.get(jezyk())
+    return f"{nazwa} ({dopisek})" if dopisek else nazwa
 
 
 # Flagi jako SVG w kodzie: moduł zostaje jednym plikiem, który kopiuje się do każdego dodatku.
