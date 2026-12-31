@@ -20,7 +20,7 @@ from . import obiekt
 from .komunikaty import QT_TRANSLATE_NOOP
 from .jezyki import translate
 
-WERSJA = '1.6'
+WERSJA = '1.7'
 KATALOG = Path(__file__).resolve().parent
 ROBOCZE = ('sciany', 'brep', 'sciezki_cad', 'wersja_python', 'sciany_wybrane', 'regiony', 'tryb', 'numer_sciany')
 

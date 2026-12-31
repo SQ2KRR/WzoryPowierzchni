@@ -33,6 +33,10 @@ AKTUALNA = {}
 _czcionki = []
 
 
+# Nazwy motywów z modułu wspólnego → nazwy w precision_tokens.json.
+MOTYWY_WSPOLNE = {'ciemny': 'dark', 'jasny': 'light', 'kontrast': 'contrast'}
+
+
 # ---------------------------------------------------------------- tokeny
 
 def zaladuj_czcionki():
@@ -85,11 +89,10 @@ def arkusz(motyw='system', gestosc='standard', modul=None, korzen='QWidget[studi
     return _SZABLON.replace('$R', R).format(P=PISMO, PL=PISMO_LICZB, **p, **wymiary)
 
 
+# Zwykłe kontrolki opisuje moduł wspólny wszystkich dodatków (wyglad_wzor.py); tutaj są tylko
+# elementy z rolą, których inne dodatki nie mają.
 # Role z obu słowników: TechDraw (`studio_rola`) i Surface (`studio_role`).
 _SZABLON = '''
-$R, $R QWidget {{ font-family: {P}; font-size: {pismo}px; color: {ink}; }}
-$R {{ background: {panel}; }}
-$R QScrollArea, $R QScrollArea > QWidget > QWidget, $R QWidget#SurfaceStudioTresc {{ background: {panel}; border: none; }}
 $R QFrame[studio_rola="naglowek"], $R QFrame[studio_role="header"] {{ background: {raised}; border: none; border-bottom: 1px solid {line}; }}
 $R QLabel[studio_rola="tytul"], $R QLabel[studio_role="title"] {{ font-size: 15px; font-weight: 600; }}
 $R QLabel[studio_rola="podtytul"], $R QLabel[studio_rola="opis"], $R QLabel[studio_role="muted"] {{ color: {muted}; }}
@@ -101,23 +104,12 @@ $R QFrame[studio_rola="karta"][otwarta="true"] {{ border-color: {field}; }}
 $R QToolButton[studio_rola="krok"] {{ background: transparent; border: none; font-weight: 600; text-align: left; padding: 4px 2px; }}
 $R QLabel[studio_rola="numer"] {{ background: {accent}; color: {on}; border-radius: 10px; min-width: 20px; max-width: 20px; min-height: 20px; max-height: 20px; font-family: {PL}; font-weight: 600; qproperty-alignment: AlignCenter; }}
 
-$R QLineEdit, $R QComboBox, $R QAbstractSpinBox {{ background: {base}; color: {ink}; border: 1px solid {field}; border-radius: {r1}px; min-height: {h}px; padding: 1px 6px; selection-background-color: {accent}; selection-color: {on}; }}
-$R QAbstractSpinBox {{ font-family: {PL}; font-weight: 500; }}
-$R QLineEdit:focus, $R QComboBox:focus, $R QAbstractSpinBox:focus {{ border: 2px solid {accent}; padding: 0px 5px; }}
-$R QLineEdit:disabled, $R QComboBox:disabled, $R QAbstractSpinBox:disabled {{ color: {faint}; background: {sunken}; border-color: {line}; }}
-$R QComboBox QAbstractItemView {{ background: {base}; color: {ink}; border: 1px solid {line}; selection-background-color: {tint}; selection-color: {ink}; }}
-
 $R QPushButton, $R QToolButton[studio_rola="przycisk"] {{ background: {base}; color: {ink}; border: 1px solid {field}; border-radius: {r2}px; min-height: {h}px; padding: 2px 12px; }}
 $R QPushButton:hover, $R QToolButton[studio_rola="przycisk"]:hover {{ background: {raised}; border-color: {accent}; }}
-$R QPushButton:pressed {{ background: {sunken}; }}
-$R QPushButton:focus {{ border: 1px solid {accent}; }}
-$R QPushButton:checked {{ background: {tint}; border-color: {accent}; }}
 $R QPushButton[studio_rola="glowny"], $R QPushButton[studio_role="primary"] {{ background: {accent}; color: {on}; border: 1px solid {accent}; font-weight: 600; min-height: {h}px; padding: 3px 14px; }}
 $R QPushButton[studio_rola="glowny"]:hover, $R QPushButton[studio_role="primary"]:hover {{ border-color: {ink}; }}
 $R QPushButton:disabled, $R QPushButton[studio_rola="glowny"]:disabled, $R QPushButton[studio_role="primary"]:disabled {{ color: {faint}; background: {sunken}; border-color: {line}; }}
 
-$R QToolButton {{ background: transparent; color: {ink}; border: 1px solid transparent; border-radius: {r2}px; padding: 2px 6px; }}
-$R QToolButton:hover {{ background: {base}; border-color: {line}; }}
 $R QToolButton[studio_rola="segment"] {{ background: {base}; color: {muted}; border: 1px solid {field}; border-radius: 0px; min-height: {h}px; padding: 1px 8px; }}
 $R QToolButton[studio_rola="segment"]:checked {{ background: {tint}; color: {ink}; border-color: {accent}; font-weight: 600; }}
 $R QToolButton[studio_rola="segment"][pierwszy="true"] {{ border-top-left-radius: {r1}px; border-bottom-left-radius: {r1}px; }}
@@ -132,18 +124,6 @@ $R QToolButton[studio_rola="ikona"]:hover, $R QToolButton[studio_role="ikona"]:h
 $R QToolButton[studio_rola="ikona"]:checked, $R QToolButton[studio_role="ikona"]:checked {{ background: {tint}; border-color: {tint}; color: {ink}; }}
 $R QToolButton[studio_rola="ikona"]::menu-indicator, $R QToolButton[studio_role="ikona"]::menu-indicator {{ image: none; width: 0px; }}
 
-$R QTabBar {{ qproperty-drawBase: 0; }}
-$R QTabBar::tab {{ background: transparent; color: {muted}; padding: 6px 10px; border: none; border-bottom: 2px solid {line}; }}
-$R QTabBar::tab:hover {{ color: {ink}; }}
-$R QTabBar::tab:selected {{ color: {ink}; border-bottom: 2px solid {accent}; font-weight: 600; }}
-
-$R QListView, $R QListWidget, $R QTableView, $R QTreeView, $R QTextEdit, $R QPlainTextEdit {{ background: {base}; border: 1px solid {line}; border-radius: {r2}px; alternate-background-color: {raised}; selection-background-color: {tint}; selection-color: {ink}; }}
-$R QListView::item, $R QListWidget::item {{ border: 1px solid transparent; border-radius: {r2}px; padding: 2px; }}
-$R QListView::item:hover, $R QListWidget::item:hover {{ background: {raised}; }}
-$R QListView::item:selected, $R QListWidget::item:selected {{ background: {tint}; color: {ink}; border: 1px solid {accent}; }}
-$R QHeaderView::section {{ background: {raised}; color: {muted}; border: none; border-bottom: 1px solid {line}; padding: 4px 6px; font-weight: 600; }}
-
-$R QCheckBox, $R QRadioButton {{ spacing: 8px; background: transparent; }}
 $R QCheckBox[studio_rola="przelacznik"]::indicator {{ width: 30px; height: 16px; border-radius: 8px; background: {sunken}; border: 1px solid {field}; }}
 $R QCheckBox[studio_rola="przelacznik"]::indicator:checked {{ background: {accent}; border-color: {accent}; }}
 
@@ -153,22 +133,6 @@ $R QLabel[studio_rola="komunikat"][poziom="ostrzezenie"], $R QLabel[studio_role=
 $R QLabel[studio_rola="komunikat"][poziom="blad"], $R QLabel[studio_role="status"][poziom="blad"] {{ border-color: {error}; }}
 $R QFrame[studio_rola="akcje"], $R QWidget#SurfaceStudioDol {{ background: {raised}; border: none; border-top: 1px solid {line}; }}
 $R QLabel[studio_rola="podglad"] {{ background: {canvas2}; border: 1px solid {line}; border-radius: {r2}px; }}
-
-$R QGroupBox {{ background: transparent; border: none; border-top: 1px solid {line}; border-radius: 0px; margin-top: 14px; padding: 12px 0px 0px 0px; }}
-$R QGroupBox::title {{ subcontrol-origin: margin; subcontrol-position: top left; left: 0px; padding: 0px 8px 0px 0px; color: {faint}; font-size: 11px; font-weight: 600; background: {panel}; }}
-
-$R QSlider {{ background: transparent; }}
-$R QSlider::groove:horizontal {{ height: 2px; background: {field}; }}
-$R QSlider::sub-page:horizontal {{ background: {accent}; }}
-$R QSlider::handle:horizontal {{ width: 7px; margin: -6px 0px; border-radius: 1px; background: {accent}; border: 1px solid {base}; }}
-$R QProgressBar {{ border: none; border-radius: 2px; background: {line}; text-align: center; color: {ink}; max-height: 4px; min-height: 4px; }}
-$R QProgressBar::chunk {{ background: {accent}; }}
-$R QScrollBar:vertical {{ background: transparent; width: 10px; margin: 0px; }}
-$R QScrollBar::handle:vertical {{ background: {line}; border-radius: 4px; min-height: 32px; margin: 2px; }}
-$R QScrollBar::handle:vertical:hover {{ background: {field}; }}
-$R QScrollBar::add-line:vertical, $R QScrollBar::sub-line:vertical {{ height: 0px; }}
-$R QScrollBar::add-page:vertical, $R QScrollBar::sub-page:vertical {{ background: transparent; }}
-$R QToolTip {{ background: {raised}; color: {ink}; border: 1px solid {line}; padding: 4px; }}
 '''
 
 

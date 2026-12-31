@@ -51,8 +51,7 @@ class StronaStruktur:
         self.zaznaczenie.clicked.connect(lambda: self.wczytaj(False))
         self.szukaj.textChanged.connect(self.odswiez_katalog)
         self.lista.currentItemChanged.connect(self.wybrano)
-        panel.precision.motyw.currentIndexChanged.connect(self.synchronizuj)
-        panel.precision.gestosc.currentIndexChanged.connect(self.synchronizuj)
+        panel.precision.sluchacze.append(self.synchronizuj)
         h = panel.przewodnik
         h.podlacz(self.szukaj, tlumacz('Filtruje konstrukcje po nazwie i identyfikatorze.', 'Filters constructions by name and identifier.'),
                   tlumacz('Szukaj konstrukcji', 'Search constructions'))
@@ -146,15 +145,8 @@ class StronaStruktur:
         p = self.panel
         if p is None:
             return
-        for nazwa in ('motyw', 'gestosc'):
-            a, b = getattr(self.relief.precision, nazwa), getattr(p.precision, nazwa)
-            poprzednie = b.blockSignals(True)
-            b.setCurrentIndex(b.findData(a.currentData()))
-            b.blockSignals(poprzednie)
         p.precision.odswiez()
         p.precision.ramka.hide()
-        # Przeniesione przyciski dostają styl panelu reliefów (ten sam motyw).
-        self.relief.setStyleSheet(self.relief.styleSheet())
 
     def odswiez_katalog(self, *_):
         p = self.panel

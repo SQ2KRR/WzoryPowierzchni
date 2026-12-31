@@ -69,8 +69,6 @@ TEKSTY_P12 = {
     'usun_strefe_przycisk': ('Usuwa zaznaczony wiersz strefy (albo ostatni). Nie usuwa ściany z dokumentu.',
                              'Removes the selected zone row (or the last one). Does not delete a face from the document.'),
     'maska_usun_przycisk': ('Usuwa maskę z ustawień; wzór znów obejmie całą ścianę.', 'Removes the mask; the pattern covers the whole face again.'),
-    'precision.motyw': ('Kolorystyka panelu (wspólna dla dodatków STUDIO); nie wpływa na model.', 'Panel colours (shared by STUDIO add-ons); does not affect the model.'),
-    'precision.gestosc': ('Odstępy i wysokość kontrolek; nie wpływa na model.', 'Control spacing and height; does not affect the model.'),
 }
 
 

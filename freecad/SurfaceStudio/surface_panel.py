@@ -529,8 +529,7 @@ class Panel(QtWidgets.QWidget):
         self.precision = Precision(self, self.uklad, PreferencjeQt('Precision'), 'surface',
                                    tlumacz('Faktury i reliefy do druku 3D', 'Textures and reliefs for 3D printing'),
                                    self.start, self.status)
-        self.precision.motyw.currentIndexChanged.connect(self._po_motywie)
-        self.precision.gestosc.currentIndexChanged.connect(self._po_motywie)
+        self.precision.sluchacze.append(self._po_motywie)
         self._po_motywie()
         from .pomoc_kontekstowa import podlacz_panel
         podlacz_panel(self)
@@ -922,14 +921,8 @@ class Panel(QtWidgets.QWidget):
 
     def _po_motywie(self, *_):
         """Uzupełnienie wspólnego stylu Precision o role używane tylko w tym panelu."""
-        from .precision_ui import paleta, DANE
-        p = paleta(self.precision.motyw.currentData())
-        gestosc = self.precision.gestosc.currentData()
-        # Arkusz budujemy od bazy przy każdej zmianie motywu — dawniej dopisywanie
-        # do bieżącego arkusza wydłużało go z każdym przełączeniem.
-        self.setStyleSheet(self.precision.qss + '''
-QWidget[studio_root="true"] QTabBar::tab { min-width: 60px; }
-''')
+        from .precision_ui import DANE
+        p, gestosc = self.precision.barwy, self.precision.gestosc
         # Przycisk główny wyraźnie wyższy od pomocniczych (zgłoszenie z FreeCAD 26.3), także po zmianie gęstości.
         self.podglad3d.ensurePolished()
         self.start.ensurePolished()
@@ -1975,6 +1968,10 @@ QWidget[studio_root="true"] QTabBar::tab { min-width: 60px; }
         menu.clear()
         menu.addAction(translate('SurfaceStudio', 'Restore default settings')).triggered.connect(lambda: self.przywroc_domyslne())
         menu.addAction(translate('SurfaceStudio', 'Diagnostic report…')).triggered.connect(lambda: self.raport_diagnostyczny())
+        zwarty = menu.addAction(tlumacz('Zwarty układ', 'Compact layout'))
+        zwarty.setCheckable(True)
+        zwarty.setChecked(self.precision.gestosc == 'compact')
+        zwarty.toggled.connect(self.precision.ustaw_gestosc)
         menu.addSeparator()
         menu.addAction(tlumacz('Pełny opis ustawień…', 'Full settings guide…')).triggered.connect(self.przewodnik.pokaz_pelny)
 
@@ -2230,14 +2227,11 @@ def pokaz_panel():
         okno = Gui.getMainWindow()
         if okno is not None:
             PANEL.dok = Dok(PANEL)
-            okno.addDockWidget(QtCore.Qt.DockWidgetArea.RightDockWidgetArea, PANEL.dok)
-            PANEL.dok.setFloating(False)
-            okno.resizeDocks([PANEL.dok], [380], QtCore.Qt.Orientation.Horizontal)
+    from .wyglad_okna import pokaz_dok
     dok = getattr(PANEL, 'dok', None)
     if dok is not None:
-        dok.show()
         PANEL.show()
-        dok.raise_()
+        pokaz_dok(dok)
     else:
         PANEL.show()
         PANEL.raise_()

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """STUDIO Precision 0.2 — nakładka na istniejące panele, bez logiki CAD."""
 import json
+from pathlib import Path
 import unicodedata
 try:
     from PySide import QtCore as C, QtGui as G, QtWidgets as Q, QtSvg
@@ -11,6 +12,7 @@ except ImportError:
         from PySide2 import QtCore as C, QtGui as G, QtWidgets as Q, QtSvg
 
 from . import kaliber as K
+from . import wyglad_okna as okna
 
 DANE = K.TOKENY
 WERSJA = '2.0.0'
@@ -58,83 +60,54 @@ def paleta(motyw):
     return K.paleta(motyw, 'surface')
 
 
-def styl(p, gestosc):
-    """Wspólny arkusz Kaliber, ograniczony do drzewa panelu z `studio_root=true`."""
-    return K.arkusz(p.get('nazwa', 'system'), gestosc, 'surface')
-
-
 class Precision:
+    """Nagłówek i wygląd panelu: wspólne dla dodatków SQ2KRR (wyglad_okna.py) oraz role „Kaliber” tego dodatku."""
+
     def __init__(self, panel, uklad, pref, modul, podtytul, glowny, status):
-        self.panel, self.uklad, self.pref, self.modul = panel, uklad, pref, modul
-        self.glowny = glowny
-        self.glowny.setProperty('studio_role', 'primary')
+        self.panel, self.uklad, self.pref, self.modul, self.glowny = panel, uklad, pref, modul, glowny
+        self.sluchacze = []      # odświeżane po każdej zmianie motywu lub gęstości
+        glowny.setProperty('studio_role', 'primary')
         # Tylko poprzedni, lokalny zielony styl głównego przycisku Surface.
         if glowny.objectName() == 'SurfaceStudioGlowny':
             glowny.setStyleSheet('')
         status.setProperty('studio_role', 'status')
-        self.ramka = Q.QFrame()
-        self.ramka.setProperty('studio_role', 'header')
-        w = Q.QHBoxLayout(self.ramka); w.setContentsMargins(10, 8, 6, 8); w.setSpacing(10)
-        self.znak = Q.QLabel(); w.addWidget(self.znak)
-        tekst = Q.QVBoxLayout(); tekst.setSpacing(0); w.addLayout(tekst, 1)
-        nazwa = Q.QLabel('Wzory Powierzchni' if modul == 'surface' else 'Rysunek Techniczny')
-        nazwa.setProperty('studio_role', 'title'); tekst.addWidget(nazwa)
-        opis = Q.QLabel(podtytul); opis.setWordWrap(True); opis.setProperty('studio_role', 'muted'); tekst.addWidget(opis)
-        # Motyw i gęstość: listy zostają (inne części panelu słuchają ich sygnałów),
-        # ale wybiera się je z menu przycisku ◐ — jak w Rysunek Techniczny, bez dwóch list w nagłówku.
-        self.motyw = Q.QComboBox(self.ramka); self.gestosc = Q.QComboBox(self.ramka)
-        self.motyw.hide(); self.gestosc.hide()
-        for kod, pl, en in [('system','Jak FreeCAD','Like FreeCAD'),('light','Jasny','Light'),('dark','Ciemny','Dark'),('contrast','Wysoki kontrast','High contrast')]:
-            self.motyw.addItem(tlumacz(pl,en),kod)
-        for kod,pl,en in [('standard','Standardowy','Standard'),('compact','Zwarty','Compact')]:
-            self.gestosc.addItem(tlumacz(pl,en),kod)
-        self.motyw.setCurrentIndex(max(0,self.motyw.findData(pref.GetString('PrecisionMotyw','system'))))
-        self.gestosc.setCurrentIndex(max(0,self.gestosc.findData(pref.GetString('PrecisionGestosc','standard'))))
-        self.przycisk_motywu = Q.QToolButton(); self.przycisk_motywu.setProperty('studio_role', 'ikona')
-        opis_motywu = tlumacz('Motyw panelu: jak FreeCAD, jasny, ciemny, wysoki kontrast; układ zwarty', 'Panel theme: like FreeCAD, light, dark, high contrast; compact layout')
-        self.przycisk_motywu.setToolTip(opis_motywu); self.przycisk_motywu.setAccessibleName(opis_motywu)
-        self.przycisk_motywu.setPopupMode(Q.QToolButton.InstantPopup); self.przycisk_motywu.setIconSize(C.QSize(16, 16))
-        self.przycisk_motywu.setMenu(self._menu_motywu()); w.addWidget(self.przycisk_motywu, 0, C.Qt.AlignTop)
         from .jezyki import przycisk_jezyka
-        w.addWidget(przycisk_jezyka(self.ramka), 0, C.Qt.AlignTop)
+        from .zadanie import WERSJA as WERSJA_DODATKU
+        self.ramka = okna.Naglowek('Wzory Powierzchni', podtytul + ' · ' + WERSJA_DODATKU, Path(__file__).with_name('ikona.svg'),
+                                   jezyk_dodatku=przycisk_jezyka())
         zewn = panel.layout()
         if isinstance(zewn, Q.QBoxLayout) and zewn is not uklad:
-            zewn.insertWidget(0, self.ramka)   # nagłówek nad przewijaniem, jak w Rysunek Techniczny
+            zewn.insertWidget(0, self.ramka)   # nagłówek nad przewijaniem, jak w pozostałych dodatkach
         else:
             uklad.insertWidget(0, self.ramka)
         panel.setProperty('studio_root', 'true')
         self.znak_stanu = K.ZnakStanu(status)
-        self.motyw.currentIndexChanged.connect(self.odswiez)
-        self.gestosc.currentIndexChanged.connect(self.odswiez)
+        okna.ubierz(panel, self._role, self._po_zmianie)
+
+    @property
+    def gestosc(self):
+        return self.pref.GetString('PrecisionGestosc', 'standard')
+
+    def ustaw_gestosc(self, zwarta):
+        self.pref.SetString('PrecisionGestosc', 'compact' if zwarta else 'standard')
         self.odswiez()
 
-    def _menu_motywu(self):
-        menu = Q.QMenu(self.ramka); grupa = Q.QActionGroup(menu) if hasattr(Q, 'QActionGroup') else G.QActionGroup(menu)
-        for i in range(self.motyw.count()):
-            a = menu.addAction(self.motyw.itemText(i)); a.setCheckable(True); grupa.addAction(a)
-            a.setChecked(i == self.motyw.currentIndex()); a.triggered.connect(lambda _=False, i=i: self.motyw.setCurrentIndex(i))
-        menu.addSeparator()
-        zwarty = menu.addAction(tlumacz('Zwarty układ', 'Compact layout')); zwarty.setCheckable(True)
-        zwarty.setChecked(self.gestosc.currentData() == 'compact')
-        zwarty.toggled.connect(lambda v: self.gestosc.setCurrentIndex(self.gestosc.findData('compact' if v else 'standard')))
-        return menu
+    def odswiez(self):
+        self.panel._ubranie.naloz()
 
-    def odswiez(self,*_):
-        motyw,gestosc = self.motyw.currentData(),self.gestosc.currentData()
-        p = paleta(motyw)
-        self.pref.SetString('PrecisionMotyw',motyw); self.pref.SetString('PrecisionGestosc',gestosc)
-        k = G.QPalette(self.panel.palette())
-        for rola,token in [('Window','panel'),('WindowText','ink'),('Base','base'),('AlternateBase','raised'),('Text','ink'),('Button','raised'),('ButtonText','ink'),('Highlight','primary'),('HighlightedText','on'),('ToolTipBase','raised'),('ToolTipText','ink')]:
-            k.setColor(getattr(G.QPalette,rola),G.QColor(p[token]))
-        self.qss = styl(p, gestosc)
-        self.panel.setPalette(k); self.panel.setStyleSheet(self.qss)
-        self.uklad.setSpacing(6 if gestosc == 'compact' else 10)
-        self.uklad.setContentsMargins(*( (6,6,6,6) if gestosc == 'compact' else (10,10,10,10) ))
-        self.znak.setPixmap(K.znak_dodatku('tech' if self.modul == 'tech' else 'surface', 28, motyw))
-        self.przycisk_motywu.setIcon(K.ikona_interfejsu('motyw', p['muted']))
-        self.glowny.setIcon(ikona('check',p['on'],20))
-        if hasattr(self.panel,'ostrzezenia'):
-            self.panel.ostrzezenia.setStyleSheet('color: '+p['warn'])
+    def _role(self, k):
+        return K.arkusz(K.MOTYWY_WSPOLNE[k['nazwa']], self.gestosc, 'surface')
+
+    def _po_zmianie(self, k):
+        p = self.barwy = paleta(K.MOTYWY_WSPOLNE[k['nazwa']])
+        zwarta = self.gestosc == 'compact'
+        self.uklad.setSpacing(6 if zwarta else 10)
+        self.uklad.setContentsMargins(*((6, 6, 6, 6) if zwarta else (10, 10, 10, 10)))
+        self.glowny.setIcon(ikona('check', p['on'], 20))
+        if hasattr(self.panel, 'ostrzezenia'):
+            self.panel.ostrzezenia.setStyleSheet('color: ' + p['warn'])
+        for sluchacz in self.sluchacze:
+            sluchacz()
 
 
 class SynchronizacjaSuwaka(C.QObject):
