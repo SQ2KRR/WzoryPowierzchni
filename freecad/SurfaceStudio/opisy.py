@@ -62,8 +62,8 @@ TEKSTY_P12 = {
                          'panel; geometria zmienia się po ponownym nałożeniu wzoru.',
                          'Saved presets: apply, save current, import or export the library. A preset changes only the panel; '
                          'the geometry changes after applying the pattern again.'),
-    'opcje': ('Język interfejsu, przywrócenie ustawień domyślnych, raport diagnostyczny i pełny opis ustawień.',
-              'Interface language, default settings, diagnostic report and the full settings guide.'),
+    'opcje': ('Przywrócenie ustawień domyślnych, raport diagnostyczny i pełny opis ustawień.',
+              'Default settings, diagnostic report and the full settings guide.'),
     'dodaj_strefe_przycisk': ('Dodaje strefę z własnym wzorem i wysokością. Granice U/V wpisz w procentach rozwinięcia ściany.',
                               'Adds a zone with its own pattern and height. Enter the U/V limits in percent of the face extent.'),
     'usun_strefe_przycisk': ('Usuwa zaznaczony wiersz strefy (albo ostatni). Nie usuwa ściany z dokumentu.',

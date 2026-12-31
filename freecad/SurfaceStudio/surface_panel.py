@@ -915,7 +915,7 @@ class Panel(QtWidgets.QWidget):
         self.zestawy_przycisk = self._przycisk_menu(translate('SurfaceStudio', 'Presets'),
             translate('SurfaceStudio', 'Saved setting presets: apply, save current, import or export the library'), self.odswiez_menu_zestawow)
         self.opcje = self._przycisk_menu(translate('SurfaceStudio', 'Options'),
-            translate('SurfaceStudio', 'Interface language, restore defaults, diagnostic report'), self.odswiez_menu_opcji)
+            translate('SurfaceStudio', 'Restore defaults, diagnostic report, full settings guide'), self.odswiez_menu_opcji)
         rzad.addWidget(self.zestawy_przycisk)
         rzad.addWidget(self.opcje)
         d.addLayout(rzad)
@@ -1973,26 +1973,10 @@ QWidget[studio_root="true"] QTabBar::tab { min-width: 60px; }
     def odswiez_menu_opcji(self):
         menu = self.opcje.menu()
         menu.clear()
-        if not hasattr(self, '_menu_jezyka'):
-            self._menu_jezyka = QtWidgets.QMenu(translate('SurfaceStudio', 'Interface language'), self.opcje)
-        jezyk = self._menu_jezyka
-        jezyk.clear()
-        menu.addMenu(jezyk)
-        from . import jezyki
-        biezacy = ustawienie('jezyk', '')
-        for kod, nazwa in [('', translate('SurfaceStudio', 'Same as FreeCAD'))] + jezyki.dostepne_jezyki():
-            akcja = jezyk.addAction(nazwa)
-            akcja.setCheckable(True)
-            akcja.setChecked(kod == biezacy)
-            akcja.triggered.connect(lambda _=False, k=kod: self.ustaw_jezyk(k))
         menu.addAction(translate('SurfaceStudio', 'Restore default settings')).triggered.connect(lambda: self.przywroc_domyslne())
         menu.addAction(translate('SurfaceStudio', 'Diagnostic report…')).triggered.connect(lambda: self.raport_diagnostyczny())
         menu.addSeparator()
         menu.addAction(tlumacz('Pełny opis ustawień…', 'Full settings guide…')).triggered.connect(self.przewodnik.pokaz_pelny)
-
-    def ustaw_jezyk(self, kod):
-        zapisz_ustawienie('jezyk', kod)
-        self.status.setText(translate('SurfaceStudio', 'The language will change after FreeCAD is restarted.'))
 
     def przywroc_domyslne(self):
         self.zastosuj(self.domyslne)

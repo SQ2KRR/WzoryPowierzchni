@@ -3,7 +3,7 @@
 """Tłumaczenia interfejsu: standardowy mechanizm Qt/FreeCAD (pliki TS → QM).
 
 Domyślnie obowiązuje język FreeCAD (Gui.addLanguagePath + Gui.updateLocale). Ręczny wybór
-w Opcje → Język ładuje własny QTranslator i omija tłumacza FreeCAD tylko dla tekstów
+przyciskiem z flagą ładuje własny QTranslator i omija tłumacza FreeCAD tylko dla tekstów
 Wzory Powierzchni. Brak tłumaczenia → tekst angielski (źródłowy). Nowy język: dodaj plik
 resources/translations/SurfaceStudio_<kod>.ts (instrukcja w dokumentacja/TLUMACZENIA.md)
 — bez zmian w kodzie generatora.
@@ -12,6 +12,7 @@ import os
 import re
 from pathlib import Path
 
+from . import jezyk_wspolny as wspolny
 from .komunikaty import KONTEKST
 
 TLUMACZENIA = Path(__file__).resolve().parent / 'resources' / 'translations'
@@ -45,11 +46,66 @@ def wybrany_jezyk():
     # Zmienna ta sama co w pozostałych dodatkach: próby okien w każdym języku bez zmiany ustawień użytkownika.
     if os.environ.get('SQ2KRR_JEZYK'):
         return os.environ['SQ2KRR_JEZYK']
+    return _lokalny_wybor() or wspolny.wybrany_jezyk()
+
+
+def _ustawienia_panelu():
+    from PySide import QtCore
+    return QtCore.QSettings('SurfaceStudio', 'Panel')
+
+
+def _lokalny_wybor():
+    """Jeden z trzynastu języków, które ma tylko ten dodatek. Polski, angielski i rosyjski są wspólne."""
     try:
-        from PySide import QtCore
-        return str(QtCore.QSettings('SurfaceStudio', 'Panel').value('jezyk', '') or '')
+        kod = str(_ustawienia_panelu().value('jezyk', '') or '')
     except Exception:
         return ''
+    return '' if kod in wspolny.JEZYKI else kod
+
+
+def przenies_dawny_wybor():
+    """Do wersji 1.5 polski, angielski i rosyjski też były zapisane tylko w tym dodatku."""
+    import FreeCAD as App
+    kod = str(_ustawienia_panelu().value('jezyk', '') or '')
+    if kod not in wspolny.JEZYKI:
+        return
+    pref = App.ParamGet(wspolny.PREFERENCJE)
+    if not pref.GetString(wspolny.KLUCZ, ''):
+        pref.SetString(wspolny.KLUCZ, kod)
+    _ustawienia_panelu().setValue('jezyk', '')
+
+
+def wybierz(kod, rodzic=None):
+    if kod == (_lokalny_wybor() or wspolny.wybrany_jezyk()):
+        return
+    if kod in ('', *wspolny.JEZYKI):
+        _ustawienia_panelu().setValue('jezyk', '')
+        wspolny.ustaw_jezyk(kod)
+    else:
+        _ustawienia_panelu().setValue('jezyk', kod)
+    wspolny.zapytaj_o_restart(rodzic)
+
+
+def przycisk_jezyka(rodzic=None):
+    """Wspólny przycisk z flagą, a pod nim języki dostępne tylko w tym dodatku."""
+    from PySide import QtGui
+    przycisk = wspolny.przycisk_jezyka(rodzic, wybierz)
+    biezacy, lokalny = kod_jezyka(), _lokalny_wybor()
+    if biezacy.split('-')[0] not in wspolny.JEZYKI:   # np. FreeCAD po niemiecku
+        przycisk.setIcon(QtGui.QIcon(wspolny.sciezka_flagi('')))
+        przycisk.setText(biezacy[:2].upper())
+    if lokalny:
+        for akcja in przycisk.menu().actions():
+            akcja.setChecked(False)
+    inne = przycisk.menu().addMenu(translate('SurfaceStudio', 'Other languages (partly translated)'))
+    for kod, nazwa in dostepne_jezyki():
+        if kod in wspolny.JEZYKI:
+            continue
+        akcja = inne.addAction(nazwa)
+        akcja.setCheckable(True)
+        akcja.setChecked(kod == lokalny)
+        akcja.triggered.connect(lambda *_, k=kod: wybierz(k, przycisk))
+    return przycisk
 
 
 def zainstaluj():
@@ -58,6 +114,7 @@ def zainstaluj():
     import FreeCADGui as Gui
     Gui.addLanguagePath(str(TLUMACZENIA))
     Gui.updateLocale()
+    przenies_dawny_wybor()
     kod = wybrany_jezyk()
     if not kod:
         return

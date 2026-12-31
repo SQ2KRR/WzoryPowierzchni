@@ -95,6 +95,8 @@ class Precision:
         self.przycisk_motywu.setToolTip(opis_motywu); self.przycisk_motywu.setAccessibleName(opis_motywu)
         self.przycisk_motywu.setPopupMode(Q.QToolButton.InstantPopup); self.przycisk_motywu.setIconSize(C.QSize(16, 16))
         self.przycisk_motywu.setMenu(self._menu_motywu()); w.addWidget(self.przycisk_motywu, 0, C.Qt.AlignTop)
+        from .jezyki import przycisk_jezyka
+        w.addWidget(przycisk_jezyka(self.ramka), 0, C.Qt.AlignTop)
         zewn = panel.layout()
         if isinstance(zewn, Q.QBoxLayout) and zewn is not uklad:
             zewn.insertWidget(0, self.ramka)   # nagłówek nad przewijaniem, jak w Rysunek Techniczny

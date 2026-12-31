@@ -14,6 +14,7 @@ import types
 import struct
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 try:
@@ -142,6 +143,7 @@ class Widok3D:
 def zainstaluj_atrapy(katalog_uzytkownika):
     dok = Dokument('Test')
     app = types.ModuleType('FreeCAD')
+    app.getUserCachePath = tempfile.gettempdir   # tu przycisk języka zapisuje flagi
     app.komunikaty = []
     app.getHomePath = lambda: str(Path(sys.executable).parent)
     app.getUserAppDataDir = lambda: str(katalog_uzytkownika)
@@ -507,12 +509,19 @@ class TestPanelQt(unittest.TestCase):
         p.wybierz('skora')
         p.przywroc_domyslne()
         self.assertEqual((p.pola['podzialka'].value(), p.kod_wzoru()), (1, 'molet_rge'))
-        p.odswiez_menu_opcji()
-        jezyk = p.opcje.menu().actions()[0].menu()
-        self.assertEqual(len(jezyk.actions()), 17, 'jak w FreeCAD + 16 języków')
-        p.ustaw_jezyk('de')
-        self.assertEqual(self.modul.ustawienie('jezyk', ''), 'de')
-        p.ustaw_jezyk('')
+
+    def test_przycisk_jezyka(self):
+        from freecad.SurfaceStudio import jezyk_wspolny, jezyki
+        akcje = self.panel.findChild(QtWidgets.QToolButton, 'PrzyciskJezyka').menu().actions()
+        self.assertEqual([a.text() for a in akcje[:4]], ['Auto (FreeCAD)', 'Polski', 'English', 'Русский'])
+        self.assertEqual(len(akcje[4].menu().actions()), 13)
+        with mock.patch.object(jezyk_wspolny, 'zapytaj_o_restart'), mock.patch.object(jezyk_wspolny, 'ustaw_jezyk') as wspolny:
+            jezyki.wybierz('de')
+            self.assertEqual(self.modul.ustawienie('jezyk', ''), 'de')
+            wspolny.assert_not_called()
+            jezyki.wybierz('ru')   # wspólny wybór zdejmuje język dostępny tylko tutaj
+            self.assertEqual(self.modul.ustawienie('jezyk', ''), '')
+            wspolny.assert_called_once_with('ru')
 
     def test_zly_zestaw_odrzucony(self):
         p = self.panel

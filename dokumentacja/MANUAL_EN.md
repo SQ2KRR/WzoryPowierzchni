@@ -131,7 +131,7 @@ The relief is saved in the FCStd file together with its settings. A copy of the 
 
 ## Language and options
 
-**Options → Interface language**: *Same as FreeCAD* (default) or a chosen language; the change applies after restarting FreeCAD. Missing translations are shown in English. **Restore default settings** resets the panel settings (presets and reliefs are kept). **Diagnostic report…** saves a local report (versions, CPU, memory, timings, recent errors).
+**Flag button in the panel header**: *Auto (FreeCAD)* (default) or a chosen language. Polish, English and Russian are set for all SQ2KRR add-ons at once; the change applies after restarting FreeCAD. Missing translations are shown in English. **Restore default settings** resets the panel settings (presets and reliefs are kept). **Diagnostic report…** saves a local report (versions, CPU, memory, timings, recent errors).
 
 ## Limitations
 

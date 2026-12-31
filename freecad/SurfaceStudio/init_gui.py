@@ -5,7 +5,7 @@ import os
 import FreeCADGui as Gui
 from PySide.QtCore import QT_TRANSLATE_NOOP
 
-from . import jezyki
+from . import jezyk_wspolny, jezyki
 
 jezyki.zainstaluj()   # katalog plików QM + ewentualny ręczny wybór języka (tanie, bez wczytywania modułów panelu)
 
@@ -27,6 +27,7 @@ class SurfaceStudioWorkbench(Gui.Workbench):
         from .struktury.polecenie_struktur import PolecenieStruktur
         Gui.addCommand('SurfaceStudio_Structures', PolecenieStruktur())
         self.appendMenu('Wzory Powierzchni', list(surface_panel.POLECENIA) + ['SurfaceStudio_Structures'])
+        jezyk_wspolny.dodaj_menu_jezyka(self, 'Wzory Powierzchni')
 
     def Activated(self):
         from . import surface_panel

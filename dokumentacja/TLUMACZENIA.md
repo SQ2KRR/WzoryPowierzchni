@@ -16,7 +16,7 @@ The source language of the interface is **English** (556 strings). Coverage is m
 ## How the language is chosen
 
 - Default: the FreeCAD interface language (FreeCAD loads `SurfaceStudio_<code>.qm` from `resources/translations` registered with `Gui.addLanguagePath`).
-- Manual choice: panel → **Options → Interface language** (stored in Qt settings `SurfaceStudio/Panel/jezyk`); applies after restarting FreeCAD.
+- Manual choice: the flag button in the panel header. Polish, English and Russian are shared by all SQ2KRR add-ons (FreeCAD parameter `Mod/SQ2KRR/JezykInterfejsu`); the other languages are under **Other languages** (Qt settings `SurfaceStudio/Panel/jezyk`); applies after restarting FreeCAD.
 - Saved documents and presets never contain translated text — only identifiers — so a document opens identically in every language.
 
 ## Adding or improving a language (no code changes)
@@ -25,7 +25,7 @@ The source language of the interface is **English** (556 strings). Coverage is m
 2. Translate with **Qt Linguist** (or any XML/PO-capable editor, e.g. via Crowdin). Keep placeholders `{0}`, `{1:,}` and HTML tags such as `<b>` unchanged; keep translations short — the panel is narrow.
 3. Compile: `python narzedzia/tlumaczenia.py kompiluj` (needs `pyside6-lrelease` or Qt `lrelease`), or *File → Release* in Qt Linguist.
 4. Check: `python narzedzia/tlumaczenia.py sprawdz` reports coverage and mismatched placeholders; `python narzedzia/uruchom_testy.py` runs the translation tests.
-5. Restart FreeCAD. The new `.qm` file is picked up automatically — both when FreeCAD uses that language and in **Options → Interface language** (the language name comes from Qt; `JEZYKI` in `jezyki.py` only fixes names of the bundled languages).
+5. Restart FreeCAD. The new `.qm` file is picked up automatically — both when FreeCAD uses that language and in the flag button menu (the language name comes from Qt; `JEZYKI` in `jezyki.py` only fixes names of the bundled languages).
 
 After code changes, refresh all files with `python narzedzia/tlumaczenia.py aktualizuj` (runs `pyside6-lupdate`; existing translations are kept).
 
@@ -41,4 +41,4 @@ Tekst źródłowy interfejsu jest angielski (556 napisów). Polski: 556/556; nie
 2. Przetłumacz w Qt Linguist (lub np. Crowdin). Nie zmieniaj `{0}`, `{1:,}` ani znaczników `<b>`; pisz krótko — panel jest wąski.
 3. `python narzedzia/tlumaczenia.py kompiluj` → plik `.qm`.
 4. `python narzedzia/tlumaczenia.py sprawdz` i `python narzedzia/uruchom_testy.py`.
-5. Uruchom ponownie FreeCAD. Nowy plik `.qm` jest wykrywany sam — gdy FreeCAD używa tego języka i w **Opcje → Język interfejsu** (nazwa języka z Qt).
+5. Uruchom ponownie FreeCAD. Nowy plik `.qm` jest wykrywany sam — gdy FreeCAD używa tego języka i w menu przycisku z flagą (nazwa języka z Qt).

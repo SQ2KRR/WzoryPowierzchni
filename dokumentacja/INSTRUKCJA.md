@@ -131,7 +131,7 @@ Relief zapisuje się w pliku FCStd razem z ustawieniami. Kopia reliefu (Kopiuj/W
 
 ## Język i opcje
 
-**Opcje → Język interfejsu**: *Jak w FreeCAD* (domyślnie) albo wybrany język; zmiana obowiązuje po ponownym uruchomieniu FreeCAD. Brakujące tłumaczenia są wyświetlane po angielsku. **Przywróć ustawienia domyślne** zeruje ustawienia panelu (nie usuwa zestawów ani reliefów). **Raport diagnostyczny…** zapisuje lokalny raport (wersje, procesor, pamięć, czasy, ostatnie błędy).
+**Przycisk z flagą w nagłówku panelu**: *Auto (FreeCAD)* (domyślnie) albo wybrany język. Polski, angielski i rosyjski ustawiasz naraz we wszystkich dodatkach SQ2KRR; zmiana obowiązuje po ponownym uruchomieniu FreeCAD. Brakujące tłumaczenia są wyświetlane po angielsku. **Przywróć ustawienia domyślne** zeruje ustawienia panelu (nie usuwa zestawów ani reliefów). **Raport diagnostyczny…** zapisuje lokalny raport (wersje, procesor, pamięć, czasy, ostatnie błędy).
 
 ## Ograniczenia
 

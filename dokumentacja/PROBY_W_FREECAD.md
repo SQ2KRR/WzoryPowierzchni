@@ -43,7 +43,7 @@ Przygotowanie: nowy dokument, Part Design → Body → szkic prostokąta 30 × 2
 | B14 | Ściana B-spline (Loft) — wzór | Relief bez błędu albo czytelny komunikat; zanotuj wygląd (funkcja eksperymentalna) |
 | B15 | Bryła z fakturą: pokrętło, tuleja, płytka, stożek, kula | Nowe obiekty siatkowe; bryły w dokumencie nietknięte |
 | B16 | Zestawy: zapisz, zastosuj, eksportuj, usuń, importuj; potem uszkodź plik `SurfaceStudio-zestawy.json` i zapisz nowy zestaw | Działa jak w instrukcji; uszkodzony plik zostaje jako `.uszkodzony.json` |
-| B17 | Opcje → Język interfejsu → Deutsch, restart; potem *Jak w FreeCAD* | Panel po niemiecku; brakujące napisy po angielsku; dokument z reliefem otwiera się i aktualizuje identycznie |
+| B17 | Przycisk z flagą → Inne języki → Deutsch, restart; potem *Auto (FreeCAD)* | Panel po niemiecku; brakujące napisy po angielsku; dokument z reliefem otwiera się i aktualizuje identycznie |
 | B18 | Zmień język FreeCAD na angielski i japoński (Edycja → Preferencje → Ogólne) | Panel w danym języku; nic nie wychodzi poza okno panelu |
 | B19 | Motyw ciemny FreeCAD; skalowanie ekranu 150–200% | Ikony i miniatury czytelne, teksty niezasłonięte |
 | B20 | Podczas obliczeń: obracaj widok, Anuluj; zamknij dokument; zamknij FreeCAD | Brak zawieszenia; po Anuluj dokument bez zmian; zamknięcie nie zostawia procesu `python` w Menedżerze zadań |
