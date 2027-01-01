@@ -256,8 +256,11 @@ QTabBar {{ background: transparent; }}
 QTabBar::tab {{ background: transparent; color: {tekst_drugi}; border: none; border-bottom: 2px solid transparent; padding: 6px 12px; }}
 QTabBar::tab:hover {{ color: {tekst}; }}
 QTabBar::tab:selected {{ color: {tekst}; border-bottom-color: {akcent}; font-weight: 600; }}
-QGroupBox {{ background: transparent; border: none; border-top: 1px solid {linia}; margin-top: 14px; padding-top: 10px; }}
-QGroupBox::title {{ subcontrol-origin: margin; left: 0; padding-right: 8px; color: {tekst_drugi}; font-weight: 600; }}
+QGroupBox {{ background: transparent; border: none; border-top: 1px solid {linia}; border-radius: 0; margin: 20px 0 2px 0; padding-top: 8px; }}
+/* „top: 0” jest konieczne: motyw FreeCAD przesuwa tytuł o 18 px w górę i bez tego tytuł wraz z polem wyboru grupy znika nad jej krawędzią. */
+QGroupBox::title {{ subcontrol-origin: margin; subcontrol-position: top left; top: 0; left: 0; padding-right: 8px; color: {tekst_drugi}; font-weight: 600; }}
+/* Grupa pod wspólnym nagłówkiem kroku: tytuł i kreskę ma już nagłówek. */
+QGroupBox[studio_pod_krokiem="tak"] {{ border: none; margin: 0; padding-top: 2px; }}
 
 QSlider::groove:horizontal {{ height: 4px; border: none; border-radius: 2px; background: {linia}; }}
 QSlider::sub-page:horizontal {{ height: 4px; border: none; border-radius: 2px; background: {akcent}; }}
@@ -276,6 +279,29 @@ QMenu::item:selected {{ background: {odcien}; color: {tekst}; }}
 QMenu::item:disabled {{ color: {tekst_trzeci}; }}
 QMenu::separator {{ height: 1px; background: {linia}; margin: 4px 6px; }}
 QToolTip {{ background: {powierzchnia}; color: {tekst}; border: 1px solid {linia_pola}; padding: 4px; }}
+
+/* Elementy wspólnego panelu. Selektory zaczynają się od „QWidget QWidget”, a reguły podają wysokość i odstępy wprost:
+   dodatek z własnymi rolami przycisków (Kaliber w Wzorach Powierzchni i Rysunku technicznym) ma ogólną regułę dla
+   każdego QPushButton i bez tego przełącznik trybu oraz nagłówki kroków wyglądałyby w nim jak zwykłe przyciski. */
+QWidget[studio_tryb="tak"] {{ background: {zaglebienie}; border: 1px solid {linia}; border-radius: 6px; }}
+QWidget QWidget[studio_tryb="tak"] > QPushButton {{ background: transparent; color: {tekst_drugi}; border: 1px solid transparent; border-radius: 4px;
+  padding: 3px 10px; min-height: 18px; font-weight: 400; }}
+QWidget QWidget[studio_tryb="tak"] > QPushButton:hover {{ background: transparent; color: {tekst}; border-color: transparent; }}
+QWidget QWidget[studio_tryb="tak"] > QPushButton:checked {{ background: {odcien}; color: {tekst}; border-color: {akcent}; font-weight: 600; }}
+QWidget QWidget QAbstractButton[studio_krok="tak"], QWidget QWidget QAbstractButton[studio_krok="staly"] {{ background: transparent; color: {tekst};
+  border: none; border-bottom: 1px solid {linia}; border-radius: 0; text-align: left; font-weight: 600; padding: 7px 2px; min-height: 20px; }}
+QWidget QWidget QAbstractButton[studio_krok="tak"]:hover {{ background: transparent; color: {akcent}; border-color: {linia}; }}
+QWidget QWidget QAbstractButton[studio_krok="staly"]:hover {{ background: transparent; color: {tekst}; border-color: {linia}; }}
+QListView[studio_galeria="tak"] {{ background: transparent; border: none; }}
+QListView[studio_galeria="tak"]::item {{ background: {powierzchnia}; color: {tekst}; border: 1px solid {linia}; border-radius: 6px; padding: 4px 2px; margin: 3px; }}
+QListView[studio_galeria="tak"]::item:hover {{ background: {podniesienie}; border-color: {linia_pola}; }}
+QListView[studio_galeria="tak"]::item:selected {{ background: {odcien}; color: {tekst}; border: 2px solid {akcent}; }}
+QFrame[studio_opis="tak"] {{ background: {podniesienie}; border: 1px solid {linia}; border-radius: 4px; }}
+QFrame[studio_opis="tak"] QScrollArea, QFrame[studio_opis="tak"] QScrollArea > QWidget > QWidget {{ background: transparent; border: none; }}
+QFrame[studio_opis="tak"] QLabel {{ color: {tekst_drugi}; padding: 0 8px 6px 8px; }}
+QWidget QWidget QPushButton[studio_opis_naglowek="tak"] {{ background: transparent; color: {tekst_drugi}; border: none; text-align: left; font-weight: 600;
+  padding: 4px 8px; min-height: 16px; }}
+QWidget QWidget QPushButton[studio_opis_naglowek="tak"]:hover {{ background: transparent; color: {akcent}; }}
 """
 
 

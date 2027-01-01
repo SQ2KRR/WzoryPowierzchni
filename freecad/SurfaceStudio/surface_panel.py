@@ -20,6 +20,7 @@ from . import wzory, moletowanie, drukowalnosc, silnik, pomoc, obiekt, zestawy
 from .zadanie import WERSJA, interpreter, przygotuj_sciane, parametry_do_zapisu, zapisz_wlasciwosci
 from .jezyki import translate, tr, tekst_bledu, tekst_procesu
 from .precision_ui import tlumacz, suwak_pola
+from .panel_wspolny import PrzelacznikTrybu, naglowek_kroku, ponumeruj
 from .komunikaty import QT_TRANSLATE_NOOP
 from .obiekt import (ksztalt_globalny, jest_reliefem, podpis_sciany, wektor,
                      znajdz_relief, wpisy_reliefu, dopasuj_wpisy)
@@ -549,6 +550,18 @@ class Panel(QtWidgets.QWidget):
         tresc.setObjectName('SurfaceStudioTresc')
         self.uklad = QtWidgets.QVBoxLayout(tresc)
         self.przewijanie.setWidget(tresc)
+        # Przełącznik wspólny dla dodatków SQ2KRR, nad treścią: nie przewija się razem z ustawieniami.
+        self.tryb = PrzelacznikTrybu(ustawienie('wiecej', False),
+                                     tlumacz('Wzór, kierunek reliefu, podziałka, wysokość i obrót. Reszta ustawień zachowuje swoje wartości.',
+                                             'Pattern, relief direction, pitch, height and rotation. The other settings keep their values.'),
+                                     tlumacz('Wszystkie ustawienia: dostrojenie zęba i obrazu, drugi wzór, strefy i maski, pochylenie, krok siatki, '
+                                             'profil drukarki, limit czasu i środowisko Pythona.',
+                                             'All settings: tooth and image tuning, second pattern, zones and masks, lean, mesh step, printer '
+                                             'profile, time limit and Python environment.'))
+        pas = QtWidgets.QHBoxLayout()
+        pas.setContentsMargins(10, 8, 10, 0)
+        pas.addWidget(self.tryb)
+        zewn.addLayout(pas)
         zewn.addWidget(self.przewijanie, 1)
         self.tryby = QtWidgets.QTabBar()
         self.tryby.setExpanding(True)
@@ -559,8 +572,16 @@ class Panel(QtWidgets.QWidget):
         self.strona_relief = QtWidgets.QWidget()
         r = QtWidgets.QVBoxLayout(self.strona_relief)
         r.setContentsMargins(0, 0, 0, 0)
+        self.kroki = []      # (nagłówek, grupa): nagłówek kroku jest taki sam jak w pozostałych dodatkach
         for budowa in (self._buduj_galerie, self._buduj_parametry, self._buduj_sciany, self._buduj_bryle, self._buduj_wiecej):
-            r.addWidget(budowa())
+            grupa = budowa()
+            tytul = naglowek_kroku(grupa.title())
+            grupa.setAccessibleName(grupa.title())
+            grupa.setTitle('')
+            grupa.setProperty('studio_pod_krokiem', 'tak')
+            self.kroki.append((tytul, grupa))
+            r.addWidget(tytul)
+            r.addWidget(grupa)
         self.uklad.addWidget(self.strona_relief)
         self.strona_struktur = QtWidgets.QWidget()
         self.uklad_struktur = QtWidgets.QVBoxLayout(self.strona_struktur)
@@ -578,6 +599,8 @@ class Panel(QtWidgets.QWidget):
         self.podpowiedzi.toggled.connect(self.ustaw_podpowiedzi)
         self.podpowiedzi.setChecked(ustawienie('podpowiedzi', True))
         self.tryby.currentChanged.connect(self.zmien_tryb_panelu)
+        self.tryb.toggled.connect(self.ustaw_zaawansowany)
+        self.ustaw_zaawansowany(self.tryb.isChecked())
         for formularz in self.findChildren(QtWidgets.QFormLayout):
             dopasuj_formularz(formularz)
         for pole in self.findChildren(QtWidgets.QCheckBox):
@@ -732,7 +755,12 @@ class Panel(QtWidgets.QWidget):
         self.dolaczaj.setChecked(True)
         v.addWidget(self.dolaczaj)
         dostep = QtWidgets.QPushButton(tlumacz('Udostępnij ściany bryły', 'Enable solid face selection'))
+        dostep.setToolTip(tlumacz('Przepuszcza kliknięcia przez siatkę reliefu, żeby dało się wskazać ściany bryły pod nią i dołożyć '
+                                  'na nich wzór. Najpierw zaznacz jeden relief w drzewie projektu.',
+                                  'Lets clicks pass through the relief mesh so the faces of the solid under it can be picked and '
+                                  'given a pattern. Select one relief in the document tree first.'))
         dostep.clicked.connect(self.udostepnij_sciany)
+        self.dostep_przycisk = dostep
         v.addWidget(dostep)
         siatka = QtWidgets.QGridLayout()
         self.wczytaj_przycisk = QtWidgets.QPushButton(translate('SurfaceStudio', 'Load settings'))
@@ -767,7 +795,6 @@ class Panel(QtWidgets.QWidget):
         """Rzadziej używane ustawienia: wszystkie dostępne, zwinięte w jednej grupie (stan zapamiętany)."""
         g, v = self._grupa(tlumacz('Więcej ustawień', 'More settings'))
         self.grupa_wiecej = g
-        g.setCheckable(True)
         tresc = QtWidgets.QWidget()
         v.addWidget(tresc)
         f = QtWidgets.QFormLayout(tresc)
@@ -856,11 +883,7 @@ class Panel(QtWidgets.QWidget):
         f.addRow(self.zgodnosc)
         self.interpreter_przycisk = QtWidgets.QPushButton(translate('SurfaceStudio', 'Choose Python interpreter…'))
         f.addRow(self.interpreter_przycisk)
-        otwarta = ustawienie('wiecej', False)
-        g.setChecked(otwarta)
-        tresc.setVisible(otwarta)
-        g.toggled.connect(tresc.setVisible)
-        g.toggled.connect(lambda wl: zapisz_ustawienie('wiecej', wl))
+        # Grupę pokazuje tryb Zaawansowany (przełącznik u góry panelu); dawne pole wyboru w tytule znikało pod motywem FreeCAD.
         return g
 
     def _buduj_dol(self):
@@ -898,7 +921,14 @@ class Panel(QtWidgets.QWidget):
         self.stop = QtWidgets.QPushButton(translate('SurfaceStudio', 'Cancel'))
         self.stop.setEnabled(False)
         self.stop.clicked.connect(self.anuluj)
+        self.dokumentacja = QtWidgets.QPushButton(tlumacz('Dokumentacja…', 'Documentation…'))
+        self.dokumentacja.setToolTip(tlumacz('Widok modelu z wzorem, jego wnętrze w przekroju, wzory i wymiary na każdej ścianie oraz uwagi do druku '
+                                             'w jednym dokumencie. Zapis do PDF albo HTML. Zaznacz relief w drzewie, gdy jest ich kilka.',
+                                             'A view of the textured model, its inside in section, the pattern and sizes on every face and printing '
+                                             'notes in one document. Saves to PDF or HTML. Select a relief in the tree when there are several.'))
+        self.dokumentacja.clicked.connect(self.pokaz_dokumentacje)
         rzad.addWidget(self.podglad3d)
+        rzad.addWidget(self.dokumentacja)
         rzad.addWidget(self.stop)
         a.addLayout(rzad)
         d.addWidget(self.akcje_relief)
@@ -933,6 +963,21 @@ class Panel(QtWidgets.QWidget):
         self.przewodnik.ustaw_palete(p)
 
     # ---------------------------------------------------------- tryby panelu
+
+    def ustaw_zaawansowany(self, zaawansowany):
+        """Prosty pokazuje to, co potrzebne do nałożenia wzoru; Zaawansowany wszystko. Ukryte ustawienia zachowują wartości."""
+        zapisz_ustawienie('wiecej', bool(zaawansowany))
+        self.grupa_wiecej.setVisible(zaawansowany)
+        for widzet in (self.dolaczaj, self.dostep_przycisk):
+            widzet.setVisible(zaawansowany)
+        self.odswiez_widocznosc()
+        self._odswiez_kroki()
+
+    def _odswiez_kroki(self):
+        """Nagłówek idzie za swoją grupą, a tryb prosty numeruje kroki, które zostały na ekranie."""
+        for tytul, grupa in self.kroki:
+            tytul.setVisible(not grupa.isHidden())
+        ponumeruj([tytul for tytul, _ in self.kroki], not self.tryb.isChecked())
 
     def zmien_tryb_panelu(self, indeks):
         """Na ścianach / Nowa bryła / Struktury 3MF — ta sama biblioteka, inne miejsce użycia wzoru."""
@@ -979,6 +1024,7 @@ class Panel(QtWidgets.QWidget):
         self.tryb_bryly = bryla
         self.sekcja_bryly.setVisible(bryla)
         self.sekcja_scian.setVisible(not bryla)
+        self._odswiez_kroki()
         self.start.setText(translate('SurfaceStudio', 'Create solid') if bryla else translate('SurfaceStudio', 'Apply pattern to selected faces'))
         self.podglad3d.setEnabled(not bryla)
         if bryla:
@@ -1021,6 +1067,13 @@ class Panel(QtWidgets.QWidget):
                                (self.mapa_kontrast, obraz), (self.mapa_wygladzanie, obraz),
                                (self.rownanie, kod == 'rownanie')):
             pokaz_wiersz(f, pole, widoczne)
+        zaawansowany = self.tryb.isChecked()
+        pokaz_wiersz(f, self.pola['margines'], zaawansowany)
+        if not zaawansowany:
+            # Dostrojenie zęba, brzegu i obrazu należy do trybu zaawansowanego; wartości zostają i nadal działają.
+            for pole in (self.pola['dopuszczalne_wglebienie'], self.kat_zeba, self.kat_pochylenia, self.asymetria, self.molet_dokladny,
+                         self.info_molet, self.ziarno, self.mapa_kontrast, self.mapa_wygladzanie):
+                pokaz_wiersz(f, pole, False)
         self.mapa_przycisk.setText(self.mapa_przycisk.property('plik') or tlumacz('Wybierz obraz…', 'Choose image…'))
 
     # ---------------------------------------------------------- przeciągnij i upuść obraz
@@ -1974,6 +2027,24 @@ class Panel(QtWidgets.QWidget):
         zwarty.toggled.connect(self.precision.ustaw_gestosc)
         menu.addSeparator()
         menu.addAction(tlumacz('Pełny opis ustawień…', 'Full settings guide…')).triggered.connect(self.przewodnik.pokaz_pelny)
+
+    def relief_do_dokumentacji(self):
+        """Zaznaczony wynik Wzorów Powierzchni; bez zaznaczenia jedyny w dokumencie. None, gdy nie da się wybrać jednego."""
+        from .dokumentacja_modelu import ma_opis
+        doc = App.ActiveDocument
+        wybrane = [o for o in Gui.Selection.getSelection() if ma_opis(o)]
+        kandydaci = wybrane or [o for o in (doc.Objects if doc else []) if ma_opis(o)]
+        return kandydaci[0] if len(kandydaci) == 1 else None
+
+    def pokaz_dokumentacje(self, *_):
+        from . import dokumentacja_wspolna
+        from .dokumentacja_modelu import dokument
+        relief = self.relief_do_dokumentacji()
+        if relief is None:
+            self.status.setText(tlumacz('Dokumentacja opisuje jeden gotowy wzór: zaznacz go w drzewie projektu albo najpierw nałóż wzór.',
+                                        'The documentation describes one finished pattern: select it in the document tree or apply a pattern first.'))
+            return
+        dokumentacja_wspolna.pokaz(dokument(relief), self)
 
     def przywroc_domyslne(self):
         self.zastosuj(self.domyslne)

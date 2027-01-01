@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/WzoryPowierzchni.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Wzory Powierzchni"></p>
 
-# Wzory Powierzchni (Узоры поверхности) 1.8
+# Wzory Powierzchni (Узоры поверхности) 2.0
 
 [Polski](README.md) · [English](README.en.md) · **Русский**
 
@@ -11,9 +11,9 @@
 
 | Версия | Состояние | Требования | Лицензия |
 |:---:|:---:|:---:|:---:|
-| 1.8 | для испытаний | FreeCAD 1.0+ | [MIT](LICENSE) |
+| 2.0 | для испытаний | FreeCAD 1.0+ | [MIT](LICENSE) |
 
-### [⬇ Скачать версию 1.8](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-1.8.zip)
+### [⬇ Скачать версию 2.0](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-2.0.zip)
 
 <table>
 <tr>
@@ -30,6 +30,7 @@
 - Несколько граней и зон, маски из изображения или эскиза, затухание у кромок
 - Собственные узоры из PNG, JPG, SVG или математической формулы
 - Расчёт в отдельном процессе с возможностью отмены
+- Простой и расширенный режим, описание каждого параметра и документация рельефа с видом модели и использованными параметрами, в PDF или HTML
 
 ## Установка
 

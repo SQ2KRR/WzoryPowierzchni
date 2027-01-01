@@ -5,7 +5,7 @@ from importlib import invalidate_caches
 
 MODULY=('wzory.py','wzory_dodatkowe.py','wzory_majow.py','wzory_ornamenty.py',
         'wzory_p11m.py','wzory_p12.py','wzory_p12_w2.py','wzory_p12_w3.py','pomoc_kontekstowa.py','opisy.py','strona_struktur.py','surface_panel.py',
-        'silnik.py','siatka.py','struktury/uruchom_struktury.py')
+        'silnik.py','siatka.py','struktury/uruchom_struktury.py','panel_wspolny.py','dokumentacja_wspolna.py','dokumentacja_modelu.py')
 MAPY=('celtycki_bordiura','celtycki_mandel','celtycki_pieciolistny',
       'celtycki_ramka','celtycki_rozetowy','celtycki_trefl','majowie_glify_pas',
       'majowie_greka','majowie_kamien','majowie_pasy','majowie_romby','majowie_rozeta')

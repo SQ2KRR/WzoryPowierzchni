@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/WzoryPowierzchni.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Wzory Powierzchni"></p>
 
-# Wzory Powierzchni (Surface Patterns) 1.8
+# Wzory Powierzchni (Surface Patterns) 2.0
 
 **Polski** · [English](README.en.md) · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Wskazujesz ściany i wzór, a dodatek tworzy relief gotowy do druku. Bryła źr�
 
 | Wersja | Stan | Wymagania | Licencja |
 |:---:|:---:|:---:|:---:|
-| 1.8 | do prób | FreeCAD 1.0+ | [MIT](LICENSE) |
+| 2.0 | do prób | FreeCAD 1.0+ | [MIT](LICENSE) |
 
-### [⬇ Pobierz wersję 1.8](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-1.8.zip)
+### [⬇ Pobierz wersję 2.0](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-2.0.zip)
 
 <table>
 <tr>
@@ -30,6 +30,7 @@ Wskazujesz ściany i wzór, a dodatek tworzy relief gotowy do druku. Bryła źr�
 - Wiele ścian i stref, maski z obrazu lub szkicu, wygaszanie krawędzi
 - Własne wzory z PNG, JPG, SVG lub wzoru matematycznego
 - Obliczenia w osobnym procesie, z możliwością anulowania
+- Tryb prosty i zaawansowany, opis każdego ustawienia oraz dokumentacja reliefu z widokiem modelu i użytymi ustawieniami, do PDF albo HTML
 
 ## Instalacja
 

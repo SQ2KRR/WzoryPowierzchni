@@ -653,6 +653,64 @@ class TestPanelQt(unittest.TestCase):
         self.assertIn('Traceback', self.panel.okno_bledu.findChild(QtWidgets.QPlainTextEdit).toPlainText())
         self.assertTrue((Path(self.katalog.name) / 'SurfaceStudio-bledy.log').is_file())
 
+    def test_tryb_prosty_i_zaawansowany(self):
+        """Przełącznik wspólny dla dodatków SQ2KRR: Prosty zostawia wybór wzoru i główne wymiary, Zaawansowany pokazuje wszystko.
+        Zastąpił pole wyboru w tytule grupy „Więcej ustawień”, którego pod motywem FreeCAD 26.3 nie było widać."""
+        p = self.panel
+        p.show()
+        p.tryb.setChecked(False)
+        self.assertTrue(p.grupa_wiecej.isHidden())
+        self.assertFalse(p.grupa_wiecej.isCheckable())
+        for pole in (p.pola['margines'], p.kat_zeba, p.dolaczaj, p.dostep_przycisk):
+            self.assertFalse(pole.isVisible(), pole)
+        for pole in (p.pola['podzialka'], p.pola['amplituda'], p.skos, p.wskazuj, p.usun_przycisk, p.eksport_przycisk, p.wczytaj_przycisk):
+            self.assertTrue(pole.isVisible(), pole)
+        # Kroki, które zostały na ekranie, mają numery od 1; ukryta grupa chowa też swój nagłówek.
+        widoczne = [tytul._krok[:2] for tytul, grupa in p.kroki if not tytul.isHidden()]
+        self.assertEqual([numer for _, numer in widoczne], [1, 2, 3])
+        wartosc = p.pola['margines'].value()
+        p.tryb.setChecked(True)
+        self.assertFalse(p.grupa_wiecej.isHidden())
+        self.assertTrue(p.pola['margines'].isVisible() and p.dolaczaj.isVisible() and p.drugi.isVisible())
+        self.assertEqual({tytul._krok[1] for tytul, _ in p.kroki}, {0})
+        self.assertEqual(p.pola['margines'].value(), wartosc, 'tryb nie zmienia wartości ukrytych ustawień')
+        self.assertTrue(self.modul.ustawienie('wiecej', False))
+        p.tryb.setChecked(False)
+        p.hide()
+
+    def test_kazdy_krok_ma_naglowek_ze_wspolnego_modulu(self):
+        p = self.panel
+        self.assertEqual(len(p.kroki), 5)
+        for tytul, grupa in p.kroki:
+            self.assertEqual(grupa.title(), '', 'tytuł pokazuje nagłówek kroku, a nie grupa')
+            self.assertEqual(tytul.property('studio_krok'), 'staly')
+            self.assertTrue(tytul._krok[0] and grupa.accessibleName() == tytul._krok[0])
+        p.ustaw_tryb(True)
+        naglowki = dict((grupa, tytul) for tytul, grupa in p.kroki)
+        self.assertTrue(naglowki[p.sekcja_scian].isHidden() and not naglowki[p.sekcja_bryly].isHidden())
+        p.ustaw_tryb(False)
+
+    def test_dokumentacja_reliefu(self):
+        """Dokument we wspólnym układzie bierze dane z opisu powierzchni zapisanego w reliefie."""
+        from freecad.SurfaceStudio import dokumentacja_modelu as dm, jezyki
+        polski = mock.patch.object(jezyki, 'kod_jezyka', return_value='pl')   # pary (polski, angielski) wybiera kod języka, nie tłumacz Qt
+        polski.start()
+        self.addCleanup(polski.stop)
+        self.assertEqual(dm._zadane_i_uzyte(1.2, 1.2), '1,2')
+        self.assertEqual(dm._zadane_i_uzyte(1.2, 1.25), '1,2 → 1,25')
+        self.assertEqual(dm._zadane_i_uzyte(None, None), '—')
+        wpis = dict(sciana='Face3', wzor='romby', nazwa=dict(pl='Romby wypukłe', en='Raised diamonds'), kierunek='wklesly',
+                    zadane=dict(podzialka_mm=2., wysokosc_mm=.4, obrot_deg=15.), zastosowane=dict(podzialka_mm=2.5, liczba_zebow=24),
+                    zakres=dict(strefy=2, maska=True, drugi_wzor='fale'))
+        self.assertEqual(dm._wiersz(wpis), ('Face3', 'Romby wypukłe', 'wgłębny', '2 → 2,5', '0,4', '15°',
+                                           '24 zębów, z drugim wzorem, strefy: 2, z maską'))
+        self.assertEqual(dm._wiersz(dict(sciana='Face0', wzor='perlage'))[0], 'cała bryła')
+        self.assertFalse(dm.ma_opis(object()))
+        # Bez gotowego wzoru przycisk mówi, czego brakuje, zamiast otwierać pusty dokument.
+        self.assertIsNone(self.panel.relief_do_dokumentacji())
+        self.panel.pokaz_dokumentacje()
+        self.assertIn('zaznacz go w drzewie', self.panel.status.text())
+
     def test_podpowiedzi_przelacznik(self):
         p = self.panel
         p.podpowiedzi.setChecked(True)

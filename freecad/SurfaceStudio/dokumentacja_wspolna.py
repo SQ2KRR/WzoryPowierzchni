@@ -1,0 +1,1011 @@
+# SPDX-License-Identifier: MIT
+"""Dokumentacja modelu wspólna dla dodatków SQ2KRR.
+
+Wzór leży w SQ2KRR/standard/dokumentacja_wzor.py. Zmieniaj go tam i kopiuj poleceniem
+python3 standard/skopiuj_wspolne.py; poprawka w kopii zniknie przy następnym kopiowaniu.
+
+Dodatek podaje części w położeniu montażowym i to, co o nich wie: opis, wymiary, kroki montażu
+i zasady użytkowania. Z tego powstaje jeden dokument o stałym układzie:
+rysunek złożeniowy z numerami, wykaz części, widok rozstrzelony, wnętrze w przekroju,
+ustawienia, montaż, użytkowanie i druk. Moduł niczego nie dopowiada: rozdział bez danych nie powstaje.
+
+    dokument = Dokument("Obudowa", czesci=czesci_z_obiektow(obiekty), kroki=[...])
+    pokaz(dokument)                    okno z podglądem, zapisem do PDF i HTML
+"""
+import base64
+import html
+import math
+import os
+import re
+import tempfile
+from dataclasses import dataclass, field
+from datetime import date
+
+from .jezyk_wspolny import jezyk
+from .wyglad_okna import glowny, ubierz
+try:
+    from PySide import QtCore, QtGui, QtWidgets
+except ImportError:  # poza FreeCAD: testy
+    from PySide6 import QtCore, QtGui, QtWidgets
+
+Qt = QtCore.Qt
+DODATEK = "Wzory Powierzchni"      # nazwa pokazywana ludziom, ta sama co na stronie projektu
+SZARY = (.74, .76, .79)
+# Powyżej tylu ścian cięcie bryłowe trwa za długo; wtedy wnętrze pokazuje płaszczyzna tnąca widoku.
+NAJWIECEJ_SCIAN_DO_CIECIA = 1500
+ROZMIAR = (1500, 1000)
+ZMNIEJSZENIE_KONTROLNE = 3        # zdjęcie kontrolne jest tyle razy mniejsze: wystarcza, żeby znaleźć części, a liczy się ułamek sekundy
+NAJMNIEJSZE_POLE = 12             # tyle pikseli zdjęcia kontrolnego musi zajmować część, żeby dostać odnośnik
+TLO_KONTROLNE = 128               # szarość tła i środek kuli barw rozpoznawczych
+PROMIEN_BARW = 100
+KIERUNEK = (-1.0, 1.0, -.75)     # patrzymy z przodu, z prawej i z góry, jak w widoku aksonometrycznym FreeCAD
+
+TEKSTY = {
+    "pl": {"widok": "Widok modelu", "tak": "tak", "nie": "nie", "okno": "Dokumentacja modelu", "zlozenie": "Rysunek złożeniowy", "czesci": "Części", "rozstrzelony": "Widok rozstrzelony",
+           "wnetrze": "Wnętrze w przekroju", "ustawienia": "Wymiary i ustawienia", "montaz": "Montaż krok po kroku",
+           "uzytkowanie": "Użytkowanie", "druk": "Druk", "uwagi": "Zanim użyjesz", "nr": "Nr", "nazwa": "Nazwa", "szt": "Szt.",
+           "ustawienie": "Ustawienie", "wartosc": "Wartość",
+           "material": "Materiał", "skad": "Skąd", "gabaryt": "Gabaryt X × Y × Z [mm]", "uwaga": "Uwagi", "druk_": "druk 3D",
+           "zakup": "zakup", "istniejaca": "część istniejąca", "podpis_zlozenia": "Numery odpowiadają wykazowi części. Części schowane w środku mają numer w widoku rozstrzelonym i w przekroju.",
+           "podpis_rozstrzelonego": "Części rozsunięte wzdłuż osi składania. Odległości nie są w skali.",
+           "podpis_wnetrza": "Model przecięty płaszczyzną przez środek. Powierzchnie cięcia są jaśniejsze.",
+           "podpis_wnetrza_proste": "Model odsłonięty płaszczyzną tnącą przez środek.",
+           "stopka": "Rysunki pochodzą z modelu CAD, nie są zdjęciami. Dokument powstał automatycznie w dodatku {0}; "
+                     "przed wydrukiem i montażem sprawdź wymiary.",
+           "pdf": "Zapisz PDF…", "html": "Zapisz HTML…", "zamknij": "Zamknij", "pdf_opis": "Zapisuje dokument do pliku PDF w formacie A4.",
+           "html_opis": "Zapisuje dokument jako jedną stronę HTML z rysunkami w środku. Otworzy ją każda przeglądarka, bez internetu.",
+           "zamknij_opis": "Zamyka okno. Model w dokumencie zostaje bez zmian.", "zapisano": "Zapisano: {0}",
+           "rysuje": "Rysuję widoki modelu…", "brak": "Nie ma części do pokazania. Najpierw utwórz model.",
+           "podglad_opis": "Podgląd dokumentu. Tekst można zaznaczać i kopiować."},
+    "en": {"widok": "Model view", "tak": "yes", "nie": "no", "okno": "Model documentation", "zlozenie": "Assembly drawing", "czesci": "Parts", "rozstrzelony": "Exploded view",
+           "wnetrze": "Inside, in section", "ustawienia": "Dimensions and settings", "montaz": "Assembly step by step",
+           "uzytkowanie": "Use", "druk": "Printing", "uwagi": "Before you use it", "nr": "No.", "nazwa": "Name", "szt": "Qty",
+           "ustawienie": "Setting", "wartosc": "Value",
+           "material": "Material", "skad": "Source", "gabaryt": "Size X × Y × Z [mm]", "uwaga": "Notes", "druk_": "3D print",
+           "zakup": "bought", "istniejaca": "existing part", "podpis_zlozenia": "Numbers match the parts list. Parts hidden inside are numbered in the exploded view and in the section.",
+           "podpis_rozstrzelonego": "Parts moved apart along the assembly axis. Distances are not to scale.",
+           "podpis_wnetrza": "Model cut by a plane through its centre. Cut surfaces are lighter.",
+           "podpis_wnetrza_proste": "Model opened by a clipping plane through its centre.",
+           "stopka": "The drawings come from the CAD model; they are not photos. This document was generated by the {0} add-on; "
+                     "check the dimensions before printing and assembly.",
+           "pdf": "Save PDF…", "html": "Save HTML…", "zamknij": "Close", "pdf_opis": "Saves the document as an A4 PDF file.",
+           "html_opis": "Saves the document as a single HTML page with the drawings inside. Any browser opens it, offline.",
+           "zamknij_opis": "Closes the window. The model in the document stays unchanged.", "zapisano": "Saved: {0}",
+           "rysuje": "Drawing the model views…", "brak": "There are no parts to show. Create the model first.",
+           "podglad_opis": "Document preview. Text can be selected and copied."},
+    "ru": {"widok": "Вид модели", "tak": "да", "nie": "нет", "okno": "Документация модели", "zlozenie": "Сборочный чертёж", "czesci": "Детали", "rozstrzelony": "Разнесённый вид",
+           "wnetrze": "Внутри, в разрезе", "ustawienia": "Размеры и настройки", "montaz": "Сборка по шагам",
+           "uzytkowanie": "Использование", "druk": "Печать", "uwagi": "Перед использованием", "nr": "№", "nazwa": "Название", "szt": "Шт.",
+           "ustawienie": "Параметр", "wartosc": "Значение",
+           "material": "Материал", "skad": "Откуда", "gabaryt": "Габарит X × Y × Z [мм]", "uwaga": "Примечания", "druk_": "3D-печать",
+           "zakup": "покупка", "istniejaca": "имеющаяся деталь", "podpis_zlozenia": "Номера соответствуют списку деталей. Скрытые внутри детали пронумерованы на разнесённом виде и в разрезе.",
+           "podpis_rozstrzelonego": "Детали раздвинуты вдоль оси сборки. Расстояния не в масштабе.",
+           "podpis_wnetrza": "Модель разрезана плоскостью через центр. Поверхности разреза светлее.",
+           "podpis_wnetrza_proste": "Модель открыта секущей плоскостью через центр.",
+           "stopka": "Рисунки взяты из CAD-модели, это не фотографии. Документ создан автоматически дополнением {0}; "
+                     "перед печатью и сборкой проверьте размеры.",
+           "pdf": "Сохранить PDF…", "html": "Сохранить HTML…", "zamknij": "Закрыть", "pdf_opis": "Сохраняет документ в файл PDF формата A4.",
+           "html_opis": "Сохраняет документ одной страницей HTML с рисунками внутри. Её откроет любой браузер, без интернета.",
+           "zamknij_opis": "Закрывает окно. Модель в документе не меняется.", "zapisano": "Сохранено: {0}",
+           "rysuje": "Рисую виды модели…", "brak": "Нет деталей для показа. Сначала создайте модель.",
+           "podglad_opis": "Предпросмотр документа. Текст можно выделять и копировать."},
+}
+
+
+def napis(klucz):
+    return TEKSTY[jezyk()][klucz]
+
+
+@dataclass
+class Czesc:
+    nazwa: str
+    bryla: object                    # Part.Shape albo Mesh.Mesh w położeniu montażowym
+    kolor: tuple = SZARY
+    material: str = ""
+    ilosc: int = 1
+    pochodzenie: str = "druk"        # „druk”, „zakup” albo „istniejaca”
+    uwagi: str = ""
+    przesuniecie: object = None      # wektor dla widoku rozstrzelonego; None wylicza go program
+    wymiary: tuple = None            # gabaryt jednej sztuki; None bierze go z bryły
+    rozsunieta: object = None        # gotowa bryła do widoku rozstrzelonego, gdy sztuki rozchodzą się każda w swoją stronę
+
+
+@dataclass
+class Dokument:
+    tytul: str
+    podtytul: str = ""
+    opis: str = ""
+    czesci: list = field(default_factory=list)
+    parametry: list = field(default_factory=list)      # [(nazwa, wartość)]
+    kroki: list = field(default_factory=list)          # zdania w kolejności składania
+    uzytkowanie: list = field(default_factory=list)
+    druk: list = field(default_factory=list)           # [(nazwa, wartość)]
+    uwagi: list = field(default_factory=list)          # ograniczenia i ostrzeżenia
+    rysunki: list = field(default_factory=list)        # [(tytuł, QImage albo ścieżka pliku)] własne rysunki dodatku
+    tabele: list = field(default_factory=list)         # [(tytuł, nagłówki, wiersze)] własne tabele dodatku, np. zakupy albo wzory
+    kierunek: tuple = KIERUNEK
+    ciecie: tuple = None                               # (punkt, normalna) przekroju; None tnie przez środek modelu
+
+
+# ------------------------------------------------------------------ części z dokumentu FreeCAD
+
+def _lisciaste(obiekt):
+    """Obiekty z bryłą albo siatką; grupy i kontenery rozwijamy do ich zawartości."""
+    dzieci = [d for d in getattr(obiekt, "Group", []) if d.TypeId != "App::Origin"]
+    if dzieci and obiekt.TypeId != "PartDesign::Body":
+        for dziecko in dzieci:
+            yield from _lisciaste(dziecko)
+    elif hasattr(obiekt, "Mesh") or (hasattr(obiekt, "Shape") and not obiekt.Shape.isNull()):
+        yield obiekt
+
+
+def _widoczny(obiekt):
+    widok = getattr(obiekt, "ViewObject", None)
+    return widok is None or widok.Visibility
+
+
+def _ksztalt(obiekt):
+    """Bryła albo siatka w układzie globalnym: części w kontenerach mają własne przesunięcia."""
+    polozenie = obiekt.getGlobalPlacement() if hasattr(obiekt, "getGlobalPlacement") else obiekt.Placement
+    if hasattr(obiekt, "Mesh"):
+        siatka = obiekt.Mesh.copy()
+        siatka.Placement = polozenie
+        return siatka
+    ksztalt = obiekt.Shape.copy()
+    ksztalt.Placement = polozenie
+    return ksztalt
+
+
+def _kolor(obiekt):
+    widok = getattr(obiekt, "ViewObject", None)
+    barwa = getattr(widok, "ShapeColor", None)
+    return tuple(barwa[:3]) if barwa else SZARY
+
+
+def _wymiary(bryla):
+    g = bryla.BoundBox
+    return round(g.XLength, 1), round(g.YLength, 1), round(g.ZLength, 1)
+
+
+def _podpis_czesci(c):
+    """Nazwa bez numeru sztuki („Wkręt 2”, „Wkret001”) i gabaryt: po tym poznajemy takie same części."""
+    return re.sub(r"\d{3}$|\s+\d+$", "", c.nazwa), *_wymiary(c.bryla)
+
+
+def czesci_z_obiektow(obiekty, tylko_widoczne=True, **cechy):
+    """Części z obiektów dokumentu. Takie same sztuki (ta sama nazwa bez numeru i ten sam gabaryt) łączy w jedną pozycję."""
+    import Part
+    pozycje = {}
+    for obiekt in (lisc for o in obiekty for lisc in _lisciaste(o)):
+        if tylko_widoczne and not _widoczny(obiekt):
+            continue
+        czesc = Czesc(obiekt.Label, _ksztalt(obiekt), _kolor(obiekt), **cechy)
+        pozycje.setdefault(_podpis_czesci(czesc), []).append(czesc)
+    wynik = []
+    for (nazwa, *_), sztuki in pozycje.items():
+        pierwsza = sztuki[0]
+        pierwsza.wymiary = _wymiary(pierwsza.bryla)
+        if len(sztuki) > 1 and not hasattr(pierwsza.bryla, "Facets"):
+            pierwsza.bryla = Part.makeCompound([s.bryla for s in sztuki])
+        pierwsza.nazwa, pierwsza.ilosc = (nazwa if len(sztuki) > 1 else pierwsza.nazwa), len(sztuki)
+        wynik.append(pierwsza)
+    return wynik
+
+
+PROSTE_WLASCIWOSCI = ("Length", "Distance", "Float", "FloatConstraint", "Integer", "IntegerConstraint", "Bool", "String",
+                      "Enumeration", "Angle", "Percent", "Quantity", "QuantityConstraint", "Area", "Volume", "Precision")
+
+
+def _wartosc(wartosc):
+    if isinstance(wartosc, bool):
+        return TEKSTY[jezyk()]["tak" if wartosc else "nie"]
+    if hasattr(wartosc, "Value") and hasattr(wartosc, "Unit"):
+        jednostka = {"Length": " mm", "Angle": "°", "Area": " mm²", "Volume": " mm³"}.get(wartosc.Unit.Type, "")
+        return _liczba(wartosc.Value, 3) + jednostka
+    return _liczba(wartosc, 3) if isinstance(wartosc, float) else str(wartosc)
+
+
+NAJDLUZSZY_NAPIS = 60      # dłuższy napis to dane programu (zapis JSON, ścieżka), a nie ustawienie do przeczytania
+
+
+def _dane_programu(wartosc):
+    return isinstance(wartosc, str) and (len(wartosc) > NAJDLUZSZY_NAPIS or wartosc.lstrip()[:1] in ("{", "["))
+
+
+def parametry_obiektu(obiekt, grupy=(), pomin=(), nazwy=None):
+    """[(opis, wartość)] z właściwości obiektu FreeCAD: dokładnie to, co ustawił użytkownik.
+
+    Opisem jest nazwa z tabeli `nazwy` (te same słowa co w panelu), a bez niej opis właściwości z edytora FreeCAD.
+    Bez podanych grup bierze wszystkie poza „Base”, czyli poza etykietą i widocznością, które ma każdy obiekt.
+    """
+    wynik = []
+    for nazwa in obiekt.PropertiesList:
+        typ = obiekt.getTypeIdOfProperty(nazwa).replace("App::Property", "")
+        grupa = obiekt.getGroupOfProperty(nazwa)
+        if nazwa in pomin or typ not in PROSTE_WLASCIWOSCI or (grupa not in grupy if grupy else grupa in ("Base", "")):
+            continue
+        if "Hidden" in obiekt.getEditorMode(nazwa) or _dane_programu(getattr(obiekt, nazwa)):
+            continue
+        opis = (nazwy or {}).get(nazwa) or obiekt.getDocumentationOfProperty(nazwa) or nazwa
+        wynik.append((opis, _wartosc(getattr(obiekt, nazwa))))
+    return wynik
+
+
+# ------------------------------------------------------------------ geometria widoków
+
+def _wektor(*xyz):
+    import FreeCAD
+    return FreeCAD.Vector(*xyz)
+
+
+def _gabaryt_bryl(bryly):
+    import FreeCAD
+    calosc = FreeCAD.BoundBox()
+    for bryla in bryly:
+        calosc.add(bryla.BoundBox)
+    return calosc
+
+
+def _gabaryt(czesci):
+    return _gabaryt_bryl([c.bryla for c in czesci])
+
+
+def _kotwica(czesc, bryla=None):
+    """Punkt, do którego prowadzi odnośnik. Przy kilku sztukach wskazujemy pierwszą, a nie pusty środek między nimi."""
+    bryla = czesc.bryla if bryla is None else bryla
+    sztuki = getattr(bryla, "Solids", None) or []
+    return (sztuki[0] if czesc.ilosc > 1 and sztuki else bryla).BoundBox.Center
+
+
+def _zakres(bryla, os):
+    g = bryla.BoundBox
+    return (g.XMin, g.YMin, g.ZMin)[os], (g.XMax, g.YMax, g.ZMax)[os]
+
+
+def _kolejnosc_skladania(czesci, os):
+    """Miejsce każdej części na osi składania. Część schowana w większej (płytka w obudowie) wychodzi przez jej górę,
+    więc stoi tuż pod górną krawędzią swojego pojemnika, a nie tam, gdzie ma środek."""
+    miejsca = []
+    for czesc in czesci:
+        od, do = _zakres(czesc.bryla, os)
+        pojemniki = [p for p in czesci if p is not czesc and p.bryla.BoundBox.DiagonalLength > czesc.bryla.BoundBox.DiagonalLength
+                     and p.bryla.BoundBox.isInside(czesc.bryla.BoundBox.Center)
+                     and _zakres(p.bryla, os)[0] <= od + 1e-6 and do <= _zakres(p.bryla, os)[1] + 1e-6]
+        miejsca.append(min(_zakres(p.bryla, os)[1] for p in pojemniki) - 1e-3 if pojemniki else (od + do) / 2)
+    return miejsca
+
+
+def rozsuniecia(czesci):
+    """Przesunięcia do widoku rozstrzelonego: części rozchodzą się wzdłuż osi, na której leżą jedna za drugą."""
+    if len(czesci) < 2:
+        return [_wektor(0, 0, 0) for _ in czesci]
+    calosc = _gabaryt(czesci)
+    srodki = [c.bryla.BoundBox.Center for c in czesci]
+    rozrzut = [max(s[i] for s in srodki) - min(s[i] for s in srodki) for i in range(3)]
+    os = max(range(3), key=lambda i: (rozrzut[i], i))          # przy remisie oś Z: większość modeli składa się w pionie
+    miejsca = _kolejnosc_skladania(czesci, os)
+    # Przy wielu poziomach przerwy maleją: inaczej rysunek rośnie wzdłuż osi, a same części robią się na nim drobne.
+    poziomy = len({round(m, 6) for m in miejsca})
+    przerwa = .28 * max(calosc.XLength, calosc.YLength, calosc.ZLength) * min(1.0, 4 / poziomy)
+    przesuw, koniec, poprzednia = {}, None, None
+    for i in sorted(range(len(czesci)), key=lambda i: miejsca[i]):
+        od, do = _zakres(czesci[i].bryla, os)
+        # Części w tym samym miejscu osi (np. cztery wkręty) zostają razem.
+        razem = poprzednia is not None and abs(miejsca[i] - miejsca[poprzednia]) < 1e-6
+        przesuw[i] = przesuw[poprzednia] if razem else 0.0 if koniec is None else max(0.0, koniec + przerwa - od)
+        koniec = max(koniec or -math.inf, do + przesuw[i])
+        poprzednia = i
+    # Największa część zostaje na miejscu, reszta odsuwa się od niej.
+    baza = max(range(len(czesci)), key=lambda i: czesci[i].bryla.BoundBox.DiagonalLength)
+    wynik = []
+    for i, czesc in enumerate(czesci):
+        if czesc.przesuniecie is not None:
+            wynik.append(_wektor(*czesc.przesuniecie))
+            continue
+        wektor = [0.0, 0.0, 0.0]
+        wektor[os] = przesuw[i] - przesuw[baza]
+        wynik.append(_wektor(*wektor))
+    return wynik
+
+
+def plaszczyzna_ciecia(czesci, kierunek=KIERUNEK):
+    """(punkt, normalna): pionowa płaszczyzna przez środek, wzdłuż dłuższego boku. Normalna wskazuje połowę, którą zdejmujemy."""
+    g = _gabaryt(czesci)
+    wzdluz_x = g.XLength >= g.YLength
+    normalna = _wektor(0, -1 if kierunek[1] > 0 else 1, 0) if wzdluz_x else _wektor(-1 if kierunek[0] > 0 else 1, 0, 0)
+    return g.Center, normalna
+
+
+def _polprzestrzen(punkt, normalna, promien):
+    """Prostopadłościan zakrywający połowę modelu po stronie normalnej."""
+    import FreeCAD
+    import Part
+    klocek = Part.makeBox(4 * promien, 4 * promien, 2 * promien, _wektor(-2 * promien, -2 * promien, 0))
+    klocek.Placement = FreeCAD.Placement(punkt, FreeCAD.Rotation(_wektor(0, 0, 1), normalna))
+    return klocek
+
+
+def _na_plaszczyznie(sciana, punkt, normalna):
+    try:
+        os_sciany = sciana.normalAt(*sciana.Surface.parameter(sciana.CenterOfMass))
+    except Exception:
+        return False
+    return abs(abs(os_sciany.dot(normalna)) - 1) < 1e-4 and abs((sciana.CenterOfMass - punkt).dot(normalna)) < 1e-3
+
+
+def przetnij(czesci, punkt, normalna):
+    """[(bryła po cięciu, numery ścian leżących na płaszczyźnie cięcia)] albo None, gdy bryły są za ciężkie na cięcie."""
+    if any(hasattr(c.bryla, "Facets") for c in czesci) or sum(len(c.bryla.Faces) for c in czesci) > NAJWIECEJ_SCIAN_DO_CIECIA:
+        return None
+    klocek = _polprzestrzen(punkt, normalna, _gabaryt(czesci).DiagonalLength + 1)
+    wynik = []
+    try:
+        for czesc in czesci:
+            reszta = czesc.bryla.cut(klocek)
+            # Na gwintach i innych powierzchniach śrubowych cięcie potrafi „udać się” z bryłą większą od wyjściowej.
+            if not reszta.isNull() and (not reszta.isValid() or reszta.Volume > czesc.bryla.Volume * 1.0001):
+                return None
+            sciany = [] if reszta.isNull() else [i for i, s in enumerate(reszta.Faces) if _na_plaszczyznie(s, punkt, normalna)]
+            wynik.append((reszta, sciany))
+    except Exception:
+        return None      # nieudana operacja bryłowa nie może zabrać całej dokumentacji; zostaje płaszczyzna tnąca
+    return wynik
+
+
+def zaslepki(czesci, punkt, normalna):
+    """[(numer części, ściana przekroju, barwa)] do widoku z płaszczyzną tnącą. Część, której przekrój się nie domyka, zostaje bez zaślepki."""
+    import Part
+    wynik = []
+    for numer, czesc in enumerate(czesci):
+        if hasattr(czesc.bryla, "Facets"):
+            continue
+        try:
+            sciana = Part.makeFace(czesc.bryla.slice(normalna, normalna.dot(punkt)), "Part::FaceMakerBullseye")
+        except Exception:
+            continue
+        # Odrobinę za płaszczyzną, po stronie, która zostaje: inaczej płaszczyzna tnąca zdjęłaby też zaślepkę.
+        sciana.translate(normalna * -.02)
+        wynik.append((numer, sciana, _rozjasnij(czesc.kolor)))
+    return wynik
+
+
+# ------------------------------------------------------------------ rysowanie w widoku 3D
+
+def _kamera(widok, kierunek, gabaryt, proporcje):
+    """Ustawia kamerę prostokątną na cały gabaryt i zwraca funkcję punkt 3D -> (x, y) w ułamkach obrazu.
+
+    Kamerę liczymy sami, zamiast pytać widok: obraz ma inne proporcje niż okno, a odnośniki muszą trafić w części.
+    """
+    import FreeCAD
+    tyl = _wektor(*kierunek).negative().normalize()
+    pion = _wektor(0, 0, 1) if abs(tyl.z) < .95 else _wektor(0, 1, 0)
+    prawo = pion.cross(tyl).normalize()
+    gora = tyl.cross(prawo)
+    srodek = gabaryt.Center
+    rogi = [_wektor(x, y, z) - srodek for x in (gabaryt.XMin, gabaryt.XMax) for y in (gabaryt.YMin, gabaryt.YMax) for z in (gabaryt.ZMin, gabaryt.ZMax)]
+    szer = 2 * max(abs(r.dot(prawo)) for r in rogi)
+    wys = 2 * max(abs(r.dot(gora)) for r in rogi)
+    # Po bokach zostaje miejsce na kółka z numerami.
+    wysokosc = max(wys / .84, szer / (proporcje * .74), 1e-3)
+    odleglosc = 4 * gabaryt.DiagonalLength + 10
+    obrot = FreeCAD.Rotation(FreeCAD.Matrix(prawo.x, gora.x, tyl.x, 0, prawo.y, gora.y, tyl.y, 0, prawo.z, gora.z, tyl.z, 0, 0, 0, 0, 1))
+    miejsce = srodek + tyl * odleglosc
+    widok.setCamera("#Inventor V2.1 ascii\nOrthographicCamera {\n viewportMapping ADJUST_CAMERA\n"
+                    f" position {miejsce.x} {miejsce.y} {miejsce.z}\n orientation {obrot.Axis.x} {obrot.Axis.y} {obrot.Axis.z} {obrot.Angle}\n"
+                    f" nearDistance {odleglosc * .05}\n farDistance {odleglosc * 2}\n aspectRatio 1\n focalDistance {odleglosc}\n height {wysokosc}\n}}\n")
+    return lambda p: (.5 + (p - srodek).dot(prawo) / (wysokosc * proporcje), .5 - (p - srodek).dot(gora) / wysokosc)
+
+
+def _schowaj_kostke(widok):
+    """Kostka nawigacyjna trafiłaby na każdy rysunek. Chowamy ją tylko w tymczasowym widoku, bez zmiany ustawień FreeCAD."""
+    try:
+        widok.getViewer().setEnabledNaviCube(False)
+    except AttributeError:
+        pass      # starszy FreeCAD: kostka zostanie w rogu rysunku, co nie psuje treści
+
+
+def _obiekt_widoku(dokument, czesc, numer):
+    siatka = hasattr(czesc.bryla, "Facets")
+    obiekt = dokument.addObject("Mesh::Feature" if siatka else "Part::Feature", f"Czesc{numer}")
+    setattr(obiekt, "Mesh" if siatka else "Shape", czesc.bryla)
+    widok = obiekt.ViewObject
+    widok.ShapeColor = tuple(czesc.kolor[:3])
+    # Siatka z krawędziami każdego trójkąta byłaby czarną plamą; bryła dostaje krawędzie, bo to one pokazują jej kształt.
+    for cecha, wartosc in (("LineColor", (.12, .13, .15)), ("LineWidth", 1.5), ("PointSize", 1.0), ("DisplayMode", "Shaded" if siatka else "Flat Lines")):
+        try:
+            setattr(widok, cecha, wartosc)
+        except (AttributeError, ValueError):
+            pass      # siatki nie mają wszystkich cech brył
+    return obiekt
+
+
+def _rozjasnij(kolor, ile=.55):
+    return tuple(k + (1 - k) * ile for k in kolor[:3])
+
+
+def _odswiez():
+    QtWidgets.QApplication.processEvents(QtCore.QEventLoop.ExcludeUserInputEvents)
+
+
+def _zdjecie(widok, kierunek, gabaryt, rozmiar, tlo="#ffffff"):
+    rzut = _kamera(widok, kierunek, gabaryt, rozmiar[0] / rozmiar[1])
+    _odswiez()
+    uchwyt, plik = tempfile.mkstemp(suffix=".png", prefix="sq2krr_")
+    os.close(uchwyt)      # otwarty uchwyt blokowałby zapis w Windows
+    try:
+        widok.saveImage(plik, rozmiar[0], rozmiar[1], tlo)
+        return QtGui.QImage(plik).convertToFormat(QtGui.QImage.Format_ARGB32), rzut
+    finally:
+        os.remove(plik)
+
+
+# Odnośnik ma wskazywać część tam, gdzie ją naprawdę widać. Zamiast liczyć zasłanianie na bryłach (dziesiątki sekund
+# przy kadłubie samolotu), robimy małe zdjęcie kontrolne, na którym każda część świeci własną barwą, i czytamy je.
+
+def barwy_rozpoznawcze(ile):
+    """Barwy części na zdjęciu kontrolnym, rozłożone równo na kuli wokół szarości tła.
+
+    Piksel z krawędzi, zmieszany z dwóch barw albo z barwy i tła, wypada wewnątrz kuli,
+    więc nie uda żadnej trzeciej części, także przy włączonym wygładzaniu krawędzi.
+    """
+    zloty_kat = math.pi * (3 - math.sqrt(5))
+    barwy = []
+    for n in range(ile):
+        z = 1 - 2 * (n + .5) / ile
+        r = math.sqrt(1 - z * z)
+        barwy.append(tuple(round(TLO_KONTROLNE + PROMIEN_BARW * w) for w in (r * math.cos(zloty_kat * n), r * math.sin(zloty_kat * n), z)))
+    return barwy
+
+
+def _numery_barw(barwy):
+    """Barwa piksela → numer części. Zaokrąglenie przy rysowaniu może przestawić składową o jeden."""
+    return {((r + dr) << 16) | ((g + dg) << 8) | (b + db): numer for numer, (r, g, b) in enumerate(barwy)
+            for dr in (-1, 0, 1) for dg in (-1, 0, 1) for db in (-1, 0, 1)}
+
+
+def _glebie(etykiety, szer):
+    """Odległość każdego piksela od granicy pola swojej części, liczona po wierszach i kolumnach w dwóch przejściach."""
+    ile = len(etykiety)
+    glebia = [0] * ile
+    for i, e in enumerate(etykiety):
+        if e < 0:
+            continue
+        lewy = glebia[i - 1] if i % szer and etykiety[i - 1] == e else 0
+        gorny = glebia[i - szer] if i >= szer and etykiety[i - szer] == e else 0
+        glebia[i] = min(lewy, gorny) + 1
+    for i in range(ile - 1, -1, -1):
+        e = etykiety[i]
+        if e < 0:
+            continue
+        prawy = glebia[i + 1] if (i + 1) % szer and etykiety[i + 1] == e else 0
+        dolny = glebia[i + szer] if i + szer < ile and etykiety[i + szer] == e else 0
+        glebia[i] = min(glebia[i], prawy + 1, dolny + 1)
+    return glebia
+
+
+def miejsca_czesci(etykiety, szer, ile):
+    """[(x, y) w pikselach albo None]: dla każdej części punkt w głębi jej widocznego pola, możliwie blisko jego środka.
+
+    Punkt na samym brzegu pola trafiałby w krawędź albo w sąsiada; środek ciężkości potrafi z kolei wypaść w dziurze.
+    """
+    glebia = _glebie(etykiety, szer)
+    pola, sumy_x, sumy_y, najglebiej = [0] * ile, [0] * ile, [0] * ile, [0] * ile
+    for i, e in enumerate(etykiety):
+        if e < 0:
+            continue
+        pola[e] += 1
+        sumy_x[e] += i % szer
+        sumy_y[e] += i // szer
+        if glebia[i] > najglebiej[e]:
+            najglebiej[e] = glebia[i]
+    wybrane = [None] * ile
+    for i, e in enumerate(etykiety):
+        if e < 0 or pola[e] < NAJMNIEJSZE_POLE or glebia[i] * 5 < najglebiej[e] * 4:
+            continue
+        x, y = i % szer, i // szer
+        daleko = (x - sumy_x[e] / pola[e]) ** 2 + (y - sumy_y[e] / pola[e]) ** 2
+        if wybrane[e] is None or daleko < wybrane[e][0]:
+            wybrane[e] = (daleko, x, y)
+    return [None if w is None else (w[1], w[2]) for w in wybrane]
+
+
+def _swiec(obiekt, barwa):
+    """Obiekt świeci jedną barwą, bez cieni i krawędzi. Zwraca wygląd do przywrócenia."""
+    import FreeCAD
+    widok = obiekt.ViewObject
+    dawny = (widok.ShapeAppearance, widok.DisplayMode)
+    czern = (0.0, 0.0, 0.0)
+    widok.ShapeAppearance = (FreeCAD.Material(DiffuseColor=czern, AmbientColor=czern, SpecularColor=czern, Shininess=0.0, Transparency=0.0,
+                                              EmissiveColor=tuple(k / 255 for k in barwa)),)
+    widok.DisplayMode = "Shaded"
+    return dawny
+
+
+def _odnosniki(widok, grupy, kierunek, gabaryt, rozmiar):
+    """Miejsca odnośników w pikselach obrazu, None dla części, której w tym widoku nie widać.
+
+    grupy: obiekty widoku każdej części (część i jej zaślepka przekroju). Zwraca None, gdy zdjęcia kontrolnego nie da się zrobić.
+    """
+    barwy = barwy_rozpoznawcze(len(grupy))
+    dawne = []
+    try:
+        for grupa, barwa in zip(grupy, barwy):
+            for obiekt in grupa:
+                dawne.append((obiekt, _swiec(obiekt, barwa)))
+        maly = (rozmiar[0] // ZMNIEJSZENIE_KONTROLNE, rozmiar[1] // ZMNIEJSZENIE_KONTROLNE)
+        obraz, _ = _zdjecie(widok, kierunek, gabaryt, maly, "#{0:02x}{0:02x}{0:02x}".format(TLO_KONTROLNE))
+    except (AttributeError, TypeError, ValueError):
+        return None      # FreeCAD bez ShapeAppearance: odnośniki staną w środkach części
+    finally:
+        for obiekt, (wyglad, tryb) in dawne:
+            obiekt.ViewObject.ShapeAppearance = wyglad
+            obiekt.ViewObject.DisplayMode = tryb
+    numery = _numery_barw(barwy)
+    szer, wys = obraz.width(), obraz.height()
+    etykiety = [numery.get(obraz.pixel(x, y) & 0xFFFFFF, -1) for y in range(wys) for x in range(szer)]
+    return [None if m is None else ((m[0] + .5) * rozmiar[0] / szer, (m[1] + .5) * rozmiar[1] / wys) for m in miejsca_czesci(etykiety, szer, len(grupy))]
+
+
+def przytnij(obraz, margines=.04):
+    """Ucina puste pasy nad i pod rysunkiem. Szerokość zostaje, więc wszystkie rysunki dokumentu mają tę samą skalę kolumn."""
+    krok = 8
+    maly = obraz.scaled(max(1, obraz.width() // krok), max(1, obraz.height() // krok), Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
+    zajete = [y for y in range(maly.height()) if any(maly.pixel(x, y) & 0xFFFFFF != 0xFFFFFF for x in range(maly.width()))]
+    if not zajete:
+        return obraz
+    zapas = round(obraz.height() * margines)
+    gora, dol = max(0, zajete[0] * krok - zapas), min(obraz.height(), (zajete[-1] + 1) * krok + zapas)
+    return obraz.copy(0, gora, obraz.width(), dol - gora)
+
+
+def _z_numerami(widok, grupy, czesci, bryly, kierunek, rozmiar, wszystkie=False, gabaryt=None):
+    """Zdjęcie sceny z odnośnikami. Przy wszystkie=True numer dostaje każda część, także schowana: odnośnik staje wtedy w jej środku."""
+    gabaryt = gabaryt or _gabaryt_bryl(bryly)
+    obraz, rzut = _zdjecie(widok, kierunek, gabaryt, rozmiar)
+    if len(czesci) < 2:
+        return przytnij(obraz)      # numery mają sens dopiero przy kilku częściach; pojedynczą bryłę zostawiamy czystą
+    punkty = _odnosniki(widok, grupy, kierunek, gabaryt, rozmiar)
+    if punkty is None or wszystkie:
+        srodki = [None if b.isNull() else _piksel(rzut(_kotwica(c, b)), rozmiar) for c, b in zip(czesci, bryly)]
+        punkty = srodki if punkty is None else [p or s for p, s in zip(punkty, srodki)]
+    return przytnij(_numery(obraz, punkty))
+
+
+def _rozsun_w_pionie(ys, odstep, gora, dol):
+    """Kółka w jednej kolumnie: każde możliwie blisko swojej części, ale bez nachodzenia na sąsiednie."""
+    if len(ys) * odstep > dol - gora:
+        return [gora + (n + .5) * (dol - gora) / len(ys) for n in range(len(ys))]
+    ys = [min(max(y, gora), dol) for y in ys]
+    for n in range(1, len(ys)):
+        ys[n] = max(ys[n], ys[n - 1] + odstep)
+    if ys and ys[-1] > dol:
+        ys[-1] = dol
+        for n in range(len(ys) - 2, -1, -1):
+            ys[n] = min(ys[n], ys[n + 1] - odstep)
+    return ys
+
+
+def _rozloz_odnosniki(punkty, rozmiar, promien):
+    """{numer: (x, y)} kółek: w dwóch kolumnach przy brzegach, od góry, żeby linie się nie krzyżowały."""
+    szer, wys = rozmiar
+    widoczne = [i for i, p in enumerate(punkty) if p is not None]
+    miejsca = {}
+    for strona, x in ((True, 1.9 * promien), (False, szer - 1.9 * promien)):
+        kolumna = sorted((i for i in widoczne if (punkty[i][0] < szer / 2) == strona), key=lambda i: punkty[i][1])
+        ys = _rozsun_w_pionie([punkty[i][1] for i in kolumna], 2.5 * promien, 1.5 * promien, wys - 1.5 * promien)
+        miejsca.update({i: (x, y) for i, y in zip(kolumna, ys)})
+    return miejsca
+
+
+def _numery(obraz, punkty):
+    """Dorysowuje odnośniki: kropka na części, linia i kółko z numerem pozycji z wykazu. Części bez punktu pomija."""
+    szer, wys = obraz.width(), obraz.height()
+    promien = wys / 36
+    miejsca = _rozloz_odnosniki(punkty, (szer, wys), promien)
+    malarz = QtGui.QPainter(obraz)
+    malarz.setRenderHint(QtGui.QPainter.Antialiasing)
+    pismo = malarz.font()
+    pismo.setPixelSize(round(promien * 1.15))
+    pismo.setBold(True)
+    malarz.setFont(pismo)
+    ciemny = QtGui.QColor("#16191E")
+    for i, (mx, my) in miejsca.items():
+        x, y = punkty[i]
+        malarz.setPen(QtGui.QPen(ciemny, max(1.5, promien / 9)))
+        malarz.drawLine(QtCore.QPointF(x, y), QtCore.QPointF(mx, my))
+        malarz.setBrush(ciemny)
+        malarz.drawEllipse(QtCore.QPointF(x, y), promien / 5, promien / 5)
+        malarz.setBrush(QtGui.QColor("#FFFFFF"))
+        malarz.drawEllipse(QtCore.QPointF(mx, my), promien, promien)
+        malarz.drawText(QtCore.QRectF(mx - promien, my - promien, 2 * promien, 2 * promien), Qt.AlignCenter, str(i + 1))
+    malarz.end()
+    return obraz
+
+
+def _kierunek_ciecia(normalna, kierunek):
+    """Na przekrój patrzymy od strony zdjętej połowy, lekko z boku i z góry."""
+    bok = _wektor(0, 0, 1).cross(normalna)
+    return tuple(normalna.negative() * 1.0 + bok * (.45 if _wektor(*kierunek).dot(bok) >= 0 else -.45) + _wektor(0, 0, -.5))
+
+
+def obrazy(dokument, rozmiar=ROZMIAR):
+    """{„zlozenie”, „rozstrzelony”, „wnetrze”: QImage} z widoku 3D FreeCAD oraz znacznik, czy wnętrze jest cięciem bryłowym.
+
+    Rysujemy w osobnym, tymczasowym dokumencie, więc model użytkownika i jego historia cofania zostają nietknięte.
+    """
+    import FreeCAD
+    import FreeCADGui
+    czesci = dokument.czesci
+    poprzedni = FreeCAD.ActiveDocument
+    tymczasowy = FreeCAD.newDocument("SQ2KRR_Dokumentacja")
+    wynik = {}
+    try:
+        obiekty = [_obiekt_widoku(tymczasowy, c, i) for i, c in enumerate(czesci)]
+        tymczasowy.recompute()
+        widok = FreeCADGui.getDocument(tymczasowy.Name).activeView()
+        _schowaj_kostke(widok)
+        _odswiez()
+        grupy, bryly = [[o] for o in obiekty], [c.bryla for c in czesci]
+        wynik["zlozenie"] = _z_numerami(widok, grupy, czesci, bryly, dokument.kierunek, rozmiar)
+        if len(czesci) > 1:
+            rozsuniete = [c.rozsunieta if c.rozsunieta is not None else _przesunieta(c.bryla, w) for c, w in zip(czesci, rozsuniecia(czesci))]
+            _ustaw_ksztalty(obiekty, rozsuniete)
+            wynik["rozstrzelony"] = _z_numerami(widok, grupy, czesci, rozsuniete, dokument.kierunek, rozmiar, wszystkie=True)
+            _ustaw_ksztalty(obiekty, bryly)
+        wynik["wnetrze"], wynik["ciecie_brylowe"] = _wnetrze(widok, dokument, obiekty, rozmiar)
+    finally:
+        FreeCAD.closeDocument(tymczasowy.Name)
+        if poprzedni is not None and poprzedni.Name in FreeCAD.listDocuments():
+            FreeCAD.setActiveDocument(poprzedni.Name)
+    return wynik
+
+
+def _przesunieta(bryla, wektor):
+    kopia = bryla.copy()
+    if hasattr(kopia, "Facets"):
+        kopia.translate(*wektor)      # siatka przyjmuje trzy liczby, bryła wektor
+    else:
+        kopia.translate(wektor)
+    return kopia
+
+
+def _ustaw_ksztalty(obiekty, bryly):
+    for obiekt, bryla in zip(obiekty, bryly):
+        setattr(obiekt, "Mesh" if hasattr(bryla, "Facets") else "Shape", bryla)
+
+
+def _piksel(ulamki, rozmiar):
+    return ulamki[0] * rozmiar[0], ulamki[1] * rozmiar[1]
+
+
+def _wnetrze(widok, dokument, obiekty, rozmiar):
+    import FreeCAD
+    czesci = dokument.czesci
+    punkt, normalna = dokument.ciecie or plaszczyzna_ciecia(czesci, dokument.kierunek)
+    kierunek = _kierunek_ciecia(normalna, dokument.kierunek)
+    grupy, gabaryt = [[o] for o in obiekty], _gabaryt(czesci)
+    przeciete = przetnij(czesci, punkt, normalna)
+    if przeciete is None:
+        # Płaszczyzna tnąca widoku działa od razu na każdym modelu, także na siatkach, gwintach i gęstych moletach.
+        for numer, sciana, barwa in zaslepki(czesci, punkt, normalna):
+            zaslepka = obiekty[0].Document.addObject("Part::Feature", f"Przekroj{numer}")
+            zaslepka.Shape = sciana
+            zaslepka.ViewObject.ShapeColor = barwa
+            grupy[numer].append(zaslepka)
+        widok.toggleClippingPlane(1, False, True, FreeCAD.Placement(punkt, FreeCAD.Rotation(_wektor(0, 0, 1), normalna)))
+        try:
+            return _z_numerami(widok, grupy, czesci, [c.bryla for c in czesci], kierunek, rozmiar, gabaryt=gabaryt), False
+        finally:
+            widok.toggleClippingPlane(0)
+    for obiekt, czesc, (bryla, sciany) in zip(obiekty, czesci, przeciete):
+        obiekt.Shape = bryla
+        if bryla.isNull() or not sciany:
+            continue
+        # Barwy bez kanału alfa: jego znaczenie (krycie albo przezroczystość) zależy od wersji FreeCAD.
+        barwy_scian = [tuple(czesc.kolor[:3])] * len(bryla.Faces)
+        for numer in sciany:
+            barwy_scian[numer] = _rozjasnij(czesc.kolor)
+        obiekt.ViewObject.DiffuseColor = barwy_scian
+    return _z_numerami(widok, grupy, czesci, [b for b, _ in przeciete], kierunek, rozmiar, gabaryt=gabaryt), True
+
+
+# ------------------------------------------------------------------ treść dokumentu
+
+def _tabela(naglowki, wiersze):
+    glowa = "".join(f"<th>{html.escape(str(n))}</th>" for n in naglowki)
+    tresc = "".join("<tr>" + "".join(f"<td>{html.escape(str(k))}</td>" for k in wiersz) + "</tr>" for wiersz in wiersze)
+    return f'<table cellspacing="0" cellpadding="5" width="100%"><tr>{glowa}</tr>{tresc}</table>'
+
+
+def _liczba(wartosc, miejsca=1):
+    tekst = f"{wartosc:.{miejsca}f}".rstrip("0").rstrip(".") if "." in f"{wartosc:.{miejsca}f}" else f"{wartosc:.{miejsca}f}"
+    return tekst if jezyk() == "en" else tekst.replace(".", ",")
+
+
+def wiersze_wykazu(czesci):
+    skad = {"druk": napis("druk_"), "zakup": napis("zakup"), "istniejaca": napis("istniejaca")}
+    for numer, c in enumerate(czesci, 1):
+        gabaryt = " × ".join(_liczba(x) for x in c.wymiary or _wymiary(c.bryla))
+        yield numer, c.nazwa, c.ilosc, c.material or "—", skad.get(c.pochodzenie, c.pochodzenie), gabaryt, c.uwagi or "—"
+
+
+def _lista(zdania, znacznik):
+    return f"<{znacznik}>" + "".join(f"<li>{html.escape(z)}</li>" for z in zdania) + f"</{znacznik}>"
+
+
+def rozdzialy(dokument, rysunki, szerokosc=680):
+    """[(tytuł, treść HTML)] w stałej kolejności. `rysunki`: {klucz: adres obrazka} dla tych, które istnieją."""
+    def obrazek(klucz, podpis=""):
+        # Qt bierze szerokość z atrybutu, a przeglądarka ze stylu „img”, więc ten sam HTML służy obu.
+        return f'<p><img src="{rysunki[klucz]}" width="{szerokosc}"></p>' + (f'<p class="podpis">{html.escape(podpis)}</p>' if podpis else "")
+    d, wynik = dokument, []
+    if "zlozenie" in rysunki:
+        kilka = len(d.czesci) > 1
+        wynik.append((napis("zlozenie" if kilka else "widok"), obrazek("zlozenie", napis("podpis_zlozenia") if kilka else "")))
+    if d.czesci:
+        naglowki = [napis(k) for k in ("nr", "nazwa", "szt", "material", "skad", "gabaryt", "uwaga")]
+        wynik.append((napis("czesci"), _tabela(naglowki, wiersze_wykazu(d.czesci))))
+    if "rozstrzelony" in rysunki:
+        wynik.append((napis("rozstrzelony"), obrazek("rozstrzelony", napis("podpis_rozstrzelonego"))))
+    if "wnetrze" in rysunki:
+        wynik.append((napis("wnetrze"), obrazek("wnetrze", napis("podpis_wnetrza" if rysunki.get("ciecie_brylowe") else "podpis_wnetrza_proste"))))
+    for numer, (tytul, _) in enumerate(d.rysunki):
+        wynik.append((tytul, obrazek(f"wlasny{numer}")))
+    if d.parametry:
+        wynik.append((napis("ustawienia"), _tabela((napis("ustawienie"), napis("wartosc")), d.parametry)))
+    if d.kroki:
+        wynik.append((napis("montaz"), _lista(d.kroki, "ol")))
+    if d.uzytkowanie:
+        wynik.append((napis("uzytkowanie"), _lista(d.uzytkowanie, "ul")))
+    if d.druk:
+        wynik.append((napis("druk"), _tabela((napis("nazwa"), ""), d.druk)))
+    wynik += [(tytul, _tabela(naglowki, wiersze)) for tytul, naglowki, wiersze in d.tabele if wiersze]
+    if d.uwagi:
+        wynik.append((napis("uwagi"), _lista(d.uwagi, "ul")))
+    return wynik
+
+
+STYL = """
+body { font-family: 'IBM Plex Sans', 'Segoe UI', 'DejaVu Sans', sans-serif; color: #16191E; }
+h1 { font-size: 20pt; margin-bottom: 0; }
+h2 { font-size: 13pt; margin-top: 18px; border-bottom: 1px solid #77808C; }
+p.pod, p.podpis, p.stopka { color: #4B535E; }
+p.podpis { font-size: 9pt; margin-top: 0; }
+p.stopka { font-size: 8pt; margin-top: 24px; }
+img { width: 100%; height: auto; }
+th { text-align: left; background-color: #E4E7EB; }
+td, th { border-bottom: 1px solid #D3D8DE; }
+"""
+
+
+def tresc_html(dokument, rysunki, szerokosc=680):
+    d = dokument
+    czesci = [f"<h1>{html.escape(d.tytul)}</h1>", f'<p class="pod">{html.escape(" · ".join(filter(None, (d.podtytul, date.today().isoformat()))))}</p>']
+    if d.opis:
+        czesci.append(f"<p>{html.escape(d.opis)}</p>")
+    czesci += [f"<h2>{numer}. {html.escape(tytul)}</h2>{tresc}" for numer, (tytul, tresc) in enumerate(rozdzialy(d, rysunki, szerokosc), 1)]
+    czesci.append(f'<p class="stopka">{html.escape(napis("stopka").format(DODATEK))}</p>')
+    return (f'<!DOCTYPE html><html lang="{jezyk()}"><head><meta charset="utf-8"><title>{html.escape(d.tytul)}</title>'
+            f"<style>{STYL}</style></head><body>{''.join(czesci)}</body></html>")
+
+
+def _komplet_obrazow(dokument, widoki):
+    """{klucz: QImage}: widoki z modelu i własne rysunki dodatku."""
+    komplet = {k: v for k, v in widoki.items() if isinstance(v, QtGui.QImage)}
+    for numer, (_, obraz) in enumerate(dokument.rysunki):
+        komplet[f"wlasny{numer}"] = obraz if isinstance(obraz, QtGui.QImage) else QtGui.QImage(str(obraz))
+    return komplet
+
+
+def _adresy(komplet, widoki, adres):
+    return {**{k: adres(k, v) for k, v in komplet.items()}, "ciecie_brylowe": widoki.get("ciecie_brylowe", False)}
+
+
+def _png(obraz):
+    bufor = QtCore.QBuffer()
+    bufor.open(QtCore.QIODevice.WriteOnly)
+    obraz.save(bufor, "PNG")
+    return bytes(bufor.data())
+
+
+def zapisz_html(dokument, plik, widoki):
+    """Jedna strona z rysunkami w środku: da się ją wysłać i otworzyć bez folderu z obrazkami."""
+    komplet = _komplet_obrazow(dokument, widoki)
+    adresy = _adresy(komplet, widoki, lambda _, obraz: "data:image/png;base64," + base64.b64encode(_png(obraz)).decode("ascii"))
+    with open(plik, "w", encoding="utf-8") as wyjscie:
+        wyjscie.write(tresc_html(dokument, adresy))
+
+
+def dokument_qt(dokument, widoki, szerokosc=680):
+    """QTextDocument do podglądu i do PDF; obrazki dostaje jako zasoby, bo nie czyta adresów „data:”.
+
+    Zasób zostaje w pełnej rozdzielczości, a na stronie ma podaną szerokość: wydruk jest wtedy ostry.
+    """
+    komplet = _komplet_obrazow(dokument, widoki)
+    tekst = QtGui.QTextDocument()
+    for klucz, obraz in komplet.items():
+        tekst.addResource(QtGui.QTextDocument.ImageResource, QtCore.QUrl(f"obraz://{klucz}"), obraz)
+    # Styl „img” jest dla przeglądarek; Qt go nie zna i zgłaszałby ostrzeżenia.
+    tekst.setDefaultStyleSheet(STYL.replace("img { width: 100%; height: auto; }", ""))
+    tekst.setHtml(re.sub(r"<style>.*?</style>", "", tresc_html(dokument, _adresy(komplet, widoki, lambda klucz, _: f"obraz://{klucz}"), szerokosc), flags=re.S))
+    return tekst
+
+
+def _ma_rysunek(blok):
+    return "\ufffc" in blok.text()
+
+
+def _strona(y, wysokosc):
+    return int(y // wysokosc)
+
+
+def _uloz_od_nowa(tekst):
+    """Pełny układ dokumentu. Po zmianie formatu bloku Qt układa go tylko od tego miejsca i przy rysowaniu urywa dokument
+    po tabeli dłuższej niż strona: nagłówki, akapity i listy za nią znikają z PDF. Zmiana rozmiaru strony wymusza całość."""
+    rozmiar = tekst.pageSize()
+    tekst.setPageSize(QtCore.QSizeF(rozmiar.width(), rozmiar.height() + 1))
+    tekst.setPageSize(rozmiar)
+
+
+def _trzymaj_naglowki(tekst):
+    """Nagłówek nie zostaje sam na dole strony, a rysunek nie gubi podpisu: co się nie mieści razem, przechodzi na nową stronę."""
+    uklad, wysokosc = tekst.documentLayout(), tekst.pageSize().height()
+    for _ in range(40):      # każde przeniesienie przesuwa resztę dokumentu, więc sprawdzamy od początku
+        blok = tekst.begin()
+        while blok.isValid():
+            grupa = [blok, blok.next()] if blok.blockFormat().headingLevel() == 2 and blok.next().isValid() else []
+            tabela = QtGui.QTextCursor(grupa[1]).currentTable() if grupa else None
+            if tabela is not None and tabela.rows() > 1:
+                grupa.append(tabela.cellAt(1, 0).firstCursorPosition().block())      # wiersz nagłówków nie zostaje sam, bez danych
+            if grupa and _ma_rysunek(grupa[1]):
+                podpis = grupa[1].next()
+                if podpis.isValid() and not podpis.blockFormat().headingLevel() and QtGui.QTextCursor(podpis).currentTable() is None:
+                    grupa.append(podpis)
+            if grupa and blok.blockFormat().pageBreakPolicy() == QtGui.QTextFormat.PageBreak_Auto:
+                gora, dol = uklad.blockBoundingRect(grupa[0]).top(), uklad.blockBoundingRect(grupa[-1]).bottom() - 1
+                if _strona(gora, wysokosc) != _strona(dol, wysokosc) and dol - gora < wysokosc:
+                    uklad_bloku = blok.blockFormat()
+                    uklad_bloku.setPageBreakPolicy(QtGui.QTextFormat.PageBreak_AlwaysBefore)
+                    QtGui.QTextCursor(blok).setBlockFormat(uklad_bloku)
+                    _uloz_od_nowa(tekst)
+                    break
+            blok = blok.next()
+        else:
+            return
+
+
+def _uloz_strony(dokument, widoki, urzadzenie, stopka=0):
+    """Dokument Qt podzielony na strony urządzenia (plik PDF albo obraz w teście), z nagłówkami przypiętymi do treści."""
+    # Qt liczy piksele dokumentu w rozdzielczości ekranu, a rysuje w rozdzielczości urządzenia; szerokość rysunków podajemy w tych pierwszych.
+    skala = urzadzenie.logicalDpiX() / QtWidgets.QApplication.primaryScreen().logicalDotsPerInchX()
+    tekst = dokument_qt(dokument, widoki, int(urzadzenie.width() / skala) - 2)
+    tekst.setDocumentMargin(0)
+    tekst.documentLayout().setPaintDevice(urzadzenie)
+    tekst.setPageSize(QtCore.QSizeF(urzadzenie.width(), urzadzenie.height() - stopka))
+    _trzymaj_naglowki(tekst)
+    return tekst
+
+
+def _maluj_strone(tekst, malarz, numer):
+    rozmiar = tekst.pageSize()
+    malarz.save()
+    malarz.translate(0, -numer * rozmiar.height())
+    kontekst = QtGui.QAbstractTextDocumentLayout.PaintContext()
+    kontekst.clip = QtCore.QRectF(0, numer * rozmiar.height(), rozmiar.width(), rozmiar.height())
+    kontekst.palette.setColor(QtGui.QPalette.Text, QtGui.QColor("#16191E"))
+    malarz.setClipRect(kontekst.clip)
+    tekst.documentLayout().draw(malarz, kontekst)
+    malarz.restore()
+
+
+def zapisz_pdf(dokument, plik, widoki):
+    """PDF w formacie A4 z numerami stron. Strony dzielimy sami, bo druk wbudowany w Qt zostawia nagłówki osierocone na dole strony."""
+    pisarz = QtGui.QPdfWriter(plik)
+    pisarz.setPageSize(QtGui.QPageSize(QtGui.QPageSize.A4))
+    pisarz.setPageMargins(QtCore.QMarginsF(18, 16, 18, 14), QtGui.QPageLayout.Millimeter)
+    pisarz.setTitle(dokument.tytul)
+    stopka = round(7 / 25.4 * pisarz.logicalDpiY())
+    tekst = _uloz_strony(dokument, widoki, pisarz, stopka)
+    wysokosc, stron = tekst.pageSize().height(), tekst.pageCount()
+    malarz = QtGui.QPainter(pisarz)
+    pismo = QtGui.QFont(tekst.defaultFont())
+    pismo.setPointSizeF(8)
+    for numer in range(stron):
+        if numer:
+            pisarz.newPage()
+        _maluj_strone(tekst, malarz, numer)
+        malarz.setFont(pismo)
+        malarz.setPen(QtGui.QColor("#4B535E"))
+        pasek = QtCore.QRectF(0, wysokosc, pisarz.width(), stopka)
+        malarz.drawText(pasek, Qt.AlignLeft | Qt.AlignBottom, dokument.tytul)
+        malarz.drawText(pasek, Qt.AlignRight | Qt.AlignBottom, f"{numer + 1} / {stron}")
+    malarz.end()
+
+
+# ------------------------------------------------------------------ okno
+
+class OknoDokumentacji(QtWidgets.QDialog):
+    """Podgląd dokumentu z zapisem do PDF i HTML. Wygląda i działa tak samo w każdym dodatku."""
+
+    def __init__(self, dokument, widoki, rodzic=None, dodatkowe=()):
+        """dodatkowe: [(napis, podpowiedź, akcja)] – własne zapisy dodatku, np. instrukcja z rysunkiem każdego kroku."""
+        super().__init__(rodzic)
+        self.dokument, self.widoki = dokument, widoki
+        self.setWindowTitle(f"{napis('okno')} – {dokument.tytul}")
+        self.setAttribute(Qt.WA_DeleteOnClose)
+        self.resize(900, 760)
+        self.podglad = QtWidgets.QTextBrowser()
+        self.podglad.setOpenLinks(False)
+        self.podglad.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.podglad.setToolTip(napis("podglad_opis"))
+        self.podglad.setDocument(dokument_qt(dokument, widoki, 760))
+        # Dokument jest zawsze „na papierze”: jasny w każdym motywie, tak jak wydruk i PDF.
+        self.podglad.setStyleSheet("QTextBrowser { background: #FFFFFF; color: #16191E; }")
+        self.stan = QtWidgets.QLabel()
+        self.stan.setWordWrap(True)
+        przyciski = QtWidgets.QHBoxLayout()
+        wspolne = [(napis(k), napis(k + "_opis"), akcja) for k, akcja in (("zamknij", self.close), ("html", self.zapisz_html), ("pdf", self.zapisz_pdf))]
+        for tekst, opis, akcja in (*dodatkowe, *wspolne):
+            przycisk = QtWidgets.QPushButton(tekst)
+            przycisk.setToolTip(f"<p>{opis}</p>")
+            przycisk.setAutoDefault(False)
+            przycisk.clicked.connect(lambda *_, a=akcja: a())
+            przyciski.addWidget(przycisk)
+        glowny(przycisk)      # ostatni przycisk, PDF, jest tym głównym
+        uklad = QtWidgets.QVBoxLayout(self)
+        uklad.addWidget(self.podglad, 1)
+        uklad.addWidget(self.stan)
+        uklad.addLayout(przyciski)
+        ubierz(self)
+
+    def _plik(self, rozszerzenie):
+        nazwa = re.sub(r"[^\w.-]+", "_", self.dokument.tytul).strip("_") or "dokumentacja"
+        plik, _ = QtWidgets.QFileDialog.getSaveFileName(self, napis(rozszerzenie), f"{nazwa}.{rozszerzenie}", f"*.{rozszerzenie}")
+        return plik if not plik or plik.lower().endswith("." + rozszerzenie) else f"{plik}.{rozszerzenie}"
+
+    def zapisz_pdf(self):
+        plik = self._plik("pdf")
+        if plik:
+            zapisz_pdf(self.dokument, plik, self.widoki)
+            self.stan.setText("● " + napis("zapisano").format(plik))
+
+    def zapisz_html(self):
+        plik = self._plik("html")
+        if plik:
+            zapisz_html(self.dokument, plik, self.widoki)
+            self.stan.setText("● " + napis("zapisano").format(plik))
+
+
+def pokaz(dokument, rodzic=None, dodatkowe=()):
+    """Rysuje widoki i otwiera okno dokumentacji. Bez części mówi, czego brakuje, zamiast pokazywać pusty dokument."""
+    import FreeCADGui
+    rodzic = rodzic or FreeCADGui.getMainWindow()
+    if not dokument.czesci:
+        QtWidgets.QMessageBox.information(rodzic, napis("okno"), napis("brak"))
+        return None
+    QtWidgets.QApplication.setOverrideCursor(Qt.WaitCursor)
+    FreeCADGui.getMainWindow().statusBar().showMessage(napis("rysuje"))
+    try:
+        widoki = obrazy(dokument)
+    finally:
+        QtWidgets.QApplication.restoreOverrideCursor()
+        FreeCADGui.getMainWindow().statusBar().clearMessage()
+    okno = OknoDokumentacji(dokument, widoki, rodzic, dodatkowe)
+    okno.show()
+    return okno
+
+
+def obraz_svg(svg, szerokosc=1100):
+    """Rysunek SVG dodatku jako obraz do dokumentu, na białym tle jak reszta rysunków."""
+    try:
+        from PySide import QtSvg
+    except ImportError:
+        from PySide6 import QtSvg
+    rysownik = QtSvg.QSvgRenderer(QtCore.QByteArray(svg.encode("utf-8")))
+    rozmiar = rysownik.defaultSize()
+    obraz = QtGui.QImage(szerokosc, max(1, round(szerokosc * rozmiar.height() / max(rozmiar.width(), 1))), QtGui.QImage.Format_ARGB32)
+    obraz.fill(QtGui.QColor("#FFFFFF"))
+    malarz = QtGui.QPainter(obraz)
+    rysownik.render(malarz)
+    malarz.end()
+    return obraz

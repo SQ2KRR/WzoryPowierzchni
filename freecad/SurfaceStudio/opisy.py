@@ -47,9 +47,9 @@ TEKSTY_P12 = {
                  'On: new faces join the existing relief of the solid (each with its own pattern), earlier ones stay. '
                  'Off: a new relief is made from the current selection only.'),
     'grupa_wiecej': ('Rzadziej potrzebne ustawienia: drugi wzór, strefy i maski, pochylenie, krok siatki, profil drukarki, kontrola '
-                     'samoprzecięć, limit czasu i środowisko Pythona. Zwinięcie nie wyłącza żadnej opcji.',
+                     'samoprzecięć, limit czasu i środowisko Pythona. Widać je w trybie Zaawansowanym; tryb Prosty żadnej z nich nie wyłącza.',
                      'Less frequent settings: second pattern, zones and masks, lean, mesh step, printer profile, self-intersection '
-                     'check, time limit and Python environment. Collapsing does not switch anything off.'),
+                     'check, time limit and Python environment. Shown in Advanced mode; Simple mode switches none of them off.'),
     'pola.krok': ('Najdłuższa krawędź siatki na ścianie (mm). Mniejszy krok — ostrzejsze szczegóły, więcej trójkątów i dłuższe liczenie. '
                   'Wzór z drobnym szczegółem może wymagać gęstszej siatki. Gdy wynik przekroczyłby 400 000 trójkątów, silnik '
                   'zwiększa krok lub podziałkę i podaje w komunikacie wartości zadane i użyte.',
