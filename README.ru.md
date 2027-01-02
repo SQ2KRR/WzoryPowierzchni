@@ -3,7 +3,7 @@
 
 # Wzory Powierzchni (Узоры поверхности) 2.0
 
-[Polski](README.md) · [English](README.en.md) · **Русский**
+[Polski](README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Русский**
 
 **Накатка, текстуры и 3D-рельефы на гранях моделей.**
 

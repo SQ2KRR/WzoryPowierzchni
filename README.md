@@ -3,7 +3,7 @@
 
 # Wzory Powierzchni (Surface Patterns) 2.0
 
-**Polski** · [English](README.en.md) · [Русский](README.ru.md)
+**Polski** · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md)
 
 **Moletowanie, faktury i reliefy 3D na ścianach modeli.**
 
