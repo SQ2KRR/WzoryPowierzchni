@@ -89,6 +89,38 @@ TEKSTY = {
            "zamknij_opis": "Закрывает окно. Модель в документе не меняется.", "zapisano": "Сохранено: {0}",
            "rysuje": "Рисую виды модели…", "brak": "Нет деталей для показа. Сначала создайте модель.",
            "podglad_opis": "Предпросмотр документа. Текст можно выделять и копировать."},
+    "de": {"widok": "Modellansicht", "tak": "ja", "nie": "nein", "okno": "Modelldokumentation", "zlozenie": "Baugruppenzeichnung", "czesci": "Teile", "rozstrzelony": "Explosionsansicht",
+           "wnetrze": "Innenansicht im Schnitt", "ustawienia": "Maße und Einstellungen", "montaz": "Montage Schritt für Schritt",
+           "uzytkowanie": "Gebrauch", "druk": "Druck", "uwagi": "Vor dem Gebrauch", "nr": "Nr.", "nazwa": "Name", "szt": "St.",
+           "ustawienie": "Einstellung", "wartosc": "Wert",
+           "material": "Material", "skad": "Herkunft", "gabaryt": "Größe X × Y × Z [mm]", "uwaga": "Hinweise", "druk_": "3D-Druck",
+           "zakup": "Kauf", "istniejaca": "vorhandenes Teil", "podpis_zlozenia": "Die Nummern entsprechen der Teileliste. Verdeckte Teile sind in der Explosionsansicht und im Schnitt nummeriert.",
+           "podpis_rozstrzelonego": "Teile entlang der Montageachse auseinandergezogen. Die Abstände sind nicht maßstäblich.",
+           "podpis_wnetrza": "Modell durch eine Ebene in der Mitte geschnitten. Die Schnittflächen sind heller.",
+           "podpis_wnetrza_proste": "Modell durch eine Schnittebene in der Mitte geöffnet.",
+           "stopka": "Die Zeichnungen stammen aus dem CAD-Modell, es sind keine Fotos. Dieses Dokument wurde von der Erweiterung {0} erzeugt; "
+                     "prüfe die Maße vor Druck und Montage.",
+           "pdf": "PDF speichern…", "html": "HTML speichern…", "zamknij": "Schließen", "pdf_opis": "Speichert das Dokument als PDF im Format A4.",
+           "html_opis": "Speichert das Dokument als eine HTML-Seite mit eingebetteten Zeichnungen. Jeder Browser öffnet sie, auch offline.",
+           "zamknij_opis": "Schließt das Fenster. Das Modell im Dokument bleibt unverändert.", "zapisano": "Gespeichert: {0}",
+           "rysuje": "Modellansichten werden gezeichnet…", "brak": "Es gibt keine Teile zum Anzeigen. Erstelle zuerst das Modell.",
+           "podglad_opis": "Dokumentvorschau. Text lässt sich markieren und kopieren."},
+    "fr": {"widok": "Vue du modèle", "tak": "oui", "nie": "non", "okno": "Documentation du modèle", "zlozenie": "Plan d'assemblage", "czesci": "Pièces", "rozstrzelony": "Vue éclatée",
+           "wnetrze": "Intérieur en coupe", "ustawienia": "Cotes et réglages", "montaz": "Montage pas à pas",
+           "uzytkowanie": "Utilisation", "druk": "Impression", "uwagi": "Avant l'utilisation", "nr": "N°", "nazwa": "Nom", "szt": "Qté",
+           "ustawienie": "Réglage", "wartosc": "Valeur",
+           "material": "Matériau", "skad": "Origine", "gabaryt": "Encombrement X × Y × Z [mm]", "uwaga": "Remarques", "druk_": "impression 3D",
+           "zakup": "achat", "istniejaca": "pièce existante", "podpis_zlozenia": "Les numéros renvoient à la liste des pièces. Les pièces cachées sont numérotées dans la vue éclatée et dans la coupe.",
+           "podpis_rozstrzelonego": "Pièces écartées le long de l'axe d'assemblage. Les distances ne sont pas à l'échelle.",
+           "podpis_wnetrza": "Modèle coupé par un plan en son milieu. Les surfaces de coupe sont plus claires.",
+           "podpis_wnetrza_proste": "Modèle ouvert par un plan de coupe en son milieu.",
+           "stopka": "Les dessins viennent du modèle CAO, ce ne sont pas des photos. Ce document a été créé par l'extension {0} ; "
+                     "vérifiez les cotes avant l'impression et le montage.",
+           "pdf": "Enregistrer en PDF…", "html": "Enregistrer en HTML…", "zamknij": "Fermer", "pdf_opis": "Enregistre le document en PDF au format A4.",
+           "html_opis": "Enregistre le document en une seule page HTML avec ses dessins. Tout navigateur l'ouvre, hors ligne.",
+           "zamknij_opis": "Ferme la fenêtre. Le modèle dans le document reste inchangé.", "zapisano": "Enregistré : {0}",
+           "rysuje": "Dessin des vues du modèle…", "brak": "Aucune pièce à montrer. Créez d'abord le modèle.",
+           "podglad_opis": "Aperçu du document. Le texte peut être sélectionné et copié."},
 }
 
 
@@ -129,13 +161,18 @@ class Dokument:
 
 # ------------------------------------------------------------------ części z dokumentu FreeCAD
 
+def _pusty(ksztalt):
+    """Zespół bez żadnej bryły nie jest „null”, ale nie ma gabarytów, więc rysunek kończyłby się błędem."""
+    return ksztalt.isNull() or not ksztalt.Vertexes
+
+
 def _lisciaste(obiekt):
     """Obiekty z bryłą albo siatką; grupy i kontenery rozwijamy do ich zawartości."""
     dzieci = [d for d in getattr(obiekt, "Group", []) if d.TypeId != "App::Origin"]
     if dzieci and obiekt.TypeId != "PartDesign::Body":
         for dziecko in dzieci:
             yield from _lisciaste(dziecko)
-    elif hasattr(obiekt, "Mesh") or (hasattr(obiekt, "Shape") and not obiekt.Shape.isNull()):
+    elif hasattr(obiekt, "Mesh") or (hasattr(obiekt, "Shape") and not _pusty(obiekt.Shape)):
         yield obiekt
 
 
@@ -360,7 +397,10 @@ def zaslepki(czesci, punkt, normalna):
         if hasattr(czesc.bryla, "Facets"):
             continue
         try:
-            sciana = Part.makeFace(czesc.bryla.slice(normalna, normalna.dot(punkt)), "Part::FaceMakerBullseye")
+            druty = czesc.bryla.slice(normalna, normalna.dot(punkt))
+            if not druty:       # płaszczyzna omija tę część
+                continue
+            sciana = Part.makeFace(druty, "Part::FaceMakerBullseye")
         except Exception:
             continue
         # Odrobinę za płaszczyzną, po stronie, która zostaje: inaczej płaszczyzna tnąca zdjęłaby też zaślepkę.
@@ -398,6 +438,10 @@ def _kamera(widok, kierunek, gabaryt, proporcje):
 
 def _schowaj_kostke(widok):
     """Kostka nawigacyjna trafiłaby na każdy rysunek. Chowamy ją tylko w tymczasowym widoku, bez zmiany ustawień FreeCAD."""
+    import FreeCAD
+    # W FreeCAD 1.1 getViewer() psuje licznik odwołań widoku i zamknięcie tymczasowego dokumentu zamyka cały program.
+    if int(FreeCAD.Version()[0]) < 26:
+        return
     try:
         widok.getViewer().setEnabledNaviCube(False)
     except AttributeError:

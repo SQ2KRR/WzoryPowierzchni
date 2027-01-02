@@ -513,11 +513,11 @@ class TestPanelQt(unittest.TestCase):
     def test_przycisk_jezyka(self):
         from freecad.SurfaceStudio import jezyk_wspolny, jezyki
         akcje = self.panel.findChild(QtWidgets.QToolButton, 'PrzyciskJezyka').menu().actions()
-        self.assertEqual([a.text() for a in akcje[:4]], ['Auto (FreeCAD)', 'Polski', 'English', 'Русский'])
-        self.assertEqual(len(akcje[4].menu().actions()), 13)
+        self.assertEqual([a.text() for a in akcje[:6]], ['Auto (FreeCAD)', 'Polski', 'English', 'Deutsch', 'Français', 'Русский'])
+        self.assertEqual(len(akcje[6].menu().actions()), 11)
         with mock.patch.object(jezyk_wspolny, 'zapytaj_o_restart'), mock.patch.object(jezyk_wspolny, 'ustaw_jezyk') as wspolny:
-            jezyki.wybierz('de')
-            self.assertEqual(self.modul.ustawienie('jezyk', ''), 'de')
+            jezyki.wybierz('es')
+            self.assertEqual(self.modul.ustawienie('jezyk', ''), 'es')
             wspolny.assert_not_called()
             jezyki.wybierz('ru')   # wspólny wybór zdejmuje język dostępny tylko tutaj
             self.assertEqual(self.modul.ustawienie('jezyk', ''), '')

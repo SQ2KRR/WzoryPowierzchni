@@ -16,10 +16,12 @@ PREFERENCJE = "User parameter:BaseApp/Preferences/Mod/" + DODATEK
 # Jeden wybór dla wszystkich dodatków SQ2KRR: zmiana w jednym przełącza pozostałe.
 WSPOLNE = "User parameter:BaseApp/Preferences/Mod/SQ2KRR"
 KLUCZ = "JezykInterfejsu"
-JEZYKI = {"pl": "Polski", "en": "English", "ru": "Русский"}
-NAZWY_FREECAD = {"polish": "pl", "russian": "ru"}
+# Niemcy i Francuzi są bardzo aktywni na forum FreeCAD. Język, do którego dodatek nie ma jeszcze zdań, nie pojawia się w menu.
+_WSZYSTKIE = {"pl": "Polski", "en": "English", "de": "Deutsch", "fr": "Français", "ru": "Русский"}
+JEZYKI = {kod: nazwa for kod, nazwa in _WSZYSTKIE.items() if kod in ("pl", "en", "ru") or (KATALOGI / f"{kod}.json").exists()}
+NAZWY_FREECAD = {"polish": "pl", "russian": "ru", "german": "de", "french": "fr"}
 # Nazwa dodatku jest polska w każdym języku, więc obcy użytkownik potrzebuje dopisku, co on robi.
-DOPISKI = {"en": "Surface Patterns", "ru": "Узоры поверхности"}
+DOPISKI = {"en": "Surface Patterns", "de": "Oberflächenmuster", "fr": "Motifs de surface", "ru": "Узоры поверхности"}
 
 
 def _ustawienia(sciezka):
@@ -38,7 +40,8 @@ def _jezyk_freecad():
         return "pl"
     nazwa = ogolne.GetString("Language", "")
     if nazwa:
-        return NAZWY_FREECAD.get(nazwa.lower(), "en")
+        kod = NAZWY_FREECAD.get(nazwa.lower(), "en")
+        return kod if kod in JEZYKI else "en"
     try:
         from PySide import QtCore
     except ImportError:
@@ -84,12 +87,16 @@ def T(tekst):
 
 def nazwa_z_dopiskiem(nazwa):
     """„Gwintownik” po polsku, „Gwintownik (Threads)” po angielsku. Do listy środowisk i menu, nie do identyfikatorów."""
-    dopisek = DOPISKI.get(jezyk())
+    dopisek = None if jezyk() == "pl" else DOPISKI.get(jezyk(), DOPISKI["en"])
     return f"{nazwa} ({dopisek})" if dopisek else nazwa
 
 
 # Flagi jako SVG w kodzie: moduł zostaje jednym plikiem, który kopiuje się do każdego dodatku.
 FLAGI = {
+    "de": '<rect width="60" height="14" fill="#000"/><rect y="13" width="60" height="14" fill="#dd0000"/>'
+          '<rect y="26" width="60" height="14" fill="#ffce00"/>',
+    "fr": '<rect width="20" height="40" fill="#0055a4"/><rect x="20" width="20" height="40" fill="#fff"/>'
+          '<rect x="40" width="20" height="40" fill="#ef4135"/>',
     "pl": '<rect width="60" height="20" fill="#fff"/><rect y="20" width="60" height="20" fill="#dc143c"/>',
     "ru": '<rect width="60" height="14" fill="#fff"/><rect y="13" width="60" height="14" fill="#0039a6"/>'
           '<rect y="26" width="60" height="14" fill="#d52b1e"/>',
@@ -103,9 +110,13 @@ FLAGI = {
 NAZWY = {"": "Auto (FreeCAD)", **JEZYKI}
 PODPOWIEDZ = {"pl": "Język wszystkich dodatków SQ2KRR. Auto bierze język z FreeCAD.",
               "en": "Language of all SQ2KRR add-ons. Auto follows FreeCAD.",
+              "de": "Sprache aller SQ2KRR-Erweiterungen. Auto folgt FreeCAD.",
+              "fr": "Langue de toutes les extensions SQ2KRR. Auto suit FreeCAD.",
               "ru": "Язык всех дополнений SQ2KRR. Auto следует языку FreeCAD."}
 RESTART = ("Język zmieni się w całym dodatku i we wszystkich dodatkach SQ2KRR po ponownym uruchomieniu FreeCAD. Uruchomić teraz?\n\n"
            "The language of all SQ2KRR add-ons changes after FreeCAD restarts. Restart now?\n\n"
+           "Die Sprache aller SQ2KRR-Erweiterungen ändert sich nach einem Neustart von FreeCAD. Jetzt neu starten?\n\n"
+           "La langue de toutes les extensions SQ2KRR change après le redémarrage de FreeCAD. Redémarrer maintenant ?\n\n"
            "Язык всех дополнений SQ2KRR сменится после перезапуска FreeCAD. Перезапустить сейчас?")
 
 
@@ -132,7 +143,7 @@ def zapytaj_o_restart(rodzic=None):
     from PySide import QtCore, QtWidgets
     import FreeCADGui
     okno = FreeCADGui.getMainWindow()
-    odpowiedz = QtWidgets.QMessageBox.question(rodzic or okno, "Język / Language / Язык", RESTART,
+    odpowiedz = QtWidgets.QMessageBox.question(rodzic or okno, "Język / Language / Sprache / Langue / Язык", RESTART,
                                                QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No)
     if odpowiedz != QtWidgets.QMessageBox.Yes:
         return
@@ -152,7 +163,7 @@ def wybierz_jezyk(kod, rodzic=None):
 def przycisk_jezyka(rodzic=None, wybierz=wybierz_jezyk):
     """Przycisk z flagą do nagłówka panelu. Wygląda tak samo we wszystkich dodatkach.
 
-    wybierz: własna obsługa dodatku, który oprócz trzech języków ma jeszcze inne.
+    wybierz: własna obsługa dodatku, który oprócz wspólnych języków ma jeszcze inne.
     """
     from PySide import QtCore, QtGui, QtWidgets
     przycisk = QtWidgets.QToolButton(rodzic)

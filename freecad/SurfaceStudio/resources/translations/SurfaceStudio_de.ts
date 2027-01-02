@@ -6,7 +6,7 @@
     <message>
         <location filename="../../jezyki.py" line="190"/>
         <source>The structure cannot be made with these settings. Engine message (Polish only): {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Mit diesen Einstellungen lässt sich die Struktur nicht erzeugen. Meldung des Rechenkerns (nur Polnisch): {0}</translation>
     </message>
 </context>
 <context>
@@ -59,7 +59,7 @@
     <message>
         <location filename="../../obiekt.py" line="288"/>
         <source>Surface description for drawings (JSON): requested and applied values</source>
-        <translation type="unfinished"></translation>
+        <translation>Flächenbeschreibung für Zeichnungen (JSON): gewünschte und angewandte Werte</translation>
     </message>
 </context>
 <context>
@@ -127,7 +127,7 @@
     <message>
         <location filename="../../drukowalnosc.py" line="99"/>
         <source>At half height the tooth is about {0:.2f} mm wide — less than the nozzle; consider a larger pitch or a smaller tooth angle.</source>
-        <translation type="unfinished"></translation>
+        <translation>In halber Höhe ist der Zahn etwa {0:.2f} mm breit — weniger als die Düse; nimm eine größere Teilung oder einen kleineren Zahnwinkel.</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="109"/>
@@ -137,12 +137,12 @@
     <message>
         <location filename="../../drukowalnosc.py" line="118"/>
         <source>Undercut: print with the axis vertical — the undercut walls are then vertical and need no supports.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hinterschnitt: Drucke mit senkrechter Achse — die hinterschnittenen Wände stehen dann senkrecht und brauchen keine Stützen.</translation>
     </message>
     <message>
         <location filename="../../drukowalnosc.py" line="120"/>
         <source>A {0:.0f}° undercut on a flat-lying plate creates an overhang; print the plate on its side or with supports.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein Hinterschnitt von {0:.0f}° auf einer flach liegenden Platte ergibt einen Überhang; drucke die Platte hochkant oder mit Stützen.</translation>
     </message>
     <message>
         <location filename="../../eksport.py" line="17"/>
@@ -152,12 +152,12 @@
     <message>
         <location filename="../../geometria_cad.py" line="28"/>
         <source>The interpreter must have the same Python version as FreeCAD. Select the interpreter shipped with FreeCAD.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der Interpreter muss dieselbe Python-Version wie FreeCAD haben. Wähle den mit FreeCAD gelieferten Interpreter.</translation>
     </message>
     <message>
         <location filename="../../geometria_cad.py" line="41"/>
         <source>Cannot load the FreeCAD libraries in the computation process. Select a compatible interpreter or use the explicit compatibility mode in the panel. {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Die FreeCAD-Bibliotheken lassen sich im Rechenprozess nicht laden. Wähle einen kompatiblen Interpreter oder schalte im Panel den Kompatibilitätsmodus ein. {0}</translation>
     </message>
     <message>
         <location filename="../../geometria_cad.py" line="97"/>
@@ -320,7 +320,7 @@
     <message>
         <location filename="../../moletowanie.py" line="640"/>
         <source>An undercut needs a run-out at the edges (margin &gt; 0) so that the edge of the solid stays flat.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein Hinterschnitt braucht einen Auslauf an den Rändern (Rand &gt; 0), damit die Kante des Körpers eben bleibt.</translation>
     </message>
     <message>
         <location filename="../../moletowanie.py" line="675"/>
@@ -361,12 +361,12 @@
         <location filename="../../obiekt.py" line="198"/>
         <location filename="../../obiekt.py" line="207"/>
         <source>After the solid was changed, face {0} cannot be identified unambiguously ({1} similar). Select this face again and apply the pattern.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach der Änderung des Körpers lässt sich die Fläche {0} nicht eindeutig bestimmen ({1} ähnliche). Wähle diese Fläche erneut und wende das Muster an.</translation>
     </message>
     <message>
         <location filename="../../obiekt.py" line="265"/>
         <source>After the change, face {0} and another one point to the same surface {1}. Select the faces again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nach der Änderung zeigen die Fläche {0} und eine weitere auf dieselbe Fläche {1}. Wähle die Flächen erneut.</translation>
     </message>
     <message>
         <location filename="../../obiekt.py" line="352"/>
@@ -430,12 +430,12 @@
     <message>
         <location filename="../../pomoc.py" line="14"/>
         <source>Shape of the new standalone solid. A cylinder suits a knob or handle, a sleeve fits over a shaft or tube, a plate makes a textured panel. The solid is not linked to any model.</source>
-        <translation type="unfinished"></translation>
+        <translation>Form des neuen eigenständigen Körpers. Ein Zylinder eignet sich für Knopf oder Griff, eine Hülse passt auf Welle oder Rohr, eine Platte ergibt ein strukturiertes Paneel. Der Körper ist mit keinem Modell verknüpft.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="15"/>
         <source>Diameter of the cylinder, sleeve, sphere and cone base, or width of the plate, in mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Durchmesser von Zylinder, Hülse, Kugel und Kegelbasis oder Breite der Platte, in mm.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="16"/>
@@ -445,7 +445,7 @@
     <message>
         <location filename="../../pomoc.py" line="17"/>
         <source>Hole diameter of the sleeve. The wall (diameter − hole)/2 must stay thicker than an inward relief.</source>
-        <translation type="unfinished"></translation>
+        <translation>Lochdurchmesser der Hülse. Die Wand (Durchmesser − Loch)/2 muss dicker bleiben als ein nach innen gerichtetes Relief.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="18"/>
@@ -455,12 +455,12 @@
     <message>
         <location filename="../../pomoc.py" line="19"/>
         <source>Diameter of the top of the truncated cone. Equal to the base gives a cylinder, smaller gives a cone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Oberer Durchmesser des Kegelstumpfs. Gleich der Basis ergibt einen Zylinder, kleiner einen Kegel.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="20"/>
         <source>When on, clicking in the 3D view selects a face of the solid. Ctrl+click adds or removes more faces. You can also click an existing relief — the face of the solid underneath is selected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eingeschaltet wählt ein Klick in der 3D-Ansicht eine Fläche des Körpers. Strg+Klick fügt weitere Flächen hinzu oder entfernt sie. Du kannst auch ein vorhandenes Relief anklicken — dann wird die Fläche darunter gewählt.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="21"/>
@@ -470,17 +470,17 @@
     <message>
         <location filename="../../pomoc.py" line="22"/>
         <source>Sets the panel as it was when the pattern was last applied to the selected face. Change the settings and apply again to correct this face.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stellt das Panel so ein wie beim letzten Anwenden des Musters auf die gewählte Fläche. Ändere die Einstellungen und wende sie erneut an, um diese Fläche zu korrigieren.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="23"/>
         <source>Removes the relief from the selected faces; the other faces keep theirs. When none is left, the relief is deleted and the source solid is shown again. Ctrl+Z undoes it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Entfernt das Relief von den gewählten Flächen; die übrigen behalten ihres. Bleibt keines übrig, wird das Relief gelöscht und der Ausgangskörper wieder angezeigt. Strg+Z macht es rückgängig.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="24"/>
         <source>Saves the relief of the selected solid to STL or 3MF — the file used by the slicer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Speichert das Relief des gewählten Körpers als STL oder 3MF — die Datei für den Slicer.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="25"/>
@@ -495,52 +495,52 @@
     <message>
         <location filename="../../pomoc.py" line="27"/>
         <source>Click a thumbnail to select a pattern. The preview at the top shows its height (light = higher).</source>
-        <translation type="unfinished"></translation>
+        <translation>Klicke auf ein Vorschaubild, um ein Muster zu wählen. Die Vorschau oben zeigt seine Höhe (hell = höher).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="28"/>
         <source>Height map of the pattern: light areas are higher, dark areas lower. This previews the function, not the final mesh.</source>
-        <translation type="unfinished"></translation>
+        <translation>Höhenkarte des Musters: Helle Bereiche sind höher, dunkle tiefer. Das ist eine Vorschau der Funktion, nicht des endgültigen Netzes.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="29"/>
         <source>On: further faces join one relief of the solid, each with its own pattern. Off: a separate relief is created from the selected faces only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein: Weitere Flächen kommen zu einem gemeinsamen Relief des Körpers, jede mit eigenem Muster. Aus: Nur aus den gewählten Flächen entsteht ein eigenes Relief.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="30"/>
         <source>Raised — the pattern stands out of the face (the solid grows). Inward — the pattern is cut into the face; requires the allowed depth.</source>
-        <translation type="unfinished"></translation>
+        <translation>Erhaben — das Muster steht aus der Fläche hervor (der Körper wächst). Nach innen — das Muster wird in die Fläche geschnitten; dafür ist die zulässige Tiefe nötig.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="31"/>
         <source>Size of one repeat of the pattern in mm (e.g. distance between knurl teeth, length of a brick). A larger pitch gives a coarser, clearer pattern. For FDM printing with a 0.4 mm nozzle usually 1–3 mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Größe einer Wiederholung des Musters in mm (z. B. Abstand der Rändelzähne, Länge eines Ziegels). Eine größere Teilung ergibt ein gröberes, deutlicheres Muster. Für FDM mit 0,4-mm-Düse meist 1–3 mm.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="32"/>
         <source>Relief height in mm (for a knurl — tooth depth). Too small disappears in the print layers, too large causes overhangs. For FDM start with 0.3–0.6 mm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reliefhöhe in mm (bei einer Rändelung die Zahntiefe). Zu klein verschwindet in den Druckschichten, zu groß verursacht Überhänge. Für FDM beginne mit 0,3–0,6 mm.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="33"/>
         <source>Width of the band along the face edge where the relief fades to zero (for a knurl: a 45° chamfer when equal to the depth). The edge of the solid stays clean, with no step between faces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Breite des Streifens am Flächenrand, in dem das Relief auf null ausläuft (bei einer Rändelung: 45°-Fase, wenn gleich der Tiefe). Die Kante des Körpers bleibt sauber, ohne Stufe zwischen den Flächen.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="34"/>
         <source>Longest mesh edge on the face. A smaller step gives sharper details but more triangles and longer computation. The program never uses more than pitch/8; the exact knurl does not need it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Längste Netzkante auf der Fläche. Ein kleinerer Schritt ergibt schärfere Details, aber mehr Dreiecke und längere Rechenzeit. Das Programm nimmt nie mehr als Teilung/8; die exakte Rändelung braucht ihn nicht.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="35"/>
         <source>The program does not know the wall thickness of the solid. Enter how many mm can be cut in safely; an inward relief deeper than this is rejected.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Programm kennt die Wandstärke des Körpers nicht. Gib an, wie viele mm gefahrlos eingeschnitten werden dürfen; ein tieferes Relief nach innen wird abgelehnt.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="36"/>
         <source>Smooth band of this width around holes in the face (mounting holes, screw seats). 0 — holes are treated like the outer edge.</source>
-        <translation type="unfinished"></translation>
+        <translation>Glatter Streifen dieser Breite um Löcher in der Fläche (Befestigungslöcher, Schraubensitze). 0 — Löcher werden wie der Außenrand behandelt.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="37"/>
@@ -550,22 +550,22 @@
     <message>
         <location filename="../../pomoc.py" line="38"/>
         <source>Rotates the pattern on the face by the given angle (e.g. diagonal stripes instead of straight ones).</source>
-        <translation type="unfinished"></translation>
+        <translation>Dreht das Muster auf der Fläche um den angegebenen Winkel (z. B. schräge statt gerade Streifen).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="39"/>
         <source>Shifts the pattern peaks sideways in proportion to their height. Small values give leaning teeth, large values hooks with an undercut — possible only with 3D printing. For FDM, orient the part so that undercut walls are vertical.</source>
-        <translation type="unfinished"></translation>
+        <translation>Verschiebt die Spitzen des Musters proportional zu ihrer Höhe zur Seite. Kleine Werte ergeben geneigte Zähne, große Haken mit Hinterschnitt — nur im 3D-Druck möglich. Richte das Teil beim FDM-Druck so aus, dass hinterschnittene Wände senkrecht stehen.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="40"/>
         <source>Number controlling randomness (Voronoi, leathers, stones, grass). Change it to get a different layout of the same pattern; the same number always gives the same result.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zahl, die den Zufall steuert (Voronoi, Leder, Steine, Gras). Ändere sie für eine andere Anordnung desselben Musters; dieselbe Zahl ergibt immer dasselbe Ergebnis.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="41"/>
         <source>Start of the relief band along the face (in % of its length). Outside the band the face stays smooth.</source>
-        <translation type="unfinished"></translation>
+        <translation>Beginn des Reliefstreifens entlang der Fläche (in % ihrer Länge). Außerhalb bleibt die Fläche glatt.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="42"/>
@@ -580,42 +580,42 @@
     <message>
         <location filename="../../pomoc.py" line="44"/>
         <source>Apex angle of the knurl tooth. 90° is the workshop standard; a smaller angle gives slimmer, taller teeth and a stronger grip, but they are more delicate to print.</source>
-        <translation type="unfinished"></translation>
+        <translation>Spitzenwinkel des Rändelzahns. 90° ist Werkstattstandard; ein kleinerer Winkel ergibt schlankere, höhere Zähne und mehr Griff, sie sind beim Druck aber empfindlicher.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="45"/>
         <source>Angle of the grooves of diagonal and crossed knurls relative to the axis (30° as standard). A larger angle gives more horizontal grooves.</source>
-        <translation type="unfinished"></translation>
+        <translation>Winkel der Rillen bei schräger und gekreuzter Rändelung zur Achse (Standard 30°). Ein größerer Winkel ergibt waagerechtere Rillen.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="46"/>
         <source>Shifts the tooth tip sideways: one flank steep, the other gentle. Gives a directional (ratchet) grip — it holds firmly one way and slips easily the other way.</source>
-        <translation type="unfinished"></translation>
+        <translation>Verschiebt die Zahnspitze zur Seite: eine Flanke steil, die andere flach. Ergibt einen gerichteten Griff (wie eine Ratsche) — in eine Richtung hält er fest, in die andere gleitet er leicht.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="47"/>
         <source>Second pattern blended with the main one, e.g. brick + noise for an old wall. With a mask, the mask decides where each pattern is used.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zweites Muster, mit dem ersten gemischt, z. B. Ziegel + Rauschen für eine alte Mauer. Mit einer Maske entscheidet diese, wo welches Muster liegt.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="48"/>
         <source>Share of the second pattern in the result (0% — only the first, 100% — only the second).</source>
-        <translation type="unfinished"></translation>
+        <translation>Anteil des zweiten Musters am Ergebnis (0% — nur das erste, 100% — nur das zweite).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="49"/>
         <source>Instead of a constant share — a smooth transition from the first to the second pattern along the face.</source>
-        <translation type="unfinished"></translation>
+        <translation>Statt eines festen Anteils ein weicher Übergang vom ersten zum zweiten Muster entlang der Fläche.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="50"/>
         <source>Your own pattern as a mathematical formula in variables u, v (in pitches). Result 0–1, e.g. 0.5+0.5*sin(tau*u)*cos(tau*v).</source>
-        <translation type="unfinished"></translation>
+        <translation>Eigenes Muster als mathematische Formel mit den Variablen u, v (in Teilungen). Ergebnis 0–1, z. B. 0.5+0.5*sin(tau*u)*cos(tau*v).</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="51"/>
         <source>Texture from an image: the brightness of a PNG/JPG/SVG becomes height. The tile is one pitch wide and keeps the image proportions. Choose the “Height map” pattern in the “Custom” category.</source>
-        <translation type="unfinished"></translation>
+        <translation>Textur aus einem Bild: Die Helligkeit von PNG/JPG/SVG wird zur Höhe. Die Kachel ist eine Teilung breit und behält das Seitenverhältnis. Wähle das Muster „Höhenkarte“ in der Kategorie „Eigene“.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="52"/>
@@ -625,32 +625,32 @@
     <message>
         <location filename="../../pomoc.py" line="53"/>
         <source>Brightness curve of the image. Below 1 — light details stand out, above 1 — dark details stand out.</source>
-        <translation type="unfinished"></translation>
+        <translation>Helligkeitskurve des Bildes. Unter 1 — helle Details treten hervor, über 1 — dunkle.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="54"/>
         <source>Blurs the image by the given number of pixels: removes noise and sharp steps that print badly.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichnet das Bild um die angegebene Pixelzahl weich: entfernt Rauschen und scharfe Stufen, die schlecht drucken.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="55"/>
         <source>Builds knurls on flat and cylindrical faces with mesh edges on the tooth edges: an exact profile with far fewer triangles. Switch off only to compare with the sampled mesh.</source>
-        <translation type="unfinished"></translation>
+        <translation>Baut Rändelungen auf ebenen und zylindrischen Flächen mit Netzkanten auf den Zahnkanten: exaktes Profil mit weit weniger Dreiecken. Nur zum Vergleich mit dem abgetasteten Netz ausschalten.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="56"/>
         <source>Independent zones on one face, in % of the face extent (U around a cylinder or along the first plane axis, V along the axis). Each zone can have its own pattern and height; outside the zones the face stays smooth.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unabhängige Zonen auf einer Fläche, in % ihrer Ausdehnung (U um den Zylinder oder entlang der ersten Ebenenachse, V entlang der Achse). Jede Zone kann Muster und Höhe selbst haben; außerhalb bleibt die Fläche glatt.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="57"/>
         <source>Mask from an image stretched over the face: white — pattern, black — smooth surface (or the second pattern). Grey gives a smooth transition.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maske aus einem über die Fläche gespannten Bild: weiß — Muster, schwarz — glatte Fläche (oder zweites Muster). Grau ergibt einen weichen Übergang.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="58"/>
         <source>Mask from closed contours of the sketch selected in the tree, projected onto the face along the sketch normal: pattern inside the contours.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maske aus geschlossenen Konturen der im Baum gewählten Skizze, entlang ihrer Normalen auf die Fläche projiziert: Muster innerhalb der Konturen.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="59"/>
@@ -660,12 +660,12 @@
     <message>
         <location filename="../../pomoc.py" line="60"/>
         <source>Printer for which the program warns about details that are too fine. Warnings do not change the geometry.</source>
-        <translation type="unfinished"></translation>
+        <translation>Drucker, für den das Programm vor zu feinen Details warnt. Warnungen ändern die Geometrie nicht.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="61"/>
         <source>After generation, checks that the mesh does not intersect itself. A result with intersections is not added to the model. Adds a few seconds.</source>
-        <translation type="unfinished"></translation>
+        <translation>Prüft nach dem Erzeugen, ob sich das Netz selbst durchdringt. Ein Ergebnis mit Durchdringungen kommt nicht ins Modell. Dauert einige Sekunden länger.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="62"/>
@@ -675,7 +675,7 @@
     <message>
         <location filename="../../pomoc.py" line="63"/>
         <source>Also prepares a 3MF file (next to the STL) to be saved with the export button.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bereitet zusätzlich zur STL eine 3MF-Datei vor, die du mit der Exportschaltfläche speicherst.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="64"/>
@@ -690,17 +690,17 @@
     <message>
         <location filename="../../pomoc.py" line="66"/>
         <source>After applying the pattern hides the source solid so that it does not cover the relief. The solid is not deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Blendet nach dem Anwenden des Musters den Ausgangskörper aus, damit er das Relief nicht verdeckt. Der Körper wird nicht gelöscht.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="67"/>
         <source>Quick, simplified relief in the 3D view as a temporary object. The relief and the model stay unchanged; the preview disappears after “Apply” or when the panel is closed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Schnelles, vereinfachtes Relief in der 3D-Ansicht als temporäres Objekt. Relief und Modell bleiben unverändert; die Vorschau verschwindet nach „Anwenden“ oder beim Schließen des Panels.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="68"/>
         <source>Applies the selected pattern with the current settings to the selected faces. The computation runs in the background — you can keep working in FreeCAD.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wendet das gewählte Muster mit den aktuellen Einstellungen auf die gewählten Flächen an. Die Berechnung läuft im Hintergrund — du kannst in FreeCAD weiterarbeiten.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="69"/>
@@ -715,7 +715,7 @@
     <message>
         <location filename="../../pomoc.py" line="75"/>
         <source>Left-hand diagonal knurl: grip for pushing and turning; usually paired with the right-hand one on two parts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Linksschräge Rändelung: Griff beim Schieben und Drehen; meist paarweise mit der rechtsschrägen auf zwei Teilen.</translation>
     </message>
     <message>
         <location filename="../../pomoc.py" line="76"/>
@@ -985,7 +985,7 @@
     <message>
         <location filename="../../siatka.py" line="272"/>
         <source>This surface needs the FreeCAD libraries in the computation process (compatibility mode does not support it).</source>
-        <translation type="unfinished"></translation>
+        <translation>Diese Fläche braucht die FreeCAD-Bibliotheken im Rechenprozess (der Kompatibilitätsmodus unterstützt sie nicht).</translation>
     </message>
     <message>
         <location filename="../../siatka.py" line="360"/>
@@ -1101,7 +1101,7 @@
     <message>
         <location filename="../../silnik.py" line="99"/>
         <source>Choose an image for the pattern “Image over the whole face”.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wähle ein Bild für das Muster „Bild über die ganze Fläche“.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="106"/>
@@ -1116,7 +1116,7 @@
     <message>
         <location filename="../../silnik.py" line="46"/>
         <source>The mesh needs {0:,} triangles; the limit is {1:,}. Increase the pitch or reduce the dimensions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Netz braucht {0:,} Dreiecke; die Grenze ist {1:,}. Vergrößere die Teilung oder verkleinere die Maße.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="284"/>
@@ -1132,7 +1132,7 @@
     <message>
         <location filename="../../silnik.py" line="325"/>
         <source>The result has self-intersections ({0} triangle pairs), e.g. near {1} mm. Reduce the relief height or the lean.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Ergebnis durchdringt sich selbst ({0} Dreieckspaare), z. B. bei {1} mm. Verringere Reliefhöhe oder Neigung.</translation>
     </message>
     <message>
         <location filename="../../silnik.py" line="335"/>
@@ -1142,7 +1142,7 @@
     <message>
         <location filename="../../silnik.py" line="346"/>
         <source>Not enough memory for this mesh. Increase the pitch or the mesh step, or select fewer faces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nicht genug Speicher für dieses Netz. Vergrößere Teilung oder Netzschritt oder wähle weniger Flächen.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="59"/>
@@ -1152,12 +1152,12 @@
     <message>
         <location filename="../../surface_panel.py" line="63"/>
         <source>Select a face of a solid (Ctrl — several faces). You can also click an existing relief.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wähle eine Fläche eines Körpers (Strg — mehrere Flächen). Du kannst auch ein vorhandenes Relief anklicken.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="146"/>
         <source>No faces selected. Click a face of a solid or its relief in the 3D view (Ctrl — more faces).</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Flächen gewählt. Klicke in der 3D-Ansicht auf eine Fläche des Körpers oder ihr Relief (Strg — weitere Flächen).</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="147"/>
@@ -1636,7 +1636,7 @@
     <message>
         <location filename="../../surface_panel.py" line="922"/>
         <source>Restore defaults, diagnostic report, full settings guide</source>
-        <translation type="unfinished"></translation>
+        <translation>Standardwerte wiederherstellen, Diagnosebericht, vollständige Anleitung zu den Einstellungen</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1224"/>
@@ -1783,7 +1783,7 @@
     <message>
         <location filename="../../surface_panel.py" line="1544"/>
         <source>Sharp tooth depth {0:.3f} mm, used {1:.3f} mm. On flat and cylindrical faces the knurl is built exactly; on other faces it is sampled by the mesh (reduce “Maximum mesh step” for sharper edges).</source>
-        <translation type="unfinished"></translation>
+        <translation>Tiefe des scharfen Zahns {0:.3f} mm, verwendet {1:.3f} mm. Auf ebenen und zylindrischen Flächen wird die Rändelung exakt gebaut; auf anderen wird sie vom Netz abgetastet (verringere „Größter Netzschritt“ für schärfere Kanten).</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1580"/>
@@ -1803,7 +1803,7 @@
     <message>
         <location filename="../../surface_panel.py" line="1607"/>
         <source>Settings of face {0} loaded. Change them and apply the pattern again — the face will be replaced.</source>
-        <translation type="unfinished"></translation>
+        <translation>Einstellungen der Fläche {0} geladen. Ändere sie und wende das Muster erneut an — die Fläche wird ersetzt.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="1663"/>
@@ -2003,7 +2003,7 @@
     <message>
         <location filename="../../surface_panel.py" line="2107"/>
         <source>Note: on this face the pattern changes scale up to ×{0:.2f} (cone, sphere, torus or uneven surface) — check the preview on the model.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hinweis: Auf dieser Fläche ändert das Muster den Maßstab bis ×{0:.2f} (Kegel, Kugel, Torus oder unebene Fläche) — prüfe die Vorschau am Modell.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2127"/>
@@ -2050,7 +2050,7 @@
     <message>
         <location filename="../../surface_panel.py" line="2284"/>
         <source>Open the panel: click faces of the solid, choose a pattern, apply. Further faces join the relief.</source>
-        <translation type="unfinished"></translation>
+        <translation>Öffnet das Panel: Flächen des Körpers anklicken, Muster wählen, anwenden. Weitere Flächen kommen zum Relief hinzu.</translation>
     </message>
     <message>
         <location filename="../../surface_panel.py" line="2286"/>
@@ -2090,7 +2090,7 @@
     <message>
         <location filename="../../walidacja.py" line="16"/>
         <source>The source or resulting mesh is not closed and consistently oriented. Operation stopped; the source was kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das Ausgangs- oder Ergebnisnetz ist nicht geschlossen und einheitlich orientiert. Vorgang abgebrochen; die Quelle blieb erhalten.</translation>
     </message>
     <message>
         <location filename="../../walidacja.py" line="43"/>
@@ -2470,37 +2470,37 @@
     <message>
         <location filename="../../wzory.py" line="374"/>
         <source>Maya-inspired glyph reliefs</source>
-        <translation type="unfinished"></translation>
+        <translation>Glyphen-Reliefs nach Maya-Art</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="375"/>
         <source>Maya-inspired mask</source>
-        <translation type="unfinished"></translation>
+        <translation>Maske nach Maya-Art</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="376"/>
         <source>Maya-inspired temple</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempel nach Maya-Art</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="377"/>
         <source>Maya-inspired scroll</source>
-        <translation type="unfinished"></translation>
+        <translation>Volute nach Maya-Art</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="378"/>
         <source>Maya-inspired serpent</source>
-        <translation type="unfinished"></translation>
+        <translation>Schlange nach Maya-Art</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="379"/>
         <source>Maya-inspired stela</source>
-        <translation type="unfinished"></translation>
+        <translation>Stele nach Maya-Art</translation>
     </message>
     <message>
         <location filename="../../wzory.py" line="380"/>
         <source>Maya-inspired sun</source>
-        <translation type="unfinished"></translation>
+        <translation>Sonne nach Maya-Art</translation>
     </message>
     <message>
         <location filename="../../wzory_dodatkowe.py" line="400"/>
@@ -2730,7 +2730,7 @@
     <message>
         <location filename="../../jezyki.py" line="100"/>
         <source>Other languages (partly translated)</source>
-        <translation type="unfinished"></translation>
+        <translation>Weitere Sprachen (teilweise übersetzt)</translation>
     </message>
 </context>
 </TS>

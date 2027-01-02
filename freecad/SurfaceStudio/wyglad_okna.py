@@ -49,6 +49,8 @@ AKCENTY = {
     "GeneratorAnten": ("#B39AF5", "#5B3DB0", "#D3C4FF"),
     "RysunekTechniczny": ("#79A6F2", "#2456AE", "#9CC2FF"),
     "WzoryPowierzchni": ("#F0915A", "#B04A14", "#FFB27F"),
+    "ObrazDoBryly": ("#F08FB8", "#A12F66", "#FFBFDA"),
+    "SzablonyMalarskie": ("#E8C547", "#755800", "#FFE58A"),
 }
 
 TEKSTY = {
@@ -61,6 +63,12 @@ TEKSTY = {
     "ru": {"wyglad": "Оформление всех дополнений SQ2KRR. Auto следует FreeCAD.", "": "Авто (как FreeCAD)", "jasny": "Светлое",
            "ciemny": "Тёмное", "kontrast": "Высокий контраст", "menu": "Остальные команды и настройки.",
            "dymki": "Включает и выключает подсказки при наведении в этой панели."},
+    "de": {"wyglad": "Erscheinungsbild aller SQ2KRR-Erweiterungen. Auto folgt FreeCAD.", "": "Auto (wie FreeCAD)", "jasny": "Hell",
+           "ciemny": "Dunkel", "kontrast": "Hoher Kontrast", "menu": "Weitere Befehle und Einstellungen.",
+           "dymki": "Schaltet die Hinweise am Mauszeiger in diesem Panel ein und aus."},
+    "fr": {"wyglad": "Apparence de toutes les extensions SQ2KRR. Auto suit FreeCAD.", "": "Auto (comme FreeCAD)", "jasny": "Clair",
+           "ciemny": "Sombre", "kontrast": "Contraste élevé", "menu": "Autres commandes et réglages.",
+           "dymki": "Active ou désactive les info-bulles dans ce panneau."},
 }
 
 
@@ -446,9 +454,19 @@ class Naglowek(QtWidgets.QFrame):
             QtWidgets.QToolTip.hideText()
         self.przelaczono_dymki.emit(wlaczone)
 
+    _w_filtrze = False
+
     def eventFilter(self, obiekt, zdarzenie):
         """Gasi dymki tylko w panelu z tym nagłówkiem; reszta FreeCAD zachowuje swoje."""
-        if zdarzenie.type() != QtCore.QEvent.ToolTip or self.dymki.isChecked() or obiekt is self.dymki:
+        # Samo odczytanie rodzaju potrafi posprzątać stare obiekty Qt, a ich znikanie wysyła następne zdarzenia do tego filtra.
+        if self._w_filtrze:
+            return False
+        self._w_filtrze = True
+        try:
+            rodzaj = zdarzenie.type()
+        finally:
+            self._w_filtrze = False
+        if rodzaj != QtCore.QEvent.ToolTip or self.dymki.isChecked() or obiekt is self.dymki:
             return False
         panel = self.parentWidget()
         return isinstance(obiekt, QtWidgets.QWidget) and panel is not None and panel.isAncestorOf(obiekt)

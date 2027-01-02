@@ -63,7 +63,8 @@ def zainstaluj(t):
         nowy = k / 'SurfaceStudio'
         with zipfile.ZipFile(plik) as z:
             gora = katalog_dodatku(z.namelist(), t)
-            wpisy = [i for i in z.infolist() if i.filename.startswith(gora)]
+            # „Download ZIP” z GitHuba niesie też paczki dawnych wydań; w dodatku są zbędne, a same przekraczają limit wielkości.
+            wpisy = [i for i in z.infolist() if i.filename.startswith(gora) and not i.filename.startswith(gora + 'wydania/')]
             if not wpisy or sum(i.file_size for i in wpisy) > 40_000_000:
                 raise ValueError(t[1])
             for i in wpisy:

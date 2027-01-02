@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/WzoryPowierzchni.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Wzory Powierzchni"></p>
 
-# Wzory Powierzchni (Oberflächenmuster) 2.0
+# Wzory Powierzchni (Oberflächenmuster) 2.1
 
 [Polski](README.md) · [English](README.en.md) · **Deutsch** · [Français](README.fr.md) · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Wähle Flächen und ein Muster, und das Add-on erzeugt ein druckbares Relief. De
 
 | Version | Stand | Voraussetzungen | Lizenz |
 |:---:|:---:|:---:|:---:|
-| 2.0 | zum Testen | FreeCAD 1.0+ | [MIT](LICENSE) |
+| 2.1 | zum Testen | FreeCAD 1.0+ | [MIT](LICENSE) |
 
-### [⬇ Herunterladen: Version 2.0](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-2.0.zip)
+### [⬇ Herunterladen: Version 2.1](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-2.1.zip)
 
 <table>
 <tr>
@@ -40,13 +40,13 @@ Wähle Flächen und ein Muster, und das Add-on erzeugt ein druckbares Relief. De
 
 1. Entferne den bisherigen Ordner `SurfaceStudio` aus `Mod`. Führe `App.getUserAppDataDir()` in der Python-Konsole von FreeCAD aus, um den Datenordner zu finden.
 2. Entpacke das Paket nach `Mod`. Der Ordner heißt weiterhin `SurfaceStudio`, damit sich frühere Projekte öffnen lassen.
-3. Starte FreeCAD neu und wähle den Arbeitsbereich **Wzory Powierzchni (Surface Patterns)**.
+3. Starte FreeCAD neu und wähle den Arbeitsbereich **Wzory Powierzchni (Oberflächenmuster)**.
 
 ## Erste Schritte
 
 1. Öffne ein Modell und wähle eine oder mehrere Flächen.
 2. Wähle ein Muster, zum Beispiel die Rändelung **RGE**, und stelle Teilung und Höhe ein.
-3. Klicke auf **Preview on model** und dann auf **Apply pattern to selected faces**.
+3. Klicke auf **Vorschau am Modell** und dann auf **Muster auf ausgewählte Flächen anwenden**.
 4. Exportiere nur das Relief als STL oder 3MF und prüfe es im Slicer.
 
 ## Vor der Verwendung
@@ -54,7 +54,6 @@ Wähle Flächen und ein Muster, und das Add-on erzeugt ein druckbares Relief. De
 - Das Ergebnis ist ein Netz, kein Volumenkörper. Exportiere zum Drucken nur das Relief.
 - Ein Relief ist auf 400 000 Dreiecke begrenzt. Das Add-on kann das Netz vergröbern und meldet das dann.
 - Nach einer größeren Änderung am Körper musst du die Fläche eventuell neu auswählen. In FreeCAD 26.3 unter Linux gelangen 9 von 10 Versuchen; der misslungene betraf genau das.
-- Die Oberfläche ist auf Englisch, Polnisch und Russisch vollständig, auf Deutsch nur teilweise; hier stehen die englischen Bezeichnungen der Schaltflächen.
 
 ## Dokumentation
 

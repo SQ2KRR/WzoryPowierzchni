@@ -128,9 +128,12 @@ def _zbuduj():
     return dane
 
 DANE = _zbuduj()
-# Rosyjski jest jednym z trzech pełnych języków projektu, więc ma też opisy wzorów i struktur.
-for _en, _ru in json.loads((Path(__file__).parent / 'resources' / 'translations' / 'uzupelnienia_ru.json').read_text(encoding='utf-8')).items():
-    DANE.setdefault(_en, {}).setdefault('ru', _ru)
+# Pełne języki projektu mają też opisy wzorów i struktur. Niemiecki i francuski leżą w `jezyki/`,
+# bo po obecności tych plików wspólny moduł języka poznaje, że dodatek je ma.
+_TU = Path(__file__).parent
+for _kod, _plik in (('ru', _TU / 'resources' / 'translations' / 'uzupelnienia_ru.json'), ('de', _TU / 'jezyki' / 'de.json'), ('fr', _TU / 'jezyki' / 'fr.json')):
+    for _en, _tekst in json.loads(_plik.read_text(encoding='utf-8')).items():
+        DANE.setdefault(_en, {}).setdefault(_kod, _tekst)
 
 
 def uzupelnij(kod, tekst):

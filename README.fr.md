@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/WzoryPowierzchni.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Wzory Powierzchni"></p>
 
-# Wzory Powierzchni (Motifs de surface) 2.0
+# Wzory Powierzchni (Motifs de surface) 2.1
 
 [Polski](README.md) · [English](README.en.md) · [Deutsch](README.de.md) · **Français** · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Sélectionnez des faces et un motif : l'extension crée un relief imprimable. Le
 
 | Version | État | Prérequis | Licence |
 |:---:|:---:|:---:|:---:|
-| 2.0 | pour essais | FreeCAD 1.0+ | [MIT](LICENSE) |
+| 2.1 | pour essais | FreeCAD 1.0+ | [MIT](LICENSE) |
 
-### [⬇ Télécharger la version 2.0](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-2.0.zip)
+### [⬇ Télécharger la version 2.1](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-2.1.zip)
 
 <table>
 <tr>
@@ -40,13 +40,13 @@ Sélectionnez des faces et un motif : l'extension crée un relief imprimable. Le
 
 1. Supprimez l'ancien dossier `SurfaceStudio` de `Mod`. Exécutez `App.getUserAppDataDir()` dans la console Python de FreeCAD pour trouver le dossier de données.
 2. Décompressez le paquet dans `Mod`. Le dossier s'appelle toujours `SurfaceStudio` pour que les projets antérieurs s'ouvrent.
-3. Redémarrez FreeCAD et choisissez l'atelier **Wzory Powierzchni (Surface Patterns)**.
+3. Redémarrez FreeCAD et choisissez l'atelier **Wzory Powierzchni (Motifs de surface)**.
 
 ## Premiers pas
 
 1. Ouvrez un modèle et sélectionnez une ou plusieurs faces.
 2. Choisissez un motif, par exemple le moletage **RGE**, puis réglez son pas et sa hauteur.
-3. Cliquez sur **Preview on model**, puis sur **Apply pattern to selected faces**.
+3. Cliquez sur **Aperçu sur le modèle**, puis sur **Appliquer le motif aux faces sélectionnées**.
 4. N'exportez que le relief en STL ou 3MF et vérifiez-le dans votre trancheur.
 
 ## Avant l'utilisation
@@ -54,7 +54,6 @@ Sélectionnez des faces et un motif : l'extension crée un relief imprimable. Le
 - Le résultat est un maillage, pas un solide. N'exportez que le relief pour l'impression.
 - Un relief est limité à 400 000 triangles. L'extension peut simplifier le maillage et vous en avertit.
 - Après une modification importante du solide, il faut parfois resélectionner la face. Dans FreeCAD 26.3 sous Linux, 9 essais sur 10 ont réussi ; l'échec concernait justement ce cas.
-- L'interface est complète en anglais, polonais et russe, et seulement partielle en français ; cette page donne les noms anglais des boutons.
 
 ## Documentation
 

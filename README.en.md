@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/WzoryPowierzchni.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Wzory Powierzchni"></p>
 
-# Wzory Powierzchni (Surface Patterns) 2.0
+# Wzory Powierzchni (Surface Patterns) 2.1
 
 [Polski](README.md) · **English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Select faces and a pattern, and the add-on creates a printable relief. The sourc
 
 | Version | Status | Requires | Licence |
 |:---:|:---:|:---:|:---:|
-| 2.0 | for testing | FreeCAD 1.0+ | [MIT](LICENSE) |
+| 2.1 | for testing | FreeCAD 1.0+ | [MIT](LICENSE) |
 
-### [⬇ Download version 2.0](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-2.0.zip)
+### [⬇ Download version 2.1](https://github.com/SQ2KRR/WzoryPowierzchni/raw/main/wydania/WzoryPowierzchni-2.1.zip)
 
 <table>
 <tr>

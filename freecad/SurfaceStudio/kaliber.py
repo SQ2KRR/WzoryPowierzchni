@@ -21,7 +21,7 @@ except ImportError:  # poza FreeCADem (testy, podgląd)
     except ImportError:
         from PySide2 import QtCore as C, QtGui as G, QtWidgets as Q, QtSvg
 
-WERSJA = '2.0.0'
+WERSJA = '2.1.0'
 TOKENY = json.loads(Path(__file__).with_name('precision_tokens.json').read_text(encoding='utf-8'))
 KATALOG_CZCIONEK = Path(__file__).with_name('czcionki')
 PISMO = "'IBM Plex Sans', 'Segoe UI', 'Noto Sans', sans-serif"

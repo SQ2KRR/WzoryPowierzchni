@@ -15,7 +15,7 @@ from . import kaliber as K
 from . import wyglad_okna as okna
 
 DANE = K.TOKENY
-WERSJA = '2.0.0'
+WERSJA = '2.1.0'
 
 
 def tlumacz(pl, en):
